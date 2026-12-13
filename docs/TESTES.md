@@ -27,13 +27,31 @@ Da pasta `tests/`:
   laboratório, marca lição como concluída, abre o Guia e monta a Caixa-Luz. Sem erro no
   console. Tira fotos das telas para `artifacts/` (não vão para o git).
 
+- `unit/chapter1.test.mjs`: o capítulo 1 sem navegador. Lições na ordem, número de momentos,
+  quem fala; toda fala nas duas línguas, traduzida e com até 20 palavras (os textos do Guia
+  para adultos ficam fora do limite); só Lumi, Tico e Nori; cada resposta dos momentos bate
+  com a tabela verdadeira do circuito; uma cena jogada inteira, com um palpite diferente que
+  volta uma vez no fim; os desafios; os seis passos da missão resolvidos no `Board` do Akita;
+  o que fica guardado no navegador.
+- `browser/chapter1.test.mjs`: o capítulo 1 jogado como a criança joga, em português no
+  computador: abertura, todos os momentos com os botões do próprio laboratório, cada desafio
+  até o «Desafio cumprido», as pontes, a missão de bancada e o fecho; recarrega a página e
+  confere que ficou guardado. Um palpite diferente mostra a dica do personagem (sem «certo»
+  ou «errado») e o momento volta. A trava: ligada no Guia, a lição seguinte fica fechada e o
+  «Marcar como concluída» espera o desafio. No tablet, nas duas línguas, nada passa da
+  largura da tela. Sem erro no console.
+
 ## No GitHub
 `.github/workflows/portao.yml` roda `npm run unit` e `npm run browser` a cada envio e guarda
 as fotos das telas como anexo da execução ("telas"). Lá, um navegador que falta faz o teste
 falhar (`REQUIRE_BROWSER=1`).
+Quando um teste falha lá, o `helpers/github-reporter.mjs` escreve a falha como aviso da
+execução (aparece na aba do commit e no PR, com arquivo e linha).
+O GitHub avisa que as ações `checkout@v4`, `setup-node@v4` e `upload-artifact@v4` usam um
+Node antigo. Por ora é só aviso; trocar de versão quando o aviso virar erro.
 
 ## Tempos medidos
-- `npm run unit`: cerca de 0,2 s (13/12/2026, nuvem).
+- `npm run unit`: cerca de 0,3 s com o capítulo 1 (13/12/2026, nuvem).
 - `npm run browser`: ainda não medido (a nuvem do Claude não tem navegador; ver ACHADOS 2).
 
 ## Ainda não feito, e por quê
