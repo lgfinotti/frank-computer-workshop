@@ -25,6 +25,10 @@ Atualizado em 2026-12-13.
   (capturar de novo daria 2).
 - Em «Quando a energia cai», cada momento só fecha quando a energia volta, não no estado em
   que a bancada já está.
+- Na lição da tempestade, as falas usam a bancada, a gaveta e o cartão de partida (imagens do
+  próprio Akita); o nome RAM, flash ou ROM só chega depois que a criança viu o que aconteceu.
+  Ajustado depois da pergunta do Leandro sobre os termos entrarem de modo fluido. Os quadros
+  do laboratório do Akita já trazem os rótulos, e ficam como estão.
 - O fecho fala do número que voltou da flash, e não de um desenho, porque a missão guarda um
   número na Caixa-Luz.
 - A revisão de abertura é de bits e soma, na Caixa-Luz com as três chaves.

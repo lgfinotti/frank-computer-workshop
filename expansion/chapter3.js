@@ -135,33 +135,35 @@ const storage = {
   speaker: 'Tico',
   needsTest: true,
   choices: yesNo,
-  hint: ['Working RAM forgets without power. Flash keeps the saved copy. ROM comes ready.',
-    'A RAM de trabalho esquece sem energia. A flash guarda a cópia salva. A ROM já vem pronta.'],
+  hint: ['The workbench forgets without power. The drawer keeps the saved copy. The startup card comes ready.',
+    'A bancada esquece sem energia. A gaveta guarda a cópia salva. O cartão de partida já vem pronto.'],
   rounds: [
-    lab(['Tico draws on the workbench, in RAM. Then the storm cuts the power.', 'O Tico desenha na bancada, na RAM. Aí a tempestade corta a energia.'],
-      ['When the power comes back, does the RAM drawing come back?', 'Quando a energia voltar, o desenho da RAM volta?'],
+    lab(['Tico draws on the workbench. Then the storm cuts the power.', 'O Tico desenha na bancada. Aí a tempestade corta a energia.'],
+      ['When the power comes back, does the workbench drawing come back?', 'Quando a energia voltar, o desenho da bancada volta?'],
       ['Draw, switch off, then switch on again.', 'Desenhe, desligue e depois religue.'],
       state => state.powered && state.working === null,
       {
         read: state => state.working === null ? 'no' : 'yes',
-        results: () => ['Working RAM is empty. The drawing went away with the power.', 'A RAM de trabalho está vazia. O desenho foi embora com a energia.']
+        results: () => ['The workbench is empty: the drawing went with the power. A workbench like this is called RAM.',
+          'A bancada ficou vazia: o desenho foi com a energia. Uma bancada assim se chama RAM.']
       }),
-    lab(['This time Tico saves a copy in the flash drawer before the storm.', 'Desta vez o Tico salva uma cópia na gaveta flash antes da tempestade.'],
-      ['When the power comes back, is the flash copy still there?', 'Quando a energia voltar, a cópia da flash ainda está lá?'],
+    lab(['This time Tico saves a copy in the drawer before the storm.', 'Desta vez o Tico guarda uma cópia na gaveta antes da tempestade.'],
+      ['When the power comes back, is the drawer copy still there?', 'Quando a energia voltar, a cópia da gaveta ainda está lá?'],
       ['Draw, save, switch off, then switch on again.', 'Desenhe, salve, desligue e depois religue.'],
       state => state.powered && state.working === null && state.saved !== null,
       {
         read: state => state.saved === null ? 'no' : 'yes',
-        results: state => [`The flash still holds ${state.saved}. It keeps it without power.`, `A flash ainda guarda ${state.saved}. Ela guarda sem energia.`]
+        results: state => [`The drawer still holds ${state.saved}, even without power. This drawer is flash memory.`,
+          `A gaveta ainda guarda ${state.saved}, mesmo sem energia. Essa gaveta é a memória flash.`]
       }),
-    lab(['Every time it switches on, the station reads instructions nobody wrote today: the ROM.',
-      'Toda vez que liga, a estação lê instruções que ninguém escreveu hoje: a ROM.'],
-    ['After the storm, are the ROM instructions there?', 'Depois da tempestade, as instruções da ROM estão lá?'],
-    ['Switch off, then switch on again. Look at the ROM.', 'Desligue e religue. Olhe a ROM.'],
+    lab(['Every time it switches on, the station reads a startup card nobody wrote today.',
+      'Toda vez que liga, a estação lê um cartão de partida que ninguém escreveu hoje.'],
+    ['After the storm, is the startup card still there?', 'Depois da tempestade, o cartão de partida ainda está lá?'],
+    ['Switch off, then switch on again. Look for START.', 'Desligue e religue. Procure o START.'],
     state => state.powered && state.working === null,
     {
       read: state => state.powered ? 'yes' : 'no',
-      results: () => ['The ROM showed START again. It comes ready and never changes.', 'A ROM mostrou START de novo. Ela já vem pronta e não muda.']
+      results: () => ['START came back. The card comes ready and never changes: that is ROM.', 'O START voltou. O cartão já vem pronto e não muda: isso é a ROM.']
     }),
     talk(['The storm will come back one day.', 'Um dia a tempestade volta.'],
       ['Where do you keep a drawing so it survives the storm?', 'Onde você guarda um desenho para ele passar pela tempestade?'],
@@ -189,8 +191,8 @@ const storage = {
     checks: ['A drawing was saved, a new one drawn, the power cut and restored, the copy loaded, and the child chose “the one I saved”.',
       'Um desenho foi salvo, outro foi feito, a energia caiu e voltou, a cópia foi carregada, e a criança escolheu «o que eu salvei».']
   },
-  guide: ['Three lab moments cut the power: RAM empties, flash keeps, ROM comes back; the last one picks where to save.',
-    'Três momentos no laboratório cortam a energia: a RAM esvazia, a flash guarda, a ROM volta; o último escolhe onde salvar.'],
+  guide: ['Three lab moments cut the power: the workbench empties, the drawer keeps, the startup card comes back; each name (RAM, flash, ROM) comes after what the child saw. The last one picks where to save.',
+    'Três momentos no laboratório cortam a energia: a bancada esvazia, a gaveta guarda, o cartão de partida volta; cada nome (RAM, flash, ROM) vem depois do que a criança viu. O último escolhe onde salvar.'],
   bridge: [
     line('Lumi', 'The storm is reaching the station. Let’s protect the Glowbox’s number too.', 'A tempestade está chegando à estação. Vamos proteger o número da Caixa-Luz também.')
   ]
