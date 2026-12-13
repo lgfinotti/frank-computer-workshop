@@ -8,7 +8,7 @@ momento (o campo `results`, que não aparece no `trilha.md`), li só os trechos 
 desta pasta.
 
 Grau das afirmações: tudo aqui é **leitura do texto e do código** (estimado). Nada foi medido com
-criança. Onde digo "a criança vai…", é hipótese a conferir no teste com o Luiz e a Maria Isabel.
+criança. Onde digo "a criança vai…", é hipótese a conferir no teste com as crianças.
 
 ---
 
@@ -271,7 +271,7 @@ Classe: PEQUENO E CLARO.
 ### Achado 15 — Projeto livre: letras com diagonal
 Onde: `free.guide` (21b).
 Problema: o Tico só vira 90 graus; letras como M, N, V, Z não têm diagonal. A criança pode travar
-(a Maria Isabel começa com M).
+(a inicial do nome, por exemplo).
 Proposta: acrescentar ao `free.guide`: "O Tico só vira em ângulo reto: letras com diagonal viram
 degraus ou ficam quadradinhas, e tudo bem."
 Classe: PEQUENO E CLARO.

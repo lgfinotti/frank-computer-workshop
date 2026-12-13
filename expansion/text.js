@@ -1,4 +1,4 @@
-// Words for the practice rounds of Leandro's copy. Like lessons.js, every text is a
+// Words for the practice rounds of this copy. Like lessons.js, every text is a
 // pair: [English, Portuguese]. The story texts live in chapter1.js.
 import { getLanguage } from '../i18n.js';
 
@@ -8,13 +8,13 @@ export const ui = {
   rounds: ['At the station', 'Na estação'],
   yourGuess: ['Your guess', 'Seu palpite'],
   testIt: ['Now test it in the lab below.', 'Agora teste no laboratório aqui embaixo.'],
-  guessed: ['You guessed: {choice}', 'Você palpitou: {choice}'],
-  next: ['Next', 'Seguir'],
+  guessed: ['Your guess: {choice}', 'Seu palpite: {choice}'],
+  next: ['Next', 'Continuar'],
   again: ['That one comes back later.', 'Essa volta daqui a pouco.'],
   roundOf: ['Moment {now} of {total}', 'Momento {now} de {total}'],
   allDone: ['That was every moment of this scene. The challenge is waiting.', 'Esses foram todos os momentos da cena. O desafio está esperando.'],
   restart: ['Play the moments again', 'Repetir os momentos'],
-  // Training again (Leandro, 13/12/2026): nothing done is taken back.
+  // Training again: nothing done is taken back.
   restartNow: ['Start the moments over', 'Recomeçar os momentos'],
   redo: ['Do it again', 'Fazer de novo'],
   openPart: ['Open “{name}”', 'Abrir «{name}»'],

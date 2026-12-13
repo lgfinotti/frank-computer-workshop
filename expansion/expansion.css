@@ -1,5 +1,5 @@
-/* The practice of Leandro's copy, in the colours and shapes of Akita's styles.css. */
-.x-panel { margin: 0 0 15px; padding: 13px 14px; border: 1px solid #e2d5ec; border-radius: 15px; background: #fbf7fe; }
+/* The practice of this copy, in the colours and shapes of Akita's styles.css. */
+.x-panel { margin: 0 0 15px; padding: 13px 14px; border: 1px solid #e2d5ec; border-radius: 15px; background: #faf6ff; }
 .x-panel > .eyebrow { margin-bottom: 6px; }
 .x-scene { margin-top: 12px; background: #f4eafa; }
 .x-mission { margin-top: 15px; background: #fff1c9; border-color: #e5d097; }
@@ -7,13 +7,18 @@
 .x-locked { display: grid; gap: 10px; justify-items: start; background: #fff0be; border-color: #e7d39a; font-weight: 650; }
 .x-line { display: flex; align-items: flex-start; gap: 9px; margin-top: 8px; }
 .x-line > svg { flex: none; width: 40px; height: 40px; }
-.x-line p { font-size: 14px; line-height: 1.45; max-width: 62ch; }
+.x-line p { font-size: 16px; line-height: 1.5; max-width: 62ch; }
 .x-moment:focus, .x-step:focus { outline: none; }
-.x-count { color: var(--muted); font: 750 10px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.x-count { color: var(--muted); font: 750 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.x-count .text-button { display: inline-flex; align-items: center; min-height: 44px; margin-left: 6px; }
+/* A note to the child (the moment that comes back, the free project waiting) reads as text. */
+.x-moment > .x-count:not(:first-child), .x-free .x-count { font: 650 15px/1.45 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); }
 .x-label { margin-top: 10px; color: #5b387d; font: 790 11px/1.3 var(--mono); }
 .x-choices { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.x-guess { margin-top: 8px; color: var(--muted); font-size: 13px; }
-.x-task { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--white); border: 1px dashed #bca3d8; font-size: 14px; font-weight: 650; }
+.x-guess { display: inline-block; margin-top: 8px; padding: 4px 9px; border-radius: 7px; background: var(--lavender); color: var(--ink); font-size: 15px; font-weight: 650; }
+.x-guess:empty { display: none; }
+.x-task { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--white); border: 1px dashed #bca3d8; font-size: 16px; font-weight: 650; }
+.x-panel .button { min-height: 44px; font-size: 15px; }
 .x-panel .button-primary { margin-top: 10px; }
 .x-challenge:not(:empty) { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2d5ec; }
 .x-challenge > .button { margin-top: 10px; }
@@ -22,21 +27,26 @@
 .x-board { margin-top: 10px; padding: 11px; border: 1px solid #decee8; border-radius: 13px; background: #fffdf8; }
 .x-lamp { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .x-signal { font: 700 14px/1.4 var(--mono); }
+/* On the mission's Glowbox a switch says on (●) or off (○), not only by its colour. */
+.x-step .x-board .button[aria-pressed="true"]::after { content: ' ●'; }
+.x-step .x-board .button[aria-pressed="false"]::after { content: ' ○'; }
+.x-step .x-board > .x-choices + .x-signal { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .x-wait { flex-basis: 100%; color: #734b20; font-size: 13px; font-weight: 650; }
 .x-wait:empty { display: none; }
 .x-guide h4 { margin-top: 14px; font-family: var(--display); }
 .x-lock { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-weight: 650; }
 .x-planks { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none; }
-.x-plank { display: grid; grid-template-rows: 28px auto; justify-items: center; align-items: end; padding: 3px 0 5px; border: 1px solid #decee8; border-radius: 7px; background: #f3e7d4; font: 750 13px/1.2 var(--mono); }
+.x-plank { display: grid; grid-template-rows: 28px auto; justify-items: center; align-items: end; padding: 3px 0 5px; border: 1px solid #decee8; border-radius: 7px; background: #ebe4dd; font: 750 13px/1.2 var(--mono); }
 .x-plank > svg { width: 26px; height: 26px; }
 .x-plank > span { grid-row: 2; }
 .x-zero { border: 2px solid #5b387d; background: var(--white); }
 .x-plank[aria-current] { background: var(--mint); }
 /* Chapter 5: Tico's little grid in the opening review, the drawing screen on the workbench, the free project. */
 .x-grid { display: grid; grid-template-columns: repeat(var(--columns), 44px); gap: 3px; margin: 0; padding: 0; list-style: none; }
-.x-cell { position: relative; display: grid; place-items: center; height: 44px; border: 1px solid #decee8; border-radius: 7px; background: #f3e7d4; }
+.x-cell { position: relative; display: grid; place-items: center; height: 44px; border: 1px solid #decee8; border-radius: 7px; background: #ebe4dd; }
 .x-cell[aria-current] { background: var(--mint); }
 .x-cell > svg { width: 30px; height: 30px; }
 .x-nose { position: absolute; right: 2px; bottom: 0; font: 800 14px/1 var(--mono); color: #5b387d; }
 .x-drawing svg { display: block; width: min(100%, 240px); height: auto; }
 .x-free { margin-top: 14px; }
+@media (max-width: 510px) { .x-plank > svg { width: 20px; height: 20px; } .x-plank { font-size: 11px; } }

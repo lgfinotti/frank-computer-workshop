@@ -2,17 +2,10 @@
 // opening review on Nori's four lights, the bridge lesson “Orders in words” kept inside
 // “Give Tico directions”, the story between the lessons and the workbench mission with the
 // Glowbox's clock and CPU. Same shapes as chapter3.js; the lore rules are in docs/HISTORIA.md.
+import { choice, lab, line, number, signed, talk } from './shapes.js';
 
-const choice = (id, en, pt) => ({ id, text: [en, pt] });
-const line = (speaker, en, pt) => ({ speaker, text: [en, pt] });
-
-// A lab moment may read the lab its own way (`read`) and say what it saw (`results`).
-const lab = (say, ask, set, when, more = {}) => ({ say, ask, set, when, ...more });
-const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
-const number = n => choice(String(n), String(n), String(n));
 const yesNo = [choice('yes', 'Yes', 'Sim'), choice('no', 'Not yet', 'Ainda não')];
 // A number as the page writes it: below zero with the minus sign (−), as on a thermometer.
-const signed = n => n < 0 ? '−' + -n : String(n);
 const plank = n => choice(String(n), signed(n), signed(n));
 
 // Akita's order names (machine.js and i18n.js), in both languages.
@@ -95,7 +88,7 @@ const noseNow = state => {
   return [`My nose points ${en}.`, `Meu nariz aponta ${pt}.`];
 };
 
-// The plan's lesson 14b, kept inside “Give Tico directions” like the fourth light in “Bits”.
+// Orders in words, kept inside “Give Tico directions” like the fourth light in “Bits”.
 // A small machine of the copy reads orders written in words and runs them one at a time.
 const loadAddOut = [['SET', 2], ['ADD', 1], ['OUT', null]];
 const ordersInWords = {
@@ -352,11 +345,11 @@ const cpu = {
   ]
 };
 
-// Leandro's step on numbers below zero (docs/DECISOES.md). It opens inside “Skip or go back”,
-// at the moment the countdown shows ADD −1: for a child who doesn't yet know what a number with
-// a dash in front is, for one who knows and walks it anyway, or as help after a missed count. Tico walks along numbered planks from −5 to
-// 5, with zero marked: the number line as a path, zero as the landmark, the name only at the
-// end. Akita's machine keeps no numbers below zero (its accumulator goes from 0 to 255), so the
+// The step on numbers below zero. It opens inside “Skip or go back”, at the moment the
+// countdown shows ADD −1: for a child who doesn't yet know what a number with a dash in front
+// is, for one who knows and walks it anyway, or as help after a missed count. Tico walks along
+// numbered planks from −5 to 5, with zero marked: the number line as a path, zero as the
+// landmark, the name only at the end. Akita's machine keeps no numbers below zero (its accumulator goes from 0 to 255), so the
 // walk is Tico's, not the machine's. The board reports { program, start, position, back, forward }.
 const behindZero = {
   name: 'behind-zero',

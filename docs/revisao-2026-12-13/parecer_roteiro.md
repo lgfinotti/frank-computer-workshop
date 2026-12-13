@@ -256,7 +256,7 @@ o capítulo 4 é o mais longo. O lore já dá duas piadas prontas:
 - "janela" (saída da CPU) e "tela de desenho" (capítulo 5) estão usados de forma consistente;
   manter a distinção.
 - Ritmo do capítulo 1: cinco lições seguidas com "quatro casos + nome". Os achados 2 e 14 já
-  dão variação; se o teste com o Luiz mostrar cansaço, a revisão pedagógica pode encurtar o caso
+  dão variação; se o teste com a criança de 9 anos mostrar cansaço, a revisão pedagógica pode encurtar o caso
   "ninguém aperta nada" nas lições 4 e 6.
 
 ## O que está bom e não deve mudar

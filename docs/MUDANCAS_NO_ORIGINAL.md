@@ -4,9 +4,10 @@ Cada ponto em que um arquivo do original (commit `d5f5f20`) foi tocado, com o mo
 O portão (`tests/unit/docs.test.mjs`) falha se um arquivo do original mudar sem aparecer aqui
 entre crases. O `README.md` nunca muda.
 
-Para ver tudo o que mudou: `git diff d5f5f20 -- app.js lab-ui.js labs.js story-labs.js`.
+Para ver tudo o que mudou: `git diff d5f5f20 -- app.js board.js index.html lab-ui.js labs.js story-labs.js`.
 
-Somando tudo: 4 arquivos, 20 linhas acrescentadas e 3 trocadas (só os `import`).
+Somando tudo: 6 arquivos, 32 linhas acrescentadas e 4 trocadas (três `import` e a linha que monta o
+laboratório em `app.js`).
 
 ## `lab-ui.js` (2026-12-13)
 - Nova função `report(root, state)`, de uma linha, ao lado de `bind`. O laboratório avisa
@@ -64,12 +65,31 @@ Somando tudo: 4 arquivos, 20 linhas acrescentadas e 3 trocadas (só os `import`)
   que a máquina acabou de cumprir.
 
 ## `app.js` (2026-12-13)
-- Um `import` de `mountPractice` (de `expansion/practice.js`).
-- Uma linha em `renderLesson`, logo antes de montar o laboratório:
-  `mountPractice(lesson, challenge, entry);`
+- Um `import` de `expansion/practice.js` (`extendGuide`, `mountPractice`, `practiceWaits`).
+- Em `renderLesson`, a linha que monta o laboratório passou a ser
+  `cleanup = mountPractice(lesson, challenge, entry) ? null : lab.mount(...)`.
 - Por quê: é o único ponto em que a prática entra na página da lição. Ela vem antes do
-  laboratório para ouvir o primeiro estado que ele avisa.
-- O que ficou de fora de propósito: o Guia para adultos não foi tocado. A chave da trava e
-  as notas das rodadas entram no Guia pelo próprio `expansion/practice.js`, que observa
-  quando o Guia é desenhado. A folha de estilo nova também é ligada por ele, sem mexer no
-  `index.html`.
+  laboratório para ouvir o primeiro estado que ele avisa. Quando a trava fecha a lição, a
+  prática devolve `true` e o laboratório nem é montado (antes ele era montado e escondido).
+- No clique de «Marcar como concluída», uma linha no começo:
+  `if (!done.has(item.id) && practiceWaits(item.id)) return;`. Com a trava ligada, marcar
+  espera o desafio; desmarcar nunca espera.
+- No fim das duas saídas de `renderGuide`: `extendGuide(guideContent, active?.id);`. A chave
+  da trava e as notas das rodadas entram no Guia.
+- Por quê (revisão de código de 13/12, `docs/ACHADOS.md` 14): antes, a prática vigiava a página
+  do Akita (um `MutationObserver` no Guia e uma escuta escondida que segurava o clique de
+  «Marcar como concluída»). Chamar a prática destes três pontos é mais fiel ao jeito dele, que
+  liga tudo por chamadas diretas.
+
+## `index.html` (2026-12-13)
+- Uma linha logo depois da folha de estilo do Akita:
+  `<link rel="stylesheet" href="./expansion/expansion.css">`.
+- Por quê: antes a folha nova era injetada por JavaScript. Ligar ao lado da dele é o jeito
+  dele (revisão de código de 13/12).
+
+## `board.js` (2026-12-13)
+- Novo método `stepCPUPhase()`, logo depois de `stepCPU()`, com 8 linhas no mesmo formato:
+  anda uma fase da CPU e, quando a fase volta a Buscar, conta a instrução, mostra a saída de
+  `OUT` e chama `check()`, como o pulso inteiro dele faz.
+- Por quê: a missão do capítulo 4 anda fase por fase. A regra morava fora da bancada, em
+  `expansion/rounds.js`, e não contava a instrução nem conferia a peça (`docs/ACHADOS.md` 12).

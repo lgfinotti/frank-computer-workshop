@@ -1,14 +1,10 @@
 // Chapter 5, “Draw the way back”: the moments inside each scene, the checked challenges, the
 // opening review on Tico's little grid, the story between the lessons, the workbench mission
-// with the Glowbox's drawing screen and the free project (the plan's lesson 21b), which an
+// with the Glowbox's drawing screen and the free project, which an
 // adult confirms in the guide. Same shapes as chapter4.js; the lore rules are in docs/HISTORIA.md.
 import { compileTurtle } from '../machine.js';
+import { choice, lab, line, number, talk } from './shapes.js';
 
-const choice = (id, en, pt) => ({ id, text: [en, pt] });
-const line = (speaker, en, pt) => ({ speaker, text: [en, pt] });
-const lab = (say, ask, set, when, more = {}) => ({ say, ask, set, when, ...more });
-const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
-const number = n => choice(String(n), String(n), String(n));
 const yesNo = [choice('yes', 'Yes', 'Sim'), choice('no', 'No', 'Não')];
 
 // Akita's text desk (labs.js) reports { mode, source, x, y, heading, acc, pc, phase, halted,
@@ -16,10 +12,11 @@ const yesNo = [choice('yes', 'Yes', 'Sim'), choice('no', 'No', 'Não')];
 // how many squares the screen has lit. Tico starts on column 4,
 // row 4, nose to the right, with that square already lit.
 const synonyms = { FD: 'FORWARD', AVANCE: 'FORWARD', RT: 'RIGHT', DIREITA: 'RIGHT', LT: 'LEFT', ESQUERDA: 'LEFT', REPITA: 'REPEAT', SINAL: 'SIGNAL' };
-// A program as Akita's compiler reads it, in English words: “avance 2” and “FORWARD 2” are the same.
-export const words = source => source.split('\n').flatMap(row => [...row.split(';')[0].matchAll(/\[|\]|[^\s[\]]+/g)]
+// A program in English words, read with the token rule of Akita's compileTurtle: “avance 2” and
+// “FORWARD 2” are the same. His compiler unrolls REPEAT, and the challenges need to see it.
+export const spelled = source => source.split('\n').flatMap(row => [...row.split(';')[0].matchAll(/\[|\]|[^\s[\]]+/g)]
   .map(match => synonyms[match[0].toUpperCase()] ?? match[0].toUpperCase())).join(' ');
-const is = (state, program) => words(state.source) === program;
+const is = (state, program) => spelled(state.source) === program;
 // Where the CPU stands once a program's first `count` commands are carried out.
 const after = (program, count) => compileTurtle(program).findIndex(item => item.group > count || item.op === 'HALT');
 const carried = (state, program, count) => is(state, program) && state.phase === 'Fetch' && !state.halted && state.pc === after(program, count);
@@ -182,7 +179,7 @@ const repeat = {
     // A closed square with REPEAT, then a bigger one with only the side changed.
     setup(memory) { memory.first = null; },
     reached(state, memory) {
-      const program = words(state.source);
+      const program = spelled(state.source);
       const side = Number(sideOf(program));
       if (!state.halted || !side || !home(state)) return false;
       if (!memory.first || shape(program) !== memory.first.shape) memory.first = { shape: shape(program), side };
@@ -389,7 +386,7 @@ export const chapter5 = {
     line('Lumi', 'The Glowbox is complete: signal, memory, CPU and screen working together.', 'A Caixa-Luz está completa: sinal, memória, CPU e tela trabalhando juntos.'),
     line('Tico', 'My way back is on the screen. The station can reopen!', 'Meu caminho de volta está na tela. A estação pode reabrir!')
   ],
-  // The plan's lesson 21b: the child's own drawing, confirmed by an adult in the guide.
+  // The free project: the child's own drawing, confirmed by an adult in the guide.
   free: {
     name: 'free-5',
     title: ['Free project', 'Projeto livre'],

@@ -2,6 +2,18 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: código fiel ao Akita e revisão de UX para crianças
+- O pedido: "Ótimo! Uma observação: o código original pode ser modificado sim, mas o minimo
+  necessário e sempre fiel a estrutura e lógica originais. Como vc está fazendo essas adições
+  e modificações sem alterar o código? Enfim, mesmo essas adições tem que respeitar a lógica e
+  estrutura, modo de programar originais. Está tudo assim? Dito isso: chame agora uma equipe
+  de UX, voltada para crianças e peça uma auditoria e proposta."
+- O que mudou por causa disso: onde a expansão vigiava a página do Akita, agora o código dele
+  chama a expansão (1 linha no `index.html`, 4 no `app.js`), e o passo de fase da CPU virou
+  método do `Board` (8 linhas em `board.js`). Detalhes em `MUDANCAS_NO_ORIGINAL.md`.
+- Pareceres em `docs/revisao-ux-2026-12-13/`. Os ajustes pequenos entraram direto; as sete
+  mudanças grandes esperam a resposta dele (lista em `ESTADO.md`).
+
 ## 2026-12-13: revisão da equipe (pedagogia, roteiro e fidelidade ao Akita)
 - O pedido: "Agora vamos chamar uma equipe pedagógica e roteiristas infantis para rever toda a
   história e dinâmica pedagogica. O objetivo é deixar a história coerente, fluida e bem

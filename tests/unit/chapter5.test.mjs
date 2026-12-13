@@ -8,7 +8,7 @@ import { site } from '../helpers/paths.mjs';
 const { lessons } = await import(site('lessons.js'));
 const { Board, starterProgram } = await import(site('board.js'));
 const { compileTurtle, Machine } = await import(site('machine.js'));
-const { chapter5, words: programOf } = await import(site('expansion/chapter5.js'));
+const { chapter5, spelled: programOf } = await import(site('expansion/chapter5.js'));
 const { Scene, Challenge, Mission, boardView } = await import(site('expansion/rounds.js'));
 
 const chapter = lessons.find(item => item.id === 'turtle').chapter;

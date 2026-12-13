@@ -1,4 +1,4 @@
-// The practice of Leandro's copy, drawn around Akita's lessons: the opening scene, the
+// The practice of this copy, drawn around Akita's lessons: the opening scene, the
 // moments inside each scene, the “Challenge complete” sign, the story bridges, the
 // workbench mission, the closing scene and the optional lock. Everything added to the page
 // carries data-expansion, so the tests can set it aside and compare the rest with the original.
@@ -13,7 +13,8 @@ import { chapter2 } from './chapter2.js';
 import { chapter3 } from './chapter3.js';
 import { chapter4 } from './chapter4.js';
 import { chapter5 } from './chapter5.js';
-import { Challenge, Mission, Scene, arranged, boardView, stepCPUPhase } from './rounds.js';
+import { Challenge, Mission, Scene, arranged, boardView } from './rounds.js';
+import { signed } from './shapes.js';
 import { createStore } from './store.js';
 import { fill, pick, reactions, ui } from './text.js';
 
@@ -52,12 +53,6 @@ function buttons(kind, options) {
   const shown = kind === 'way' ? options : arranged(options);
   return `<div class="x-choices">${shown.map(option =>
     `<button type="button" class="button" data-x-${kind}="${option.id}">${say(option.text)}</button>`).join('')}</div>`;
-}
-
-function link(stylesheet) {
-  if (document.querySelector('link[data-expansion]')) return;
-  document.head.insertAdjacentHTML('beforeend',
-    `<link rel="stylesheet" href="${new URL(stylesheet, import.meta.url)}" data-expansion>`);
 }
 
 // Lock mode: the lesson after a checked challenge opens only once it is complete.
@@ -105,8 +100,10 @@ function showMoment(moment, scene, data, wait = null) {
   }
 }
 
+// Akita's lesson calls this before mounting its lab. It returns true when the lock keeps the
+// lesson closed, and then his lab is not mounted.
 export function mountPractice(lesson, challengeAside, entry) {
-  link('./expansion.css');
+  marking = null;
   const lab = lesson.querySelector('section.lab');
   const blocker = blockedBy(entry);
   if (blocker) {
@@ -114,7 +111,7 @@ export function mountPractice(lesson, challengeAside, entry) {
     lab.insertAdjacentHTML('beforebegin', `<section class="x-panel x-locked" data-expansion>
       <p>🔒 ${say(ui.locked, { name: nameOf(blocker.id) })}</p>
       <a class="button button-primary" href="#${blocker.id}">${say(ui.lockedLink, { name: nameOf(blocker.id) })}</a></section>`);
-    return;
+    return true;
   }
   const chapter = chapterOf(entry.id);
   if (!chapter) return;
@@ -201,7 +198,7 @@ export function mountPractice(lesson, challengeAside, entry) {
       scene.take(button.dataset.xWay);
       drawMoment();
       if (detourWait()) detour.focus();
-      else (moment.querySelector('button') ?? moment).focus({ preventScroll: true });
+      else (moment.querySelector('button:not([data-x-restart])') ?? moment).focus({ preventScroll: true });
       return;
     }
     else if ('xNext' in button.dataset) scene.next();
@@ -228,24 +225,27 @@ export function mountPractice(lesson, challengeAside, entry) {
     }
     else return;
     drawMoment();
-    (moment.querySelector('button') ?? moment).focus({ preventScroll: true });
+    (moment.querySelector('button:not([data-x-restart])') ?? moment).focus({ preventScroll: true });
   });
 
-  // With the lock on, “Mark complete” waits for the challenge. Unmarking always works.
+  // With the lock on, “Mark complete” waits for the challenge (practiceWaits, below).
   const nav = lesson.querySelector('.lesson-nav');
   nav.insertAdjacentHTML('beforeend', `<p class="x-wait" data-expansion role="status"></p>`);
-  nav.addEventListener('click', event => {
-    const mark = event.target.closest('#mark-complete');
-    if (!mark || !store.locked || challenge.done || mark.getAttribute('aria-pressed') === 'true') return;
-    event.stopPropagation();
-    nav.querySelector('.x-wait').textContent = pick(ui.markWaits);
-  }, true);
+  marking = { id: entry.id, waits: () => store.locked && !challenge.done, wait: nav.querySelector('.x-wait') };
 
   if (chapter.mission.after === entry.id) {
     mountWorkbench(lab, chapter.mission, 'mission-' + chapter.mission.number, 'afterend', chapter.closing, chapter.free);
   }
   drawMoment();
   drawChallenge();
+}
+
+// Akita's “Mark complete” asks this first; unmarking never waits.
+let marking = null;
+export function practiceWaits(id) {
+  if (marking?.id !== id || !marking.waits()) return false;
+  marking.wait.textContent = pick(ui.markWaits);
+  return true;
 }
 
 const redoButton = () => `<button type="button" class="button" data-x-redo>${say(ui.redo)}</button>`;
@@ -271,11 +271,9 @@ function showPrompt(challenge, speaker) {
     `<div data-x-target="${challenge.target ?? ''}">${speech(speaker, '<strong>' + say(text, values) + '</strong>')}</div>`;
 }
 
-// A part with its own small board: chapter 2's fourth light (the plan's lesson 7b, kept
-// inside “Bits”) and chapter 4's opening review on the same four lights, or chapter 4's
-// orders in words (the plan's lesson 14b, kept inside “Give Tico directions”), a small
-// machine of Akita's (machine.js) that runs orders one at a time, or Tico's planks in “Skip or
-// go back”. A part after a lesson shows once the lesson's challenge is done; a review is open
+// A part with its own small board: chapter 2's fourth light and chapter 4's opening review on
+// the same four lights, chapter 4's orders in words on a small machine of Akita's
+// (machine.js), or Tico's planks in “Skip or go back”. A part after a lesson shows once the lesson's challenge is done; a review is open
 // from the start; a detour (the planks) opens when the lesson's moment asks for it.
 function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'afterend', open = false, onChange = null } = {}) {
   const id = spec.name;
@@ -363,7 +361,6 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   function drawPlanks() {
     const [low, high] = spec.planks;
     const { position } = part;
-    const signed = n => n < 0 ? '−' + -n : String(n);
     const cells = Array.from({ length: high - low + 1 }, (_, index) => low + index).map(n =>
       `<li class="x-plank${n === 0 ? ' x-zero' : ''}"${n === position ? ' aria-current="true"' : ''}>` +
       `${n === position ? face('Tico') : ''}<span>${signed(n)}</span></li>`).join('');
@@ -472,7 +469,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     const again = xLight !== undefined ? board.querySelector(`[data-x-light="${xLight}"]`)
       : xStep !== undefined ? board.querySelector(`[data-x-step="${xStep}"]:not([disabled])`) ?? board.querySelector('[data-x-again]')
       : changes ? board.querySelector('[data-x-run]:not([disabled])') ?? board.querySelector('[data-x-again]')
-        : xChallenge ? challengeBox.querySelector('.x-done, button') : moment.querySelector('button');
+        : xChallenge ? challengeBox.querySelector('.x-done, button') : moment.querySelector('button:not([data-x-restart])');
     (again ?? moment).focus({ preventScroll: true });
     onChange?.();
   });
@@ -485,7 +482,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
       if (scene.finished) scene.restart();
       part.key = null;
       draw();
-      (moment.querySelector('button') ?? moment).focus({ preventScroll: true });
+      (moment.querySelector('button:not([data-x-restart])') ?? moment).focus({ preventScroll: true });
     },
     finished: () => scene.finished,
     focus() { (section.querySelector('button:not([disabled])') ?? moment).focus({ preventScroll: true }); }
@@ -604,7 +601,7 @@ function mountWorkbench(anchor, spec, id, where, closing = null, free = null) {
     if (action === 'flash') board.saveToFlash();
     if (action === 'restore') board.restoreFlash();
     if (action === 'load-cpu') board.startCPU();
-    if (action === 'phase') stepCPUPhase(board);
+    if (action === 'phase') board.stepCPUPhase();
     if (action === 'clock') board.stepCPU();
     if (action === 'draw-load') board.loadDrawing(starterProgram());
     if (action === 'draw-command') board.stepDrawing(true);
@@ -632,7 +629,7 @@ function drawingHTML(board, view) {
       `<button type="button" class="button" data-x-board="${action}">${t(label)}</button>`).join('')}</div>`;
 }
 
-// The plan's lesson 21b, after the closing: the child's letter on the station's map.
+// The free project, after the closing: the child's letter on the station's map.
 function freeHTML(free) {
   const confirmed = store.isDone(free.name);
   return `<div class="x-free" data-x-free><p class="eyebrow">${say(free.title)}</p>${story(free.lines)}
@@ -640,9 +637,8 @@ function freeHTML(free) {
 }
 
 // The adult guide: the lock switch, and for chapter lessons what the moments and the check do.
-function extendGuide(content) {
-  if (!content || content.querySelector('.x-guide')) return;
-  const id = location.hash.slice(1);
+export function extendGuide(content, id) {
+  if (content.querySelector('.x-guide')) return;
   const chapter = chapterOf(id);
   const data = chapter?.lessons[id];
   const part = data?.extra ?? data?.detour;
@@ -669,8 +665,3 @@ function extendGuide(content) {
 
 const releaseHTML = free => store.isDone(free.name) ? `✓ ${say(free.confirmed)}`
   : `<button type="button" class="button" data-x-release>${say(free.release)}</button>`;
-
-const guideContent = document.querySelector('#guide-content');
-if (guideContent) {
-  new MutationObserver(() => extendGuide(guideContent)).observe(guideContent, { childList: true });
-}

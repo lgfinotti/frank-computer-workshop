@@ -126,6 +126,23 @@ const missionMoves = [
   ['power'], ['rule-both', 'a', 'b'], ['rule-either', 'a'], ['rule-dark', 'b'], ['a'], ['rule-both']
 ];
 
+test('after “Next”, the keyboard lands on the new guess, not on “Start the moments over” (docs/ACHADOS.md 13)', { skip: missing }, async () => {
+  const { page, errors, close } = await freshPage(browser);
+  await page.goto(`${server.url}#power`);
+  await page.waitForSelector('#lesson .x-practice');
+  const lesson = chapter1.lessons.power;
+  const [round] = lesson.rounds;
+  const state = caseFor('power', round);
+  await page.click(`.x-practice [data-x-choice="${lesson.answer(state)}"]`);
+  await labDriver(page, 'power').set({ closed: state.closed, connected: state.connected });
+  await page.waitForSelector('.x-practice [data-x-next]');
+  await page.click('.x-practice [data-x-next]');
+  await page.waitForSelector('.x-practice [data-x-restart]');
+  assert.equal(await page.evaluate(() => 'xChoice' in (document.activeElement?.dataset ?? {})), true);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
 test('the whole of chapter 1 can be played in Portuguese, from the opening to the closing', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#power`);

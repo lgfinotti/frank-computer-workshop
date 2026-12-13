@@ -34,6 +34,29 @@ Atualizado em 2026-12-13.
 - Branch `claude/oficina-revisao`, feita em cima da do capítulo 5 (PR próprio, que aponta
   para a branch do capítulo 5): a revisão da equipe de pedagogia, roteiro e fidelidade ao
   Akita, nos capítulos 1 a 5 (ver «Escolhas da revisão» abaixo e `DECISOES.md`).
+- Branch `claude/oficina-ux`, feita em cima da revisão (PR próprio, que aponta para a branch
+  da revisão): a revisão de UX para crianças e do código contra o jeito do Akita (ver
+  «Escolhas da revisão de UX» abaixo). Sete mudanças grandes esperam a decisão do Leandro.
+
+## Escolhas da revisão de UX (para o Leandro conferir)
+- Os pareceres: `docs/revisao-ux-2026-12-13/` (código, interação, leitura e visual,
+  motivação). A equipe leu o código e o texto; as fotos das telas do GitHub não baixam na
+  nuvem.
+- Entrou direto (pequeno): letra das falas e da tarefa em 16, botões da prática com 44 px de
+  altura e letra 15, o palpite numa etiqueta lilás («Seu palpite: …»), «Seguir» virou
+  «Continuar», os recados à criança em letra de texto, «Recomeçar os momentos» mais fácil de
+  tocar, ● e ○ nas chaves da Caixa-Luz da missão, um traço entre os grupos de botões da
+  missão, tábuas do Tico menores no celular, e o foco que caía em «Recomeçar» (achado 13).
+- No código: as três "espiadas" viraram chamadas do Akita (achado 14), o passo de fase da CPU
+  foi para o `Board` (achado 12), os ajudantes dos capítulos foram para `expansion/shapes.js`,
+  duas cores fora da paleta trocadas por cores do `styles.css` e comentários com nomes e datas
+  encurtados. O leitor de programas do capítulo 5 continua próprio, agora com o nome
+  `spelled`: o compilador do Akita desdobra o REPITA, e o desafio precisa ver o programa
+  como foi digitado.
+- Esperam o Leandro: desafio só no fim da cena; o resultado rolando para a vista; saída para o
+  momento travado; encaixar a peça na Caixa-Luz de verdade no fim de cada capítulo; o
+  «Desafio cumprido» marcando a lição e três reações por personagem; a abertura uma fala por
+  vez; dividir `practice.js` em partes, como o Akita separa os arquivos dele.
 
 ## Escolhas da revisão (para o Leandro conferir)
 - Os pareceres: `docs/revisao-2026-12-13/`. Só texto e ordem dos botões mudaram; nenhum
@@ -98,8 +121,7 @@ Atualizado em 2026-12-13.
   desenho da janela antes de SAÍDA.
 - A Missão de bancada 4 usa a CPU da bancada do Akita (pegar número da RAM, pulso do relógio)
   e um botão novo, «Passo de fase», que só existe na Caixa-Luz pequena da missão
-  (`stepCPUPhase` em `expansion/rounds.js`, que faz o mesmo que o pulso do Akita, uma fase
-  por vez). Cada passo pede o palpite antes do «Mostrar».
+  (`stepCPUPhase` no `Board` do Akita, ao lado do pulso dele, uma fase por vez). Cada passo pede o palpite antes do «Mostrar».
 - A revisão de abertura usa as quatro luzes da Nori (13, 0110) e o endereço de um armário.
 
 ## Escolhas do capítulo 3 (para o Leandro conferir)

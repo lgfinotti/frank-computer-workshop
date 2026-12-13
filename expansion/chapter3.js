@@ -1,14 +1,7 @@
 // Chapter 3, “Keep a message”: the moments inside each scene, the checked challenges, the
 // opening with its three reminders of chapter 2, the story between the lessons and the
 // workbench mission. Same shapes as chapter2.js; the lore rules are in docs/HISTORIA.md.
-
-const choice = (id, en, pt) => ({ id, text: [en, pt] });
-const line = (speaker, en, pt) => ({ speaker, text: [en, pt] });
-
-// A lab moment may read the lab its own way (`read`) and say what it saw (`results`).
-const lab = (say, ask, set, when, more = {}) => ({ say, ask, set, when, ...more });
-const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
-const number = n => choice(String(n), String(n), String(n));
+import { choice, lab, line, number, talk } from './shapes.js';
 
 // Akita's flag lab (story-labs.js) reports { up, pressed }.
 const latch = {

@@ -1,13 +1,7 @@
 // Chapter 2, “Send a signal”: the moments inside each scene, the checked challenges, the
 // opening with its three reminders of chapter 1, the story between the lessons and the
 // workbench mission. Same shapes as chapter1.js; the lore rules are in docs/HISTORIA.md.
-
-const choice = (id, en, pt) => ({ id, text: [en, pt] });
-const line = (speaker, en, pt) => ({ speaker, text: [en, pt] });
-
-// A lab moment may read the lab its own way (`read`) and say what it saw (`results`).
-const lab = (say, ask, set, when, more = {}) => ({ say, ask, set, when, ...more });
-const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
+import { choice, lab, line, number, talk } from './shapes.js';
 
 // Akita's station codebook (labs.js), by the pattern of lights.
 const codebook = { '000': 'wait', '011': 'lantern', '101': 'dock', '111': 'clear' };
@@ -17,7 +11,6 @@ const messages = {
   dock: choice('dock', 'Meet at the dock', 'Venha ao cais'),
   clear: choice('clear', 'Dock is clear', 'O cais está livre')
 };
-const number = n => choice(String(n), String(n), String(n));
 const sumOf = state => [`The lit lights add up to ${state.number}.`, `As luzes acesas somam ${state.number}.`];
 
 const bits = {
@@ -89,8 +82,8 @@ const bits = {
   extra: fourthLight()
 };
 
-// The plan's bridge lesson 7b, kept inside “Bits” so Akita's 21 lessons stay as they are
-// (Leandro, 2026-12-13). Nori's own small board with four lights; nothing of Akita's changes.
+// The fourth light, kept inside “Bits” so Akita's 21 lessons stay as they are. Nori's own
+// small board with four lights; nothing of Akita's changes.
 function fourthLight() {
   const highest = state => String([8, 4, 2, 1][state.pattern.indexOf('1')] ?? 0);
   return {

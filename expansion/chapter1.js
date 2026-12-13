@@ -1,17 +1,10 @@
 // Chapter 1, “Light the station”: the moments inside each scene, the checked challenges,
 // and the story between the lessons. Every text is a pair, [English, Portuguese], with
 // at most about 20 words. The lore rules are in docs/HISTORIA.md.
+import { choice, lab, line, talk } from './shapes.js';
 
-const choice = (id, en, pt) => ({ id, text: [en, pt] });
-const line = (speaker, en, pt) => ({ speaker, text: [en, pt] });
 const tested = (a, b) => state => state.outcome !== null && state.a === a && (b === undefined || state.b === b);
 const testedAll = (...keys) => state => keys.every(key => state.tested.includes(key));
-
-// Lab moments: the character sets a scene, the child guesses, then sets the case in the lab.
-// `when` says the case is on the lab; `answer` reads what the lab shows.
-const lab = (say, ask, set, when) => ({ say, ask, set, when });
-// Talk moments: a question about the scene, answered with an explanation.
-const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
 
 const power = {
   speaker: 'Lumi',

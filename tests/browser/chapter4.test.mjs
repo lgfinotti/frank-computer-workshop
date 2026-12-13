@@ -179,7 +179,7 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
     for (const move of moves) await page.click(`.x-mission [data-x-board="${move}"]`);
     await page.click('.x-mission [data-x-board="show"]');
     const said = await page.locator('.x-mission .x-step').textContent();
-    assert.match(said, /Você palpitou/, `mission step ${index + 1} keeps the guess in view`);
+    assert.match(said, /Seu palpite: /, `mission step ${index + 1} keeps the guess in view`);
     await page.click('.x-mission [data-x-board="next"]');
   }
   assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida.*pensou sozinha/s);

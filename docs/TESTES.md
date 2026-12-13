@@ -73,7 +73,8 @@ Da pasta `tests/`:
   confere que ficou guardado. Um palpite diferente mostra a dica do personagem (sem «certo»
   ou «errado») e o momento volta. A trava: ligada no Guia, a lição seguinte fica fechada e o
   «Marcar como concluída» espera o desafio. No tablet, nas duas línguas, nada passa da
-  largura da tela. Sem erro no console.
+  largura da tela. Sem erro no console. Depois de «Continuar», o foco do teclado vai para um
+  palpite, não para «Recomeçar os momentos» (achado 13).
 - `browser/chapter2.test.mjs`: o capítulo 2 jogado em português: revisão de abertura, todos
   os momentos com os botões do laboratório, a quarta luz da Nori depois do desafio de «Bits», os desafios (os números sorteados são lidos da
   página, como a criança lê), as pontes, a missão e o fecho, e o que fica guardado depois de
@@ -103,6 +104,9 @@ Da pasta `tests/`:
   cópia da mesa de texto do Akita; programa e laço só depois da cena; os três desafios; a
   pergunta do REPITA («Sei, sim» pode ir direto ao desafio); a revisão no quadradinho; a
   missão na Caixa-Luz do Akita, contando comandos inteiros de desenho; o projeto livre.
+- `unit/fidelity.test.mjs`: a revisão de código de 13/12. A folha de estilo nova é ligada no
+  `index.html`; o Guia e «Marcar como concluída» chamam a prática, sem `MutationObserver` nem
+  escuta escondida; o passo de fase da CPU mora no `Board` do Akita.
 - `unit/review.test.mjs`: a revisão da equipe (13/12). A resposta não fica sempre no primeiro
   botão (no máximo metade, e a ordem é a mesma a cada visita); nenhuma pergunta pede o nome
   antes de dá-lo, e o último momento das dez lições dá o nome na explicação; os fechos dos

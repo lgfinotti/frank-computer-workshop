@@ -3,9 +3,8 @@
 import { SIGNAL, X, Y } from '../machine.js';
 
 // One lesson's moments, one at a time. A moment the guess missed comes back once at the end.
-// Every answer used to sit on the first button, and a child learns that quickly
-// (docs/ACHADOS.md 6). The buttons keep a fixed order of their own, worked out from their
-// ids, so it is the same on every visit and in both languages.
+// The buttons keep a fixed order of their own, worked out from their ids: the same on every
+// visit and in both languages, with the answer not always first.
 const weight = text => [...text].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) >>> 0, 7);
 export const arranged = options => {
   const key = options.map(option => option.id).join();
@@ -156,16 +155,6 @@ export const boardView = board => ({
     halted: board.drawing.halted, done: commandsDone(board.drawing), lit: board.drawing.pixels.reduce((count, bit) => count + bit, 0)
   }
 });
-
-// One phase of the Glowbox's CPU. Akita's clock pulse (board.stepCPU) runs a whole
-// instruction; the copy also steps a phase, as his CPU lessons do, and the window gets the
-// number when OUT is carried out, as his stepCPU does.
-export function stepCPUPhase(board) {
-  const { cpu } = board;
-  if (board.connected < 4 || !board.state.power || !cpu || cpu.halted) return;
-  cpu.stepPhase();
-  if (cpu.phase === 'Fetch' && cpu.last?.op === 'OUT') board.state.output = cpu.out;
-}
 
 // The chapter's workbench mission: one step at a time, shown to the visitor when ready.
 // A step with `predict` first takes a guess, then shows what the Glowbox did (chapter 4).

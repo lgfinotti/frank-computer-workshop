@@ -200,6 +200,15 @@ export class Board {
     this.check();
   }
 
+  stepCPUPhase() {
+    if (this.connected < 4 || !this.state.power || !this.cpu || this.cpu.halted) return;
+    this.cpu.stepPhase();
+    if (this.cpu.phase !== 'Fetch') return;
+    this.state.cpuSteps++;
+    if (this.cpu.last.op === 'OUT') this.state.output = this.cpu.out;
+    this.check();
+  }
+
   makeDrawing(text, value) {
     const machine = new Machine(compileTurtle(text), true);
     machine.ram[SIGNAL] = value;

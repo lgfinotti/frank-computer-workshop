@@ -10,7 +10,7 @@ const { Board } = await import(site('board.js'));
 const { words: commands } = await import(site('i18n.js'));
 const { compileTurtle, countdownProgram, arithmeticProgram, instruction, Machine, X, Y, HEADING } = await import(site('machine.js'));
 const { chapter4 } = await import(site('expansion/chapter4.js'));
-const { Scene, Challenge, Mission, boardView, stepCPUPhase } = await import(site('expansion/rounds.js'));
+const { Scene, Challenge, Mission, boardView } = await import(site('expansion/rounds.js'));
 
 const chapter = lessons.find(item => item.id === 'clock').chapter;
 const ids = lessons.filter(item => item.chapter === chapter).map(item => item.id);
@@ -477,11 +477,11 @@ test('mission 4: Akita’s CPU on the Glowbox, each step guessed before the wind
   const mission = new Mission(chapter4.mission);
   const plays = [
     ['LOAD', () => { board.flipPower(); board.flipBit(0); board.capture(); board.startCPU(); }],
-    ['Decode', () => stepCPUPhase(board)],
-    ['4', () => { stepCPUPhase(board); stepCPUPhase(board); }],
+    ['Decode', () => board.stepCPUPhase()],
+    ['4', () => { board.stepCPUPhase(); board.stepCPUPhase(); }],
     ['no', () => board.stepCPU()],
-    ['no', () => { stepCPUPhase(board); stepCPUPhase(board); }],
-    ['5', () => stepCPUPhase(board)]
+    ['no', () => { board.stepCPUPhase(); board.stepCPUPhase(); }],
+    ['5', () => board.stepCPUPhase()]
   ];
   for (const [guess, act] of plays) {
     assert.equal(mission.show(boardView(board)), false, 'the step waits for a guess');
@@ -495,6 +495,16 @@ test('mission 4: Akita’s CPU on the Glowbox, each step guessed before the wind
   }
   assert.equal(mission.finished, true);
   assert.equal(board.state.output, 5, 'the window shows the 4 plus 1');
+});
+
+test('a phase step on Akita’s Board counts the instruction and checks the part, as his clock pulse does (docs/ACHADOS.md 12)', () => {
+  let saved = JSON.stringify({ installed: 4, tested: 3, power: false, rule: 'both', switches: [0, 0, 0] });
+  const board = new Board({ getItem: () => saved, setItem: (_, value) => { saved = value; } });
+  board.flipPower(); board.flipBit(0); board.capture(); board.startCPU();
+  board.stepCPUPhase();
+  assert.equal(board.state.cpuSteps, 0, 'Decode is only part of an instruction');
+  board.stepCPUPhase(); board.stepCPUPhase();
+  assert.equal(board.state.cpuSteps, 1, 'back on Fetch: one whole instruction');
 });
 
 test('mission 4 steps need their own phase: a whole pulse where a phase step is asked does not count', () => {

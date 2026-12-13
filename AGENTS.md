@@ -19,6 +19,8 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   resposta não ficar sempre no primeiro. Escreva as opções em qualquer ordem.
 - Sem nota, pontos, relógio ou coleção. A recompensa é a estação funcionando.
 - Tudo em português e inglês.
+- O repositório é público: nenhum nome das crianças da família nos arquivos. Escreva "a criança de
+  9 anos", "as crianças".
 - Pergunta para cada decisão nova: "isso parece parte da mesma oficina?"
 
 ## Como mexer no código
@@ -30,9 +32,15 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
 - O `README.md` do Akita não muda. O site continua sem `package.json` na raiz.
 - Os pacotes de teste ficam só em `tests/`.
 - Como o novo se liga ao Akita: cada laboratório avisa o que mostra pelo evento `lab-state`
-  (função `report` de `lab-ui.js`), e `app.js` chama `mountPractice` de
-  `expansion/practice.js` ao abrir uma lição. Todo o resto (rodadas, desafio, pontes, missão,
+  (função `report` de `lab-ui.js`); `app.js` chama `mountPractice` ao abrir uma lição,
+  `practiceWaits` no clique de «Marcar como concluída» e `extendGuide` ao desenhar o Guia; o
+  `index.html` liga `expansion/expansion.css`. Todo o resto (rodadas, desafio, pontes, missão,
   trava, Guia) vive em `expansion/`. Cada elemento novo na página leva `data-expansion`.
+- A prática é chamada pela página do Akita; ela não vigia a página dele (nada de
+  `MutationObserver` nem de escuta escondida). Regra da máquina mora no arquivo dele (por
+  exemplo, `Board.stepCPUPhase`, ao lado do `stepCPU`), não copiada em `expansion/`.
+- Os ajudantes dos capítulos (`choice`, `line`, `lab`, `talk`, `number`, `signed`) vêm de
+  `expansion/shapes.js`. Comentários curtos, sobre o código; quem pediu e quando vai em `docs/`.
 - Capítulo novo: um arquivo `expansion/chapterN.js` no formato do `chapter1.js`, posto na
   lista `chapters` de `practice.js`, com os testes dele em `tests/unit/` e `tests/browser/`.
   O `chapter2.js` mostra as partes opcionais: um momento pode ler o laboratório do seu jeito
