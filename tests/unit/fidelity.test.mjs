@@ -35,3 +35,11 @@ test('a phase step of the CPU lives on Akita’s Board, beside his clock pulse',
   assert.match(read('board.js'), /stepCPUPhase\(\)/);
   assert.doesNotMatch(read('rounds.js'), /export function stepCPUPhase/);
 });
+
+// Achado 15: a button name built from a template (`data-x-${kind}`) kept the old prefix after
+// the move into Akita's structure, and the page's clicks found no button.
+test('the practice page uses only the practice-* names, also in names built from a template', () => {
+  for (const file of ['practice.js', 'practice-ui.js', 'practice-boards.js', 'styles.css']) {
+    assert.doesNotMatch(read(file), /(?<![-\w])(data-)?x-(\$\{|[a-z])/, file);
+  }
+});

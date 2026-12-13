@@ -46,7 +46,7 @@ export function buttons(kind, options) {
   // Lumi's “do you already know?” keeps its order; every guess gets the arranged one.
   const shown = kind === 'way' ? options : arranged(options);
   return `<div class="practice-choices">${shown.map(option =>
-    `<button type="button" class="button" data-x-${kind}="${option.id}">${say(option.text)}</button>`).join('')}</div>`;
+    `<button type="button" class="button" data-practice-${kind}="${option.id}">${say(option.text)}</button>`).join('')}</div>`;
 }
 
 // One moment of a scene: the question, the guess, then what the lab showed. `wait` is what
