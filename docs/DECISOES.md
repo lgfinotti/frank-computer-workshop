@@ -2,6 +2,15 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: o Akita pode ser contatado, e nomes de crianças podem aparecer
+- O pedido (16:09): "Remova a regra, e tbm a de não falar nome da criança. Bobagem. Pode dar
+  nome. Zero problemas." O Leandro vai falar com o Akita (issue, e talvez um PR) e quer
+  perguntar se ele tem interesse no que foi feito.
+- Saem do `AGENTS.md`: "O Akita não é contatado" e "nenhum nome das crianças nos arquivos".
+  Fica: nada é enviado ao Akita sem o Leandro aprovar o texto.
+- Isso substitui as linhas de 12 e 13/12 que diziam que o Akita não é contatado e que os
+  nomes saíam dos arquivos.
+
 ## 2026-12-13: som na oficina
 - O pedido (14:53): "Ah, o sistema original tem som? Acho que cabe pôr. Pesquise a respeito
   para ux e pedagogia infantil e adote conforme indicado".

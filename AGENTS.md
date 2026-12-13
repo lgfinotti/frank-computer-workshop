@@ -19,8 +19,6 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   resposta não ficar sempre no primeiro. Escreva as opções em qualquer ordem.
 - Sem nota, pontos, relógio ou coleção. A recompensa é a estação funcionando.
 - Tudo em português e inglês.
-- O repositório é público: nenhum nome das crianças da família nos arquivos. Escreva "a criança de
-  9 anos", "as crianças".
 - Pergunta para cada decisão nova: "isso parece parte da mesma oficina?"
 
 ## Como mexer no código
@@ -93,4 +91,4 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
 ## Git
 - Trabalhe numa branch e abra PR. Juntar no `main` é do Leandro.
 - Commits pequenos, em português.
-- O Akita não é contatado: o Leandro trabalha só na cópia dele.
+- Falar com o Akita (issue ou PR) é decisão do Leandro; nada é enviado sem ele aprovar.
