@@ -1,0 +1,26 @@
+# Decisões do Leandro
+
+Cada decisão com a data e as palavras dele. A mais nova fica em cima.
+
+## 2026-12-13: começar
+- "Ok! Pode começar". Ordem combinada: testes do original e portão primeiro, depois os
+  arquivos de documentação, depois o capítulo 1 como piloto, numa branch com PR.
+
+## 2026-12-13: documentar tudo
+- "Legal! Importante manter documentação de tudo tbm, bem lembrado".
+  Daí os sete arquivos (`docs/` e `AGENTS.md`/`CLAUDE.md`) e o teste que confere que
+  existem.
+
+## 2026-12-13: testes, portões e mexer o mínimo
+- "Quero que existam testes/portões, regressão, sei lá, pesquise aselhores práticas para um
+  projeto desse, para evitar acúmulo/retorno de bugs. Tbm temos que mexer o mínimo possível
+  no código, mantendo a modularidade original, o tipo de escrita, cuidado, etc".
+  Daí os testes de caracterização, o portão no GitHub e a pasta `expansion/`.
+
+## 2026-12-12 e 13: o plano e a essência (conversa de revisão do projeto)
+- "não quero descaracterizar o projeto do Akita… manter fidelidade".
+- "Não, não vou perturbar ele. Tô trabalhando na minha cópia. E adorei o projeto que vc
+  escreveu. Apenas ressaltei que não quero perder a essencia". O Akita não é contatado.
+- "podemos expandir a história… sem ferir o lore original". Ver `HISTORIA.md`.
+- Os nomes técnicos ficam (porta E, relé, RAM…), com rodadas leves e divertidas.
+- O plano aprovado é o documento "Plano de rodadas e travas para a Oficina do Computador".

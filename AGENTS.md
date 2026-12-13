@@ -1,0 +1,47 @@
+# Regras para quem trabalha nesta cópia (pessoa ou IA)
+
+Esta é a cópia do Leandro da Oficina do Computador, do Akita
+(`akitaonrails/frank-computer-workshop`, commit `d5f5f20`). A cópia acrescenta prática
+curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Oficina.
+
+## Antes de começar
+1. Leia `docs/ESTADO.md` (onde parou) e `git log --oneline | head -20`.
+2. Só o que a tarefa toca: `docs/HISTORIA.md` para texto novo, `docs/MUDANCAS_NO_ORIGINAL.md`
+   antes de tocar num arquivo do Akita, `docs/TESTES.md` para rodar os testes.
+
+## A essência que não se perde
+- Uma máquina só, a Caixa-Luz, montada peça por peça. Toda rodada usa a peça daquele capítulo.
+- História primeiro. As rodadas são momentos da cena, ditas pelo personagem da lição.
+  A criança dá o palpite, testa no laboratório e vê o resultado na máquina, sem "certo" ou "errado".
+- O nome técnico vem depois da situação do dia a dia.
+- Sem nota, pontos, relógio ou coleção. A recompensa é a estação funcionando.
+- Tudo em português e inglês.
+- Pergunta para cada decisão nova: "isso parece parte da mesma oficina?"
+
+## Como mexer no código
+- O conteúdo novo fica em `expansion/`, ao lado dos arquivos do Akita, no mesmo estilo:
+  módulos ES simples, sem pacotes, sem montagem, nomes em inglês, aspas simples,
+  ponto e vírgula, comentários curtos, todo texto nas duas línguas.
+- Nos arquivos do Akita entram só pontos de ligação pequenos. Cada um vai para
+  `docs/MUDANCAS_NO_ORIGINAL.md` no mesmo commit, com o motivo. O portão confere.
+- O `README.md` do Akita não muda. O site continua sem `package.json` na raiz.
+- Os pacotes de teste ficam só em `tests/`.
+
+## Testes e portão
+- O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).
+- Os testes do original (`tests/unit/original.test.mjs`, `tests/browser/original.test.mjs`)
+  nunca mudam para caber uma mudança nova. Se precisar, é decisão do Leandro, anotada com
+  data em `docs/DECISOES.md`.
+- Todo bug vira primeiro um teste que falha; depois a correção. Vai para `docs/ACHADOS.md`.
+- Teste do navegador que falha e passa sozinho também vira achado.
+
+## Documentação
+- Mudou algo descrito em `docs/`, `AGENTS.md` ou `CLAUDE.md`: atualize no mesmo commit.
+- `docs/ESTADO.md` diz só o que vale hoje, com a linha "Atualizado em AAAA-MM-DD".
+- Decisão do Leandro entra em `docs/DECISOES.md` no mesmo dia, com as palavras dele.
+- Português simples e direto.
+
+## Git
+- Trabalhe numa branch e abra PR. Juntar no `main` é do Leandro.
+- Commits pequenos, em português.
+- O Akita não é contatado: o Leandro trabalha só na cópia dele.
