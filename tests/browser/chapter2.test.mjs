@@ -166,7 +166,7 @@ test('the whole of chapter 2 can be played in Portuguese, from the opening to th
     const lab = id === 'adder' ? parcelsDriver(page) : lightsDriver(page);
     await playMoments(page, id, lab);
     await doChallenge(page, id, lab);
-    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
+    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Logo depois, na estação/);
     if (id === 'bits') await playFourthLight(page);
     await page.screenshot({ path: join(shots, `chapter2-${id}-pt-BR.png`), fullPage: true });
   }

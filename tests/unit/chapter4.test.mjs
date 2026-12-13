@@ -154,17 +154,17 @@ const setups = {
   instructions: [(lab, see) => lab.send('0010', see), (lab, see) => lab.send('0101', see), (lab, see) => lab.send('0110', see), (lab, see) => lab.send('1000', see)],
   cpu: [['reset', 'phase'], ['phase'], ['phase'], ['step']],
   branch: [['reset', 'step', 'step'], steps(3), ['reset', ...steps(4)], steps(10)],
-  pixels: [['reset', ...steps(3)], ['operand', ...steps(3)], ['operand', ...steps(2)]]
+  pixels: [['reset', ...steps(3)], ['reset', ...steps(2)]]
 };
 
 // What each lab moment's answer must be, worked out from the labs, not from the data.
 const expected = {
-  clock: ['2', '2', '3'],
+  clock: ['2', '2', '0'],
   route: ['down', 'left', '2'],
   instructions: ['0010', '0101', '5', '10'],
   cpu: ['no', 'no', '2', '5'],
   branch: ['2', '1', '2', '5'],
-  pixels: ['101', '110', 'no']
+  pixels: ['101', 'no']
 };
 
 // Plays every moment of a lesson on its lab, guessing what the lab will show.
@@ -621,4 +621,30 @@ test('the page writes numbers below zero with the minus sign, and Akita’s mach
   const machine = new Machine([instruction('ADD', -1)]);
   machine.stepInstruction();
   assert.equal(machine.acc, 255, 'Akita’s accumulator goes from 0 to 255, so the walk is Tico’s');
+});
+
+test('revision of 13/12: button names, the counter read from the lab, 2 + 4 kept new, words in mission 4', () => {
+  const clock = chapter4.lessons.clock;
+  // Akita's clock lab says “Tap the bell | Dar um pulso” and “Hold counter | Segurar contador” (i18n.js).
+  for (const round of clock.rounds.slice(0, 3)) assert.match(round.set[1], /pulso/, 'the task uses the button’s word');
+  assert.match(clock.rounds[0].set[1], /«Dar um pulso»/);
+  assert.match(clock.rounds[2].set[1], /«Segurar contador»/);
+  // Hold on the whole time: the counter (state.value) stays at 0 while the bell rings three times.
+  assert.equal(clock.rounds[2].read, undefined, 'the answer is the counter, as for the other moments');
+  assert.equal(clock.answer({ ticks: 3, value: 0, hold: true }), '0');
+  assert.match(clock.rounds[2].say[1], /me adiantar/, 'Lumi’s own joke from Akita’s quote');
+  // “Draw with bits”: no moment runs 2 + 4, so the challenge's second case is new.
+  const pixels = chapter4.lessons.pixels;
+  assert.ok(!pixels.rounds.some(round => round.when && round.when({ pc: 3, acc: 6, out: 6, phase: 'Fetch', last: 2, second: 4 })),
+    'no lab moment settles on 2 + 4');
+  assert.equal(pixels.rounds[1].when, undefined);
+  assert.equal(pixels.rounds[1].answer, '8', 'the fourth square is worth 8, like Nori’s fourth light');
+  // Mission 4: the first guess is in words; “[0]” is named after, as locker 0.
+  const [first, second] = chapter4.mission.steps;
+  assert.deepEqual(first.predict.choices.map(option => option.id), ['LOAD', 'ADD', 'OUT']);
+  assert.ok(!first.predict.choices.some(option => /\[0\]/.test(option.text.join())), 'no READ [0] before it is shown');
+  assert.match(first.predict.results()[1], /armário 0/);
+  assert.match(chapter4.mission.intro[0].text[1], /armário 0 da RAM/);
+  assert.equal(second.predict.ask[1], 'Depois da busca, qual fase vem?');
+  assert.match(chapter4.mission.steps[3].hint[1], /Nesta Caixa-Luz/, 'one pulse = one whole order, on this Glowbox');
 });

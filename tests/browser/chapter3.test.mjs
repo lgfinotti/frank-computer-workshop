@@ -55,7 +55,7 @@ async function openLesson(page, id) {
 // Each moment: the guess, then what to do on the lab. The answers come from Akita's labs.
 const moments = {
   latch: [['up', page => presses(page, ['raise'])], ['up', page => presses(page, ['release'])],
-    ['down', page => presses(page, ['lower', 'release'])], ['latch']],
+    ['down', page => presses(page, ['lower', 'release'])], ['nobody']],
   memory: [['1', (page, lab) => lab.write(2, 1)], ['1', (page, lab) => lab.write(3, 0)],
     ['same', async (page, lab) => { await lab.door(2); await lab.input(0); }], ['2', (page, lab) => lab.write(0, 1)], ['address']],
   storage: [['no', page => presses(page, ['edit', 'power', 'power'])], ['yes', page => presses(page, ['edit', 'save', 'power', 'power'])],
@@ -114,7 +114,7 @@ test('the whole of chapter 3 can be played in Portuguese, from the opening to th
     const lab = lockersDriver(page);
     await playMoments(page, id, lab);
     await doChallenge(page, id, lab);
-    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
+    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Logo depois, na estação/);
     await page.screenshot({ path: join(shots, `chapter3-${id}-pt-BR.png`), fullPage: true });
   }
   await playBoard(page, '.x-mission', missionMoves.slice(0, 2), 'Missão', 0, missionMoves.length);

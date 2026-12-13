@@ -162,7 +162,7 @@ const either = {
     lab(['Two visitors arrive together, one on each side. Both press.', 'Duas visitas chegam juntas, uma de cada lado. As duas apertam.'],
       ['Does the bell ring?', 'A campainha toca?'],
       ['Press both buttons, then test the case.', 'Aperte os dois botões e teste o caso.'], tested(true, true)),
-    lab(['The dock is empty. Nobody presses anything.', 'O cais está vazio. Ninguém aperta nada.'],
+    lab(['The dock is empty. Nobody presses anything. Time for my snack!', 'O cais está vazio. Ninguém aperta nada. Hora de eu ir lanchar!'],
       ['Does the bell ring?', 'A campainha toca?'],
       ['Leave both buttons off, then test the case.', 'Deixe os dois botões desligados e teste o caso.'], tested(false, false)),
     talk(['I keep thinking about the gate with two keys.', 'Fico pensando no portão das duas chaves.'],
@@ -182,7 +182,7 @@ const either = {
   guide: ['Visitors come from one side, the other, or both. Tico then compares this bell with the gate.',
     'As visitas chegam por um lado, pelo outro ou pelos dois. Depois Tico compara a campainha com o portão.'],
   bridge: [
-    line('Lumi', 'Look, the sun is going down. When it gets dark, who turns on the light?', 'Olha, o sol está indo embora. Quando escurecer, quem acende a luz?')
+    line('Lumi', 'The day went by fast. The sun is already setting: when it gets dark, who turns on the light?', 'O dia passou rapidinho. O sol já está indo embora: quando escurecer, quem acende a luz?')
   ]
 };
 
@@ -205,10 +205,10 @@ const invert = {
     talk(['The sensor sends 1 when it’s bright.', 'O sensor manda 1 quando está claro.'],
       ['A 1 goes in. What comes out to the lamp?', 'Entrou 1. O que sai para a lâmpada?'],
       [choice('one', '1: the lamp shines', '1: a lâmpada acende'), choice('zero', '0: the lamp stays dark', '0: a lâmpada fica apagada')], 'zero',
-      ['It flips the signal: 1 in, 0 out. 0 in, 1 out.', 'Ele vira o sinal ao contrário: entra 1, sai 0. Entra 0, sai 1.']),
+      ['The night-light circuit flips the signal: 1 in, 0 out. 0 in, 1 out.', 'O circuito da luz noturna vira o sinal ao contrário: entra 1, sai 0. Entra 0, sai 1.']),
     talk(['People say rules like this every day.', 'A gente fala regras assim todo dia.'],
       ['Which sentence works like the night light?', 'Qual frase funciona como a luz noturna?'],
-      [choice('not', 'If it is NOT raining, we play outside.', 'Se NÃO está chovendo, a gente brinca lá fora.'),
+      [choice('not', 'If it is not raining, we play outside.', 'Se não está chovendo, a gente brinca lá fora.'),
         choice('same', 'If it is raining, we take an umbrella.', 'Se está chovendo, a gente leva guarda-chuva.')], 'not',
       ['Doing the opposite of the signal is what engineers call a NOT gate.', 'Fazer o contrário do sinal é o que os engenheiros chamam de porta NÃO.'])
   ],
@@ -283,7 +283,7 @@ const mission = {
   number: 1,
   after: 'rules',
   intro: [
-    line('Nori', 'On the Glowbox, the lamp stands in for the gate, the bell and the path light.', 'Na Caixa-Luz, a lâmpada faz o papel do portão, da campainha e da luz do caminho.')
+    line('Nori', 'On the Glowbox, the lamp stands in for the gate, the bell and the night light.', 'Na Caixa-Luz, a lâmpada faz o papel do portão, da campainha e da luz noturna.')
   ],
   steps: [
     step('Lumi', ['The visitor is on the way. First, the Glowbox needs power.', 'A visita está a caminho. Primeiro, a Caixa-Luz precisa de energia.'],
@@ -292,7 +292,7 @@ const mission = {
       ({ power }) => power),
     step('Nori', ['The gate rule: it opens only with key A and key B.', 'A regra do portão: abre só com a chave A e a chave B.'],
       ['Pick that rule and make the lamp shine.', 'Escolha essa regra e faça a lâmpada acender.'],
-      ['Both keys, or nothing. Which rule says “both”?', 'As duas chaves, ou nada. Qual regra diz «as duas»?'],
+      ['Both keys, or nothing. Which rule says “Both A and B”?', 'As duas chaves, ou nada. Qual regra diz «A e B juntos»?'],
       ({ power, rule, lamp }) => power && rule === 'both' && lamp),
     step('Tico', ['The bell: a visitor may press on either side.', 'A campainha: a visita pode apertar de qualquer lado.'],
       ['Pick the rule where one button is enough, and ring it with B only.', 'Escolha a regra em que um botão basta e toque só com o B.'],
@@ -302,7 +302,7 @@ const mission = {
       ['Pick the rule that shines when A is off, and make it shine.', 'Escolha a regra que acende quando A está desligada e faça acender.'],
       ['My trick again: shine when there is no light. A must be off.', 'O meu truque de novo: brilhar quando não tem luz. O A precisa estar desligado.'],
       ({ power, rule, a, lamp }) => power && rule === 'dark' && !a && lamp),
-    step('Nori', ['Let’s check the morning too.', 'Vamos conferir a manhã também.'],
+    step('Nori', ['What about early tomorrow? Let’s check that the night light turns off by itself.', 'E amanhã cedo? Vamos conferir se a luz noturna apaga sozinha.'],
       ['Keep the night rule and show the lamp going dark when A turns on.', 'Mantenha a regra da noite e mostre a lâmpada apagando quando A liga.'],
       ['Morning means A is on. The night light should rest.', 'Manhã quer dizer A ligado. A luz noturna deve descansar.'],
       ({ power, rule, a, lamp }) => power && rule === 'dark' && a && !lamp),
@@ -318,13 +318,14 @@ export const chapter1 = {
   first: 'power',
   opening: [
     line('Lumi', 'Night at the dock. I blink and blink, but I can’t light the whole station alone.', 'Noite no cais. Eu pisco, pisco… mas sozinha não ilumino a estação inteira.'),
-    line('Nori', 'I found a battery on the workbench! And a lamp with no wires at all.', 'Achei uma bateria na bancada! E uma lâmpada sem fio nenhum.'),
+    line('Nori', 'On the workbench I found a battery and a lamp, still with no wires. It’s the start of a Glowbox!', 'Achei na bancada uma bateria e uma lâmpada, ainda sem fios. É o começo de uma Caixa-Luz!'),
     line('Tico', 'With the station lit, I can find my way to the dock.', 'Com a estação acesa, eu acho o caminho do cais.')
   ],
   lessons: { power, relay, gates, either, invert, rules },
   mission,
   closing: [
     line('Lumi', 'The dock path is lit for visitors!', 'O caminho do cais está iluminado para as visitas!'),
-    line('Nori', 'And the Glowbox got its lamp and its switch board.', 'E a Caixa-Luz ganhou lâmpada e painel de chaves.')
+    line('Nori', 'And the Glowbox got its lamp and its switch board.', 'E a Caixa-Luz ganhou lâmpada e painel de chaves.'),
+    line('Tico', 'With light, I can find the dock. Maybe one day I’ll find my way back too.', 'Com luz, eu acho o cais. Um dia, quem sabe, acho também o meu caminho de volta.')
   ]
 };

@@ -136,7 +136,7 @@ test('the whole of chapter 1 can be played in Portuguese, from the opening to th
     const lab = labDriver(page, id);
     await playMoments(page, id, lab);
     await doChallenge(page, id, lab);
-    assert.match(await page.locator('.x-challenge').textContent(), /Enquanto isso, na estação/);
+    assert.match(await page.locator('.x-challenge').textContent(), /Logo depois, na estação/);
     await page.screenshot({ path: join(shots, `chapter1-${id}-pt-BR.png`), fullPage: true });
   }
   for (const [index, moves] of missionMoves.entries()) {

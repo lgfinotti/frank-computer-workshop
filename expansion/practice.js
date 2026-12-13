@@ -13,7 +13,7 @@ import { chapter2 } from './chapter2.js';
 import { chapter3 } from './chapter3.js';
 import { chapter4 } from './chapter4.js';
 import { chapter5 } from './chapter5.js';
-import { Challenge, Mission, Scene, boardView, stepCPUPhase } from './rounds.js';
+import { Challenge, Mission, Scene, arranged, boardView, stepCPUPhase } from './rounds.js';
 import { createStore } from './store.js';
 import { fill, pick, reactions, ui } from './text.js';
 
@@ -48,7 +48,9 @@ function speech(speaker, html) {
 const story = lines => lines.map(({ speaker, text }) => speech(speaker, say(text))).join('');
 
 function buttons(kind, options) {
-  return `<div class="x-choices">${options.map(option =>
+  // Lumi's “do you already know?” keeps its order; every guess gets the arranged one.
+  const shown = kind === 'way' ? options : arranged(options);
+  return `<div class="x-choices">${shown.map(option =>
     `<button type="button" class="button" data-x-${kind}="${option.id}">${say(option.text)}</button>`).join('')}</div>`;
 }
 

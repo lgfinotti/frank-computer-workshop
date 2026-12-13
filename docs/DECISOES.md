@@ -2,6 +2,32 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: revisão da equipe (pedagogia, roteiro e fidelidade ao Akita)
+- O pedido: "Agora vamos chamar uma equipe pedagógica e roteiristas infantis para rever toda a
+  história e dinâmica pedagogica. O objetivo é deixar a história coerente, fluida e bem
+  amarrada e ter uma boa cadência e ritmo nos exercícios, podendo a equipe criar novas etapas e
+  exercícios ou dinâmicas, além de alterações na história, se isso for um ganho indiscutível
+  para o aprendizado deles. Sempre atento a regra de manter a estrutura de códigos como o Akita
+  montou, mudar o mínimo necessário, se manter fiel ao espírito e história originais,
+  documentar, testar".
+- Três leituras da trilha inteira (texto do Akita mais a expansão): pedagogia, roteiro infantil
+  e fidelidade ao Akita. Os pareceres ficam em `docs/revisao-2026-12-13/`. As correções
+  pequenas e claras entraram direto; as quatro grandes foram para ele.
+- As quatro grandes, com a resposta dele: "Faça o que a equipe achar recomendado, podendo até
+  explorar novas opções."
+  1. O último momento de dez lições perguntava "Como se chama…?" com duas opções absurdas.
+     Agora pergunta sobre a ideia, e o nome vem na explicação.
+  2. O caminho de volta do Tico aparece no fecho dos capítulos 1, 2 e 3 (o Akita põe o
+     caminho de volta como objetivo da trilha; nada diz de onde ele volta).
+  3. «Ordens em palavras» fica como está no plano aprovado, com cinco momentos e o desafio. A
+     equipe viu peso e repetição, mas as duas coisas já se resolvem: o nome «programa» passa a
+     ser dado uma vez só (no capítulo 5 a criança lembra), e o Guia marca a pausa (item 4).
+  4. O Guia do capítulo 4 marca dois bons lugares para parar no dia: depois de «Ordens em
+     palavras» e depois do desafio de «Pule ou volte».
+  - Opção nova, achada na conferência: em 32 das 41 perguntas a resposta era o primeiro
+    botão. Os botões agora aparecem numa ordem fixa própria de cada pergunta (sobram 9 de 41
+    com a resposta em primeiro, menos que o acaso). Ver `ACHADOS.md` 6.
+
 ## 2026-12-13: capítulo 5
 - "Vamos ao capítulo 5". Numa branch nova, `claude/oficina-capitulo-5`, em cima da do treino
   (PR 5), pelo plano, sem mexer na ordem nem nas lições do Akita.

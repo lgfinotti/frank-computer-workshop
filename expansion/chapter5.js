@@ -48,8 +48,8 @@ const turtle = {
   hint: ['FORWARD walks the squares ahead of my nose. A turn only moves my nose.',
     'O AVANCE anda as casas à frente do meu nariz. A curva só mexe o nariz.'],
   rounds: [
-    lab(['I start on column 4, row 4, nose to the right. The first line says FORWARD 2.',
-      'Eu começo na coluna 4, linha 4, nariz para a direita. A primeira linha diz AVANCE 2.'],
+    lab(['I start on column 4, row 4, nose to the right (“Facing: East”). The first line says FORWARD 2.',
+      'Começo na coluna 4, linha 4, nariz para a direita («Direção: Leste»). A primeira linha diz AVANCE 2.'],
     ['Which column do I reach?', 'Em que coluna eu chego?'],
     [`Load the starting program (${startEn}), reset and take one Step command.`,
       `Carregue o programa inicial (${startPt}), reinicie e dê um Passo de comando.`],
@@ -76,10 +76,10 @@ const turtle = {
       { choices: [square('6,3', 6, 3), square('6,5', 6, 5), square('5,4', 5, 4)], results: at }),
     talk(['You wrote the orders in words, and the machine followed them one line at a time.',
       'Você escreveu as ordens em palavras, e a máquina seguiu uma linha de cada vez.'],
-    ['What do we call a list of orders written for a machine to follow?', 'Como se chama uma lista de ordens escrita para a máquina seguir?'],
-    [choice('program', 'A program', 'Um programa'), choice('map', 'A map', 'Um mapa'), choice('bell', 'A bell', 'Um sino')], 'program',
-    ['A program. Each line is an order, and the machine follows them in the order you wrote.',
-      'Um programa. Cada linha é uma ordem, e a máquina segue na ordem em que você escreveu.'])
+    ['Nori already wrote a list like this in the order book. Remember its name?', 'A Nori já escreveu uma lista assim no caderno de ordens. Lembra o nome?'],
+    [choice('program', 'A program', 'Um programa'), choice('pulse', 'A pulse', 'Um pulso'), choice('address', 'An address', 'Um endereço')], 'program',
+    ['A program, like Nori’s. The machine turns each line into instructions in bits.',
+      'Um programa, como o da Nori. A máquina traduz cada linha em instruções de bits.'])
   ],
   challenge: {
     reached: state => finished(state, longer),
@@ -93,7 +93,7 @@ const turtle = {
     'Quatro momentos no laboratório leem o programa de três linhas e dizem onde o Tico para; o último dá o nome programa.'],
   bridge: [
     line('Lumi', 'Look at my map: all four sides have the same two orders.', 'Olhe meu mapa: os quatro lados têm as mesmas duas ordens.'),
-    line('Tico', 'Type them four times? There must be a shorter way!', 'Digitar tudo quatro vezes? Deve ter um jeito mais curto!')
+    line('Tico', 'Walk, turn, walk, turn… Four times the same thing. I’ll get dizzy!', 'Ando, viro, ando, viro… Quatro vezes a mesma coisa. Vou ficar tonto!')
   ]
 };
 
@@ -113,7 +113,7 @@ const repeat = {
   answer: state => String(state.lit),
   hint: ['Inside the brackets is one side. REPEAT says how many times.', 'Dentro dos colchetes está um lado. O REPITA diz quantas vezes.'],
   rounds: [
-    lab(['My map says REPEAT 4 [ FORWARD 4 RIGHT 90 ].', 'Meu mapa diz REPITA 4 [ AVANCE 4 DIREITA 90 ].'],
+    lab(['With REPEAT, I write just one side: REPEAT 4 [ FORWARD 4 RIGHT 90 ].', 'Com o REPITA, eu escrevo um lado só: REPITA 4 [ AVANCE 4 DIREITA 90 ].'],
       ['How many squares will Tico walk in all?', 'Quantas casas o Tico vai andar ao todo?'],
       ['Load the starting program, reset and press Run.', 'Carregue o programa inicial, reinicie e aperte Rodar.'],
       state => finished(state, squareOf(4)),
@@ -121,8 +121,9 @@ const repeat = {
         // Before the first moment: does the child already know how to make a computer repeat?
         fork: {
           lines: [
-            line('Lumi', 'FORWARD 4, RIGHT 90, four times in a row. That’s a lot of typing!', 'AVANCE 4, DIREITA 90, quatro vezes seguidas. Que trabalheira para digitar!'),
-            line('Tico', 'Could we just say it once: do this four times?', 'Será que dá para dizer uma vez só: faça isso quatro vezes?')
+            line('Lumi', 'Remember the station’s count? The machine went back to address 1 and did the orders again.',
+              'Lembra da contagem da estação? A máquina voltava ao endereço 1 e fazia as ordens de novo.'),
+            line('Tico', 'And in the drawing, can we do something like that?', 'E no desenho, será que dá para fazer parecido?')
           ],
           ask: ['Do you already know how to make a computer repeat orders, without typing them again?',
             'Você já sabe fazer o computador repetir ordens, sem digitar tudo de novo?'],
@@ -159,7 +160,7 @@ const repeat = {
         results: state => [`One side is missing: Tico stopped on column ${state.x}, row ${state.y}, away from the start.`,
           `Falta um lado: o Tico parou na coluna ${state.x}, linha ${state.y}, longe do começo.`]
       }),
-    lab([`A square came out twisted: ${twistedEn}.`, `Um quadrado saiu torto: ${twistedPt}.`],
+    lab([`I wanted a side-4 square, but it came out twisted: ${twistedEn}.`, `Queria um quadrado de lado 4, mas saiu torto: ${twistedPt}.`],
       ['Which order is the one too many?', 'Qual ordem está sobrando?'],
       ['Type it, load it and run it. Watch Tico after each turn.', 'Digite, carregue e rode. Olhe o Tico depois de cada curva.'],
       state => finished(state, twisted),
@@ -171,9 +172,11 @@ const repeat = {
       }),
     talk(['With REPEAT, two orders make all four sides, and one change reaches every side.',
       'Com o REPITA, duas ordens fazem os quatro lados, e uma troca chega a todos.'],
-    ['What do we call orders that run again and again?', 'Como se chamam ordens que rodam de novo e de novo?'],
-    [choice('loop', 'A loop', 'Um laço'), choice('turn', 'A turn', 'Uma curva'), choice('signal', 'A signal', 'Um sinal')], 'loop',
-    ['A loop. REPEAT says how many times, and the brackets say what.', 'Um laço. O REPITA diz quantas vezes, e os colchetes dizem o quê.'])
+    ['REPEAT and the countdown that went back to address 1: what do both do?', 'O REPITA e a contagem que voltava ao endereço 1: o que os dois fazem?'],
+    [choice('again', 'Run the same orders again', 'Fazem as mesmas ordens de novo'), choice('squares', 'Draw squares', 'Desenham quadrados'),
+      choice('add', 'Add 1', 'Somam 1')], 'again',
+    ['Both repeat. Orders that run again and again make a loop. REPEAT says how many times.',
+      'Os dois repetem. Ordens que rodam de novo e de novo formam um laço. O REPITA diz quantas vezes.'])
   ],
   challenge: {
     // A closed square with REPEAT, then a bigger one with only the side changed.
@@ -193,8 +196,8 @@ const repeat = {
     checks: ['A square ran with REPEAT, then a bigger one with only the side number changed, and the child chose 4 sides.',
       'Um quadrado rodou com REPITA e depois um maior, só com o número do lado trocado, e a criança escolheu 4 lados.']
   },
-  guide: ['Before the first moment, Lumi asks whether the child already knows how to make a computer repeat orders; a child who knows can go straight to the challenge. Four lab moments count the squares, change one number, drop a side and find the extra order; the last one names the loop.',
-    'Antes do primeiro momento, a Lumi pergunta se a criança já sabe fazer o computador repetir ordens; quem já sabe pode ir direto ao desafio. Quatro momentos no laboratório contam as casas, trocam um número, tiram um lado e acham a ordem sobrando; o último dá o nome laço.'],
+  guide: ['Before the first moment, Lumi asks whether the child already knows how to make a computer repeat orders; a child who knows can go straight to the challenge. Lumi first recalls chapter 4’s countdown, which went back to address 1. Four lab moments count the squares, change one number, drop a side and find the extra order in a square meant to have sides of 4; the last one names the loop. As Akita’s Guide says, REPEAT is unrolled when the program loads, while the countdown repeats with jumps while it runs.',
+    'Antes do primeiro momento, a Lumi pergunta se a criança já sabe fazer o computador repetir ordens; quem já sabe pode ir direto ao desafio. Antes, a Lumi lembra a contagem do capítulo 4, que voltava ao endereço 1. Quatro momentos no laboratório contam as casas, trocam um número, tiram um lado e acham a ordem sobrando num quadrado que devia ter lado 4; o último dá o nome laço. Como diz o Guia do Akita, o REPITA é desdobrado quando o programa carrega; a contagem repete com saltos durante a execução.'],
   bridge: [
     line('Nori', 'The drawing works. But what happens inside the machine on each step?', 'O desenho funciona. Mas o que acontece lá dentro da máquina em cada passo?'),
     line('Tico', 'Let’s open the machine and follow one move.', 'Vamos abrir a máquina e seguir um movimento só.')
@@ -266,10 +269,11 @@ const capstone = {
     checks: ['FORWARD 1 ran one instruction at a time from the start up to PLOT, and the child chose step 7.',
       'O AVANCE 1 rodou uma instrução de cada vez, do começo até MARCAR, e a criança escolheu o passo 7.']
   },
-  guide: ['Four lab moments ask, step by step, whether the position in RAM, the screen or neither changes; the turn shows that the screen stays the same.',
-    'Quatro momentos no laboratório perguntam, passo a passo, se muda a posição na RAM, a tela ou nenhuma das duas; a curva mostra que a tela fica igual.'],
+  guide: ['Four lab moments ask, step by step, whether the position in RAM, the screen or neither changes; the turn shows that the screen stays the same. After the challenge, Tico says that his FORWARD 1 became 7 CPU instructions: one of Tico’s commands hides several instructions.',
+    'Quatro momentos no laboratório perguntam, passo a passo, se muda a posição na RAM, a tela ou nenhuma das duas; a curva mostra que a tela fica igual. Depois do desafio, o Tico diz que o AVANCE 1 dele virou 7 instruções da CPU: um comando do Tico esconde várias instruções.'],
   bridge: [
-    line('Tico', 'Now the Glowbox! With the drawing screen, it is complete.', 'Agora a Caixa-Luz! Com a tela de desenho, ela fica completa.'),
+    line('Tico', 'My FORWARD 1 became 7 CPU instructions! Now the Glowbox: with the drawing screen, it is complete.',
+      'Meu AVANCE 1 virou 7 instruções da CPU! Agora a Caixa-Luz: com a tela de desenho, ela fica completa.'),
     line('Nori', 'The CPU’s number will tell Tico how far to walk.', 'O número da CPU vai dizer ao Tico quanto andar.')
   ]
 };
@@ -329,7 +333,7 @@ const mission = {
   intro: [line('Tico', 'The drawing screen takes the number in the window and turns it into my steps.',
     'A tela de desenho pega o número da janela e transforma nos meus passos.')],
   steps: [
-    step('Lumi', ['The station sends 2 to the Glowbox.', 'A estação manda 2 para a Caixa-Luz.'],
+    step('Lumi', ['Let’s start with 2 on the switches.', 'Vamos começar com 2 nas chaves.'],
       ['Power on, send 2, keep it in RAM, load it into the CPU and run until the window shows it.',
         'Ligue, mande 2, guarde na RAM, pegue da RAM e rode até a janela mostrar.'],
       ['Two is B alone. The CPU reads it, adds 1 and sends it to the window.', 'Dois é só a B. A CPU lê, soma 1 e manda para a janela.'],
@@ -338,13 +342,13 @@ const mission = {
         view => String(view.output), windowNow)),
     step('Tico', ['My drawing starts with FORWARD SIGNAL. SIGNAL is the number in the window.', 'Meu desenho começa com AVANCE SINAL. SINAL é o número da janela.'],
       ['Load the drawing from the CPU’s number.', 'Carregue o desenho com o número da CPU.'],
-      ['Use the button that loads the drawing.', 'Use o botão que carrega o desenho.'],
+      ['Use “Load from CPU output”.', 'Use «Carregar com a saída da CPU».'],
       view => drew(view, 3, 0),
       predict(['How many squares will FORWARD SIGNAL walk?', 'Quantas casas o AVANCE SINAL vai andar?'], [number(3), number(2), number(1)],
         view => String(view.drawing.signal), view => [`SIGNAL holds ${view.drawing.signal}.`, `O SINAL guarda ${view.drawing.signal}.`])),
     step('Nori', ['Tico starts on column 4, row 4, nose to the right.', 'O Tico começa na coluna 4, linha 4, nariz para a direita.'],
       ['Take one drawing command.', 'Execute um comando de desenho.'],
-      ['One command at a time, not one instruction.', 'Um comando de cada vez, não uma instrução.'],
+      ['Press “Step a drawing command” once: one command at a time.', 'Aperte «Executar um comando de desenho» uma vez: um comando de cada vez.'],
       view => drew(view, 3, 1),
       predict(['Which column does Tico reach?', 'Em que coluna o Tico chega?'], [number(7), number(6), number(5)],
         view => String(view.drawing.x), ticoOn)),
@@ -360,7 +364,7 @@ const mission = {
       view => drew(view, 3, 3),
       predict(['Which row does Tico reach?', 'Em que linha o Tico chega?'], [number(6), number(4), number(2)],
         view => String(view.drawing.y), ticoOn)),
-    step('Nori', ['A longer way back: the station sends 4 this time.', 'Um caminho de volta mais longo: agora a estação manda 4.'],
+    step('Nori', ['A longer way back: this time we put 4 on the switches.', 'Um caminho de volta mais longo: agora vamos pôr 4 nas chaves.'],
       ['Send 4, keep it, run the CPU, load the drawing and take one drawing command.',
         'Mande 4, guarde, rode a CPU, carregue o desenho e execute um comando de desenho.'],
       ['Four is A alone. The window will show one more than RAM.', 'Quatro é só a A. A janela vai mostrar um a mais que a RAM.'],
@@ -376,7 +380,7 @@ export const chapter5 = {
   opening: [
     line('Tico', 'The machine follows orders now. Can it draw my way back?', 'A máquina já segue ordens. Será que ela desenha o meu caminho de volta?'),
     line('Lumi', 'Only if we write the orders for it, one per line.', 'Só se a gente escrever as ordens para ela, uma por linha.'),
-    line('Nori', 'Then we type, we repeat, and we open the machine to look inside.', 'Então vamos digitar, repetir e abrir a máquina para olhar por dentro.')
+    line('Nori', 'Then I’ll take the keyboard. Tico, get that nose ready!', 'Então eu cuido do teclado. Tico, prepara esse nariz!')
   ],
   review,
   lessons: { turtle, repeat, capstone },
@@ -390,15 +394,15 @@ export const chapter5 = {
     name: 'free-5',
     title: ['Free project', 'Projeto livre'],
     lines: [
-      line('Nori', 'Before the station reopens, leave your mark on its map, like everyone who helped.',
-        'Antes de a estação reabrir, deixe sua marca no mapa dela, como quem ajudou.'),
+      line('Nori', 'Before the station reopens, leave your mark on its map, so everyone knows who helped.',
+        'Antes de a estação reabrir, deixe sua marca no mapa dela, para todo mundo saber quem ajudou.'),
       line('Lumi', 'Draw the first letter of your name in the lab above.', 'Desenhe a primeira letra do seu nome no laboratório lá em cima.'),
       line('Tico', 'Then call a grown-up to see it. They confirm it.', 'Depois chame um adulto para ver. É ele quem confere.')
     ],
     waiting: ['Waiting for a grown-up to look.', 'Esperando um adulto olhar.'],
     confirmed: ['A grown-up saw your letter on the station’s map.', 'Um adulto viu sua letra no mapa da estação.'],
-    guide: ['The child draws the first letter of their name in the “Open the machine” lab. Look at it together, then confirm it here.',
-      'A criança desenha a primeira letra do nome no laboratório de «Abra a máquina». Olhem juntos e confirme aqui.'],
+    guide: ['The child draws the first letter of their name in the “Open the machine” lab. Tico only turns at right angles: letters with a diagonal (A, M, N, V…) come out as steps, and that is fine. Look at it together, then confirm it here.',
+      'A criança desenha a primeira letra do nome no laboratório de «Abra a máquina». O Tico só vira em ângulo reto: letras com diagonal (A, M, N, V…) saem em degraus, e tudo bem. Olhem juntos e confirme aqui.'],
     release: ['I saw the letter', 'Vi a letra']
   }
 };

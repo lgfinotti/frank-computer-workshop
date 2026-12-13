@@ -118,7 +118,7 @@ test('the whole of chapter 5 can be played in Portuguese, from the opening to th
     await playMoments(page, id);
     await challenges[id](page);
     await page.waitForSelector('#challenge .x-done:not([hidden])');
-    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
+    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Logo depois, na estação/);
     await page.screenshot({ path: join(shots, `chapter5-${id}-pt-BR.png`), fullPage: true });
   }
   for (const [index, [guess, moves]] of missionMoves.entries()) {

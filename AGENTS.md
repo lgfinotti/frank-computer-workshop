@@ -13,7 +13,10 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
 - Uma máquina só, a Caixa-Luz, montada peça por peça. Toda rodada usa a peça daquele capítulo.
 - História primeiro. As rodadas são momentos da cena, ditas pelo personagem da lição.
   A criança dá o palpite, testa no laboratório e vê o resultado na máquina, sem "certo" ou "errado".
-- O nome técnico vem depois da situação do dia a dia.
+- O nome técnico vem depois da situação do dia a dia. O último momento de uma lição pergunta
+  sobre a ideia, nunca "Como se chama…?"; o nome vem na explicação (revisão de 13/12).
+- Os botões de palpite aparecem numa ordem própria (`arranged`, em `expansion/rounds.js`), para a
+  resposta não ficar sempre no primeiro. Escreva as opções em qualquer ordem.
 - Sem nota, pontos, relógio ou coleção. A recompensa é a estação funcionando.
 - Tudo em português e inglês.
 - Pergunta para cada decisão nova: "isso parece parte da mesma oficina?"

@@ -68,7 +68,7 @@ const steps = n => Array(n).fill('step');
 // Each moment: the guess, then what to do on the lab. The answers come from Akita's labs.
 const moments = {
   clock: [['2', page => presses(page, ['reset', 'tick', 'tick'])], ['2', page => presses(page, ['reset', 'tick', 'hold', 'tick', 'hold', 'tick'])],
-    ['3', page => presses(page, ['reset', 'hold', 'tick', 'tick', 'tick'])], [chapter4.lessons.clock.rounds[3].answer]],
+    ['0', page => presses(page, ['reset', 'hold', 'tick', 'tick', 'tick'])], [chapter4.lessons.clock.rounds[3].answer]],
   route: [['down', page => presses(page, ['clear', 'right', 'step'])], ['left', page => presses(page, ['clear', 'left', 'left', 'step', 'step'])],
     ['2', page => presses(page, ['clear', 'forward', 'forward', 'step', 'step'])], [chapter4.lessons.route.rounds[3].answer]],
   instructions: [['0010', (page, lab) => lab.send('0010')], ['0101', (page, lab) => lab.send('0101')], ['5', (page, lab) => lab.send('0110')],
@@ -77,13 +77,13 @@ const moments = {
     ['5', page => presses(page, ['step'])]],
   branch: [['2', page => presses(page, ['reset', 'step', 'step'])], ['1', page => presses(page, steps(3))],
     ['2', page => presses(page, ['reset', ...steps(4)]), page => playBehindZero(page)], ['5', page => presses(page, steps(10))], [chapter4.lessons.branch.rounds[4].answer]],
-  pixels: [['101', page => presses(page, ['reset', ...steps(3)])], ['110', page => presses(page, ['operand', ...steps(3)])],
-    ['no', page => presses(page, ['operand', ...steps(2)])], ['011'], ['111']],
+  pixels: [['101', page => presses(page, ['reset', ...steps(3)])], [chapter4.lessons.pixels.rounds[1].answer],
+    ['no', page => presses(page, ['reset', ...steps(2)])], ['011'], ['111']],
   // “Orders in words”: how many times to carry out the next order on the copy's small machine.
   orders: [['2', 1], ['3', 2], ['3', 3], ['5', 3], [extra.rounds[4].answer, 0]].map(([guess, runs]) =>
     [guess, runs && (async page => { for (let i = 0; i < runs; i++) await page.click(`${orders} [data-x-run]`); })]),
   // “Behind zero”: Tico's steps on the planks.
-  behind: [['-1', ['back', 'back', 'back']], ['-3', ['back', 'back']], ['forward', ['forward', 'forward']], ['-5'], ['negative']]
+  behind: [['-1', ['back', 'back', 'back']], ['-3', ['back', 'back']], ['forward', ['forward', 'forward']], ['-5'], ['colder']]
     .map(([guess, walk]) => [guess, walk && (async page => { for (const step of walk) await page.click(`${planks} [data-x-step="${step}"]`); })]),
   // The opening review on four lights worth 8, 4, 2 and 1.
   review: [['1101', page => lights(page, '1101')], ['6', page => lights(page, '0110')], [chapter4.review.rounds[2].answer]]
@@ -148,7 +148,7 @@ async function playBehindZero(page) {
   assert.match(await page.locator('.x-practice .x-moment').textContent(), /tábuas do cais/);
   assert.equal(await page.locator('.x-practice [data-x-choice]').count(), 0, 'the count waits for the planks');
   await playMoments(page, 'behind', null, planks);
-  assert.match(await page.locator(`${planks} .x-challenge`).textContent(), /Voltemos à contagem/);
+  assert.match(await page.locator(`${planks} .x-challenge`).textContent(), /Vamos voltar à contagem/);
   await page.waitForSelector('.x-practice [data-x-choice="2"]');
 }
 
@@ -169,7 +169,7 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
     await playMoments(page, id, lab);
     await challenges[id](page, lab);
     await page.waitForSelector('#challenge .x-done:not([hidden])');
-    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
+    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Logo depois, na estação/);
     if (id === 'route') await playOrders(page);
     await page.screenshot({ path: join(shots, `chapter4-${id}-pt-BR.png`), fullPage: true });
   }

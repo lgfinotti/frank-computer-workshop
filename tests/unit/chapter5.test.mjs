@@ -64,7 +64,7 @@ const plays = {
 };
 const expected = {
   turtle: ['6', 'no', '6,5', '6,3', 'program'],
-  repeat: ['16', 'all', 'no', 'forward-2', 'loop'],
+  repeat: ['16', 'all', 'no', 'forward-2', 'again'],
   capstone: ['none', 'ram', 'screen', 'no']
 };
 

@@ -103,6 +103,10 @@ Da pasta `tests/`:
   cópia da mesa de texto do Akita; programa e laço só depois da cena; os três desafios; a
   pergunta do REPITA («Sei, sim» pode ir direto ao desafio); a revisão no quadradinho; a
   missão na Caixa-Luz do Akita, contando comandos inteiros de desenho; o projeto livre.
+- `unit/review.test.mjs`: a revisão da equipe (13/12). A resposta não fica sempre no primeiro
+  botão (no máximo metade, e a ordem é a mesma a cada visita); nenhuma pergunta pede o nome
+  antes de dá-lo, e o último momento das dez lições dá o nome na explicação; os fechos dos
+  capítulos 1 a 3 falam do caminho de volta; o Guia do capítulo 4 marca as duas pausas.
 - `browser/chapter5.test.mjs`: o capítulo 5 jogado em português, digitando os programas no
   laboratório do Akita: revisão, momentos, desafios, pontes, a missão, o fecho e o projeto
   livre confirmado no Guia, que fica guardado depois de recarregar. Quem já sabe repetir

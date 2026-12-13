@@ -3,6 +3,15 @@
 import { SIGNAL, X, Y } from '../machine.js';
 
 // One lesson's moments, one at a time. A moment the guess missed comes back once at the end.
+// Every answer used to sit on the first button, and a child learns that quickly
+// (docs/ACHADOS.md 6). The buttons keep a fixed order of their own, worked out from their
+// ids, so it is the same on every visit and in both languages.
+const weight = text => [...text].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) >>> 0, 7);
+export const arranged = options => {
+  const key = options.map(option => option.id).join();
+  return [...options].sort((a, b) => weight(key + a.id) - weight(key + b.id));
+};
+
 export class Scene {
   constructor(lesson) {
     this.lesson = lesson;

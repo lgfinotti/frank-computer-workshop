@@ -31,6 +31,29 @@ Atualizado em 2026-12-13.
   quadradinho do Tico, momentos de «Digite o caminho», «Repita um padrão» e «Abra a máquina»,
   desafios, pontes, Missão de bancada 5 (a Caixa-Luz fica completa), fecho e o projeto livre
   21b. É o último capítulo do plano.
+- Branch `claude/oficina-revisao`, feita em cima da do capítulo 5 (PR próprio, que aponta
+  para a branch do capítulo 5): a revisão da equipe de pedagogia, roteiro e fidelidade ao
+  Akita, nos capítulos 1 a 5 (ver «Escolhas da revisão» abaixo e `DECISOES.md`).
+
+## Escolhas da revisão (para o Leandro conferir)
+- Os pareceres: `docs/revisao-2026-12-13/`. Só texto e ordem dos botões mudaram; nenhum
+  arquivo do Akita.
+- Linha do tempo: no capítulo 1, o dia passa antes da luz noturna; no 2, quem está longe é o
+  Tico, e quem fala da estação é a Lumi ou a Nori; no 3, a tempestade vem chegando na lição e
+  só cai na missão.
+- Nomes dos botões como estão na tela do Akita: INICIAR, «Dar um pulso», «Erguer bandeira»,
+  «Soltar botão», «Baixar bandeira», «Capturar sinal na RAM» e os da missão 5.
+- Perguntas com duas respostas ou com a resposta na fala foram trocadas: 10 é dois (não dez),
+  a página nova do livro de códigos (a criança acha o padrão livre), o contador com Segurar
+  (resposta 0), o quadrado torto (lado 4), a maior luz que cabe no 12.
+- «Atrás do zero»: as tábuas vêm antes da regra; o termômetro é o do congelador (−18); a
+  volta diz que a contagem da estação para no zero; o Guia explica, para adultos, por que a
+  máquina testa o zero (somar −1 em 8 bits).
+- «Desenhe com bits»: o 2 + 4 fica só para o desafio; um momento de conversa lembra que o
+  quarto quadradinho vale 8, como a quarta luz da Nori.
+- Missão 4 com opções em palavras e o armário 0 da RAM apresentado.
+- Falas na primeira pessoa quando o personagem fala de si.
+- As quatro mudanças grandes e a ordem própria dos botões: ver `DECISOES.md`.
 
 ## Escolhas do capítulo 5 (para o Leandro conferir)
 - O laboratório de texto do Akita não avisava o estado. Uma instrução de duas linhas em
