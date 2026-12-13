@@ -1,7 +1,7 @@
 import { adderDrawing, circuitDrawing, processorDrawing, turtleDrawing } from './drawings.js';
 import { Machine, arithmeticProgram, countdownProgram, compileTurtle, formatInstruction } from './machine.js';
 
-import { escapeHTML, section, tiles, tile, action, panel, bind } from './lab-ui.js';
+import { escapeHTML, section, tiles, tile, action, panel, bind, report } from './lab-ui.js';
 import { t, words } from './i18n.js';
 import { relay, storyGate, latch, clock, routeLab, instructionLab } from './story-labs.js';
 
@@ -15,6 +15,7 @@ function power(root) {
     ui.label('battery', t(connected ? 'Disconnect battery' : 'Connect battery'));
     ui.status(t(closed && connected ? 'The loop is complete. The bulb is lit!'
       : connected ? 'Switch open. The bulb is dark.' : 'Battery disconnected. The bulb is dark.'));
+    report(root, { closed, connected, lit: closed && connected });
   }
   bind(root, id => {
     if (id === 'switch') closed = !closed;
@@ -52,6 +53,7 @@ function binary(root, codebook = false) {
       ui.toggle('message', asMessage);
     }
     ui.status(asMessage ? result : t('Pattern {bits}. The lit places add up to {number}.', { bits: pattern, number }));
+    report(root, { pattern, number, asMessage });
   }
   bind(root, id => {
     if (id === 'number' || id === 'message') asMessage = id === 'message';
@@ -82,6 +84,7 @@ function adder(root) {
     ui.toggle('a', a);
     ui.toggle('b', b);
     ui.status(t('Carry is {carry}. Sum is {sum}. Read together: {bits}.', { carry, sum, bits: '' + carry + sum }));
+    report(root, { a, b, carry, sum });
   }
   bind(root, id => {
     if (id === 'a') a = 1 - a;
@@ -104,6 +107,7 @@ function memory(root) {
     ui.label('input', t('Input: {bit}', { bit: input }));
     ram.forEach((_, index) => ui.toggle('address-' + index, address === index));
     ui.status(message || t('Reading address {address}. Stored bit: {bit}.', { address, bit: ram[address] }));
+    report(root, { ram: [...ram], address, input });
   }
   bind(root, id => {
     let message;
@@ -140,6 +144,7 @@ function persistence(root) {
     ui.get('save').disabled = !powered || working === null;
     ui.get('load').disabled = !powered || saved === null;
     ui.status(message);
+    report(root, { powered, working, saved });
   }
   bind(root, id => {
     if (id === 'edit') {
@@ -207,6 +212,8 @@ function arithmeticLab(root, mode) {
     if (pixels) ui.label('operand', t(second === 3 ? 'Use 2 + 4' : 'Use 2 + 3'));
     if (countdown) ui.label('operand', t('Starting count: {value}', { value: second }));
     ui.status(machine.message);
+    report(root, { mode, second, pc: machine.pc, acc: machine.acc, out: machine.out, phase: machine.phase,
+      halted: machine.halted, last: machine.last ? machine.program.indexOf(machine.last) : null });
   }
   bind(root, id => {
     if (id === 'step') machine.stepInstruction();
@@ -285,6 +292,8 @@ function turtle(root, mode, draft) {
     ui.get('run').disabled = machine.halted;
     ui.label('run', t(timer !== null ? 'Pause' : 'Run'));
     ui.status(message || machine.message);
+    report(root, { mode, source: loadedSource, x: machine.ram[0], y: machine.ram[1], heading: machine.ram[2], acc: machine.acc,
+      pc: machine.pc, phase: machine.phase, halted: machine.halted, last: machine.last?.op ?? null, lit: machine.pixels.reduce((count, bit) => count + bit, 0) });
   }
   editor.addEventListener('input', () => {
     editor.dataset.edited = '';

@@ -35,6 +35,9 @@ export function panel(root, actions, initial = '') {
   };
 }
 
+// Tells the practice rounds of Leandro's copy what the lab shows now (docs/MUDANCAS_NO_ORIGINAL.md).
+export const report = (root, state) => root.dispatchEvent(new CustomEvent('lab-state', { detail: state }));
+
 export function bind(root, handle) {
   root.addEventListener('click', event => {
     const button = event.target.closest('button[data-action]');

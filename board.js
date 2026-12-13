@@ -102,6 +102,14 @@ export class Board {
     try { this.storage?.setItem(storageKey, JSON.stringify(this.state)); } catch { /* Keep this visit's state. */ }
   }
 
+  restart() {
+    this.state = fresh();
+    this.viewStage = 1;
+    this.unplugged = false;
+    this.cpu = this.drawing = null;
+    this.save();
+  }
+
   attach() {
     if (this.state.installed !== this.state.tested || this.state.installed === stageCount) return false;
     this.unplugged = false;
@@ -195,6 +203,15 @@ export class Board {
   stepCPU() {
     if (this.connected < 4 || !this.state.power || !this.cpu || this.cpu.halted) return;
     this.cpu.stepInstruction();
+    this.state.cpuSteps++;
+    if (this.cpu.last.op === 'OUT') this.state.output = this.cpu.out;
+    this.check();
+  }
+
+  stepCPUPhase() {
+    if (this.connected < 4 || !this.state.power || !this.cpu || this.cpu.halted) return;
+    this.cpu.stepPhase();
+    if (this.cpu.phase !== 'Fetch') return;
     this.state.cpuSteps++;
     if (this.cpu.last.op === 'OUT') this.state.output = this.cpu.out;
     this.check();

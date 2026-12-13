@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Tests for Leandro's copy of the Computer Workshop. The site itself still has no packages.",
+  "scripts": {
+    "unit": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./helpers/github-reporter.mjs --test-reporter-destination=stdout \"unit/*.test.mjs\"",
+    "browser": "node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./helpers/github-reporter.mjs --test-reporter-destination=stdout \"browser/*.test.mjs\"",
+    "gate": "npm run unit && npm run browser"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

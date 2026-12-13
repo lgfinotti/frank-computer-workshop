@@ -1,7 +1,8 @@
 import { t, words } from './i18n.js';
-import { action, bind, panel, section, tile, tiles } from './lab-ui.js';
+import { action, bind, panel, report, section, tile, tiles } from './lab-ui.js';
 import { dockScene, flagDrawing, gateDrawing, latchDrawing, relayDrawing, switchRulesDrawing, turtleDrawing } from './drawings.js';
-import { compileTurtle, instruction, Machine, X, Y } from './machine.js';
+import { compileTurtle, HEADING, instruction, Machine, X, Y } from './machine.js';
+import { play } from './sound.js';
 
 export function relay(root) {
   let signal = false;
@@ -13,10 +14,13 @@ export function relay(root) {
     ui.toggle('battery', power);
     ui.status(t(signal ? power ? 'Switch moved. The bell rings!' : 'Switch moved. The bell has no battery.'
       : 'The control signal is off. The bell switch is open.'));
+    report(root, { signal, power });
   };
   bind(root, id => {
     if (id === 'signal') signal = !signal;
     if (id === 'battery') power = !power;
+    if (id === 'signal') play('click');
+    if (signal && power) play('bell');
     update();
   });
   update();
@@ -98,6 +102,7 @@ export function storyGate(root, kind) {
     peek.querySelector('.inside-gate').innerHTML = switchView + composed +
       gateDrawing(mode.symbol, firstInput, Number(b), result);
     ui.status(outcome === null ? t('Make a prediction, then test your case.') : outcomeText(outcome) + ' ' + count);
+    report(root, { a, b, outcome, tested: [...tests.keys()] });
   }
 
   bind(root, id => {
@@ -105,6 +110,7 @@ export function storyGate(root, kind) {
       const bits = inputValues();
       outcome = Boolean(mode.result(a, b));
       tests.set(bits.map(Number).join(''), { bits, result: outcome });
+      if (kind === 'either' && outcome) play('bell');
     } else {
       if (id === 'a') a = !a;
       if (id === 'b') b = !b;
@@ -126,6 +132,7 @@ export function latch(root) {
     ui.stage.querySelector('.flag-circuit').innerHTML = latchDrawing(Number(up));
     ui.get('release').disabled = !pressed;
     ui.status(message || t('The flag is {state}. Let go or choose the other signal.', { state: t(up ? 'raised' : 'lowered') }));
+    report(root, { up, pressed });
   };
   bind(root, id => {
     if (id === 'release') {
@@ -152,10 +159,12 @@ export function clock(root) {
     ));
     ui.toggle('hold', hold);
     if (message) ui.status(message);
+    report(root, { ticks, value, hold });
   };
   bind(root, id => {
     if (id === 'tick') {
       ticks++;
+      play('tick');
       if (!hold) value = (value + 1) % 8;
       update(t(hold ? 'The tick arrived, but Hold kept the number at {number}.' : 'One tick moved the counter to {number}.', { number: value }));
     } else if (id === 'reset') {
@@ -191,6 +200,7 @@ export function routeLab(root) {
     ui.get('undo').disabled = next > 0 || !plan.length;
     for (const id of Object.keys(directions)) ui.get(id).disabled = next > 0 || plan.length >= 15;
     ui.status(message);
+    report(root, { plan: [...plan], next, x: machine.ram[X], y: machine.ram[Y], heading: machine.ram[HEADING] });
   };
   bind(root, id => {
     if (id === 'step') {
@@ -235,6 +245,7 @@ export function instructionLab(root) {
     bits.forEach((bit, index) => ui.toggle('bit' + index, bit));
     ui.get('send').disabled = machine.halted;
     ui.status(message);
+    report(root, { bits: bits.join(''), acc: machine.acc, out: machine.out, last: machine.last && [machine.last.op, machine.last.value ?? null] });
   };
   bind(root, id => {
     if (id === 'send') {

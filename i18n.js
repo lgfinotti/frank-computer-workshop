@@ -386,6 +386,105 @@ Bottle a signal|Guarde um sinal no frasco
 Wake the clockwork|Acorde a engrenagem
 Draw a trail of starlight|Desenhe um rastro de estrelas
 Instruction just run: {instruction}|Instrução executada agora: {instruction}
+At the station|Na estação
+Your guess|Seu palpite
+Now test it in the lab below.|Agora teste no laboratório aqui embaixo.
+Your guess: {choice}|Seu palpite: {choice}
+Next|Continuar
+That one comes back later.|Essa volta daqui a pouco.
+Moment {now} of {total}|Momento {now} de {total}
+That was every moment of this scene. The challenge is waiting.|Esses foram todos os momentos da cena. O desafio está esperando.
+Play the moments again|Repetir os momentos
+Start the moments over|Recomeçar os momentos
+Do it again|Fazer de novo
+Open “{name}”|Abrir «{name}»
+I already know: on to the challenge|Já sei: quero o desafio
+Skip this moment|Pular este momento
+Fit the part on your Glowbox →|Encaixe a peça na sua Caixa-Luz →
+Workshop sounds|Sons da oficina
+Turn right|Vire à direita
+Turn left|Vire à esquerda
+Orders: {list}|Ordens: {list}
+No orders yet|Nenhuma ordem ainda
+Tico on the drawing: column {x}, row {y}|Tico no desenho: coluna {x}, linha {y}
+Challenge|Desafio
+You did it in the lab. One last question:|Você fez no laboratório. Só mais uma pergunta:
+Challenge complete|Desafio cumprido
+Before we start|Antes de começar
+Right after, at the station|Logo depois, na estação
+On to the next lesson|Para a próxima lição
+The station tonight|A estação hoje à noite
+Workbench mission {number}|Missão de bancada {number}
+Mission {now} of {total}|Missão {now} de {total}
+Ready, check it|Pronto, conferir
+Mission complete|Missão cumprida
+Opening review|Revisão de abertura
+Review {now} of {total}|Revisão {now} de {total}
+Review complete|Revisão feita
+Signal|Sinal
+Lamp|Lâmpada
+shining|acesa
+Power|Energia
+This lesson opens when the challenge of “{name}” is complete.|Esta lição abre quando o desafio de «{name}» estiver cumprido.
+Go to “{name}”|Ir para «{name}»
+Complete the challenge first. Then you can mark the lesson.|Cumpra o desafio primeiro. Depois dá para marcar a lição.
+Lock mode|Modo com trava
+Open each lesson only after the previous challenge is complete|Abrir cada lição só depois do desafio da anterior
+Off by default. When on, “Mark complete” also waits for the challenge. Lessons without a checked challenge stay open.|Desligado no começo. Ligado, o «Marcar como concluída» também espera o desafio. Lições sem desafio conferido continuam livres.
+Moments at the station|Momentos na estação
+What “Challenge complete” checks|O que o «Desafio cumprido» confere
+Carry out the next order|Cumprir a próxima ordem
+Start from the top|Começar do início
+One step back|Um passo para trás
+One step forward|Um passo para a frente
+Tico is on {number}.|O Tico está no {number}.
+The last ferry|A última balsa
+Glowbox|Caixa-Luz
+Next chapter|Próximo capítulo
+The ferry is home!|A balsa chegou em casa!
+Open the Glowbox|Abra a Caixa-Luz
+Field guide|Guia de campo
+Wake the sparkstone|Acenda a pedra de faísca
+Open the lever|Abra a alavanca
+Pull the lever|Puxe a alavanca
+Catch the signal|Capture o sinal
+From the jar|Do frasco
+Clockwork sends|A engrenagem envia
+Tap the gear|Toque na engrenagem
+Feed the clockwork|Alimente a engrenagem
+Read|Ler
+Add one|Somar um
+Send|Enviar
+Trail length|Tamanho do rastro
+Send Tico|Mande o Tico
+Load the trail|Carregue o rastro
+Edit Tico’s program|Edite o programa do Tico
+The lighthouse went out. The last ferry is still out there! Can you plug in our sparkstone?|O farol apagou. A última balsa ainda está lá fora! Você consegue encaixar nossa pedra de faísca?
+There! One little light. Let’s teach it when to shine.|Pronto! Uma luzinha. Vamos ensinar a ela quando brilhar.
+I found the keys! Could we make the lamp shine only when we turn both?|Achei as chaves! Dá para acender a lâmpada só quando virarmos as duas?
+Two keys, one light. Can we bottle the signal they made?|Duas chaves, uma luz. Será que dá para guardar o sinal que elas fizeram?
+I brought a moon jar. Catch the signal, then wiggle a key. Will the number stay inside?|Trouxe um frasco lunar. Capture o sinal e mexa numa chave. Será que o número fica lá dentro?
+It stayed! Now the machine can use that number even if we touch the keys.|Ficou! Agora a máquina pode usar esse número mesmo se mexermos nas chaves.
+I’ve wound the clockwork. Give it the number from the jar and tap the gear, one beat at a time.|Dei corda na engrenagem. Dê a ela o número do frasco e toque uma vez de cada vez.
+The clockwork sent a new number. Tico can use it to lay a trail!|A engrenagem enviou um número novo. Tico pode usá-lo para traçar um caminho!
+I’ll lay stars where you tell me to go. Let’s send my first command and see where the trail leads.|Vou desenhar estrelas por onde você mandar. Execute meu primeiro comando e veja onde o rastro vai dar.
+Look! The ferry can see our stars. What if you send me a different number?|Olha! A balsa já consegue ver nossas estrelas. E se você me mandar um número diferente?
+I pulled out the last part. See what our machine can still do?|Tirei a última peça. Veja o que nossa máquina ainda consegue fazer.
+Sparkstone’s in! Press it to wake the machine.|A pedra de faísca entrou! Aperte para acordar a máquina.
+Now pull the little lever. Can you bring the lighthouse back?|Agora puxe a alavanquinha. Você consegue reacender o farol?
+Try one key first. What changes when you turn on the other one?|Experimente uma chave primeiro. O que muda quando você liga a outra?
+Tap the jar to catch the number you see.|Toque no frasco para capturar o número que você está vendo.
+Now try a different key. The number in the jar should stay put.|Agora mexa em outra chave. O número dentro do frasco deve ficar onde está.
+We need a number in the jar first. Catch one with the keys.|Primeiro precisamos de um número no frasco. Capture um com as chaves.
+Tap the gear. Watch the number as it gets read, changed, and sent.|Toque na engrenagem. Veja o número ser lido, alterado e enviado.
+Copy the number from the jar into the clockwork.|Copie o número do frasco para a engrenagem.
+Our lights went out! Fill the jar, then run the clockwork again.|Nossas luzes apagaram! Encha o frasco e ligue a engrenagem de novo.
+Send Tico forward. Count the stars behind him!|Mande Tico avançar. Conte as estrelas atrás dele!
+Load the trail. It will use the number the clockwork sent.|Carregue o rastro. Ele vai usar o número que a engrenagem enviou.
+Start a fresh adventure|Começar outra aventura
+Start over? This clears the Glowbox and its program on this device.|Recomeçar? Isso apaga a Caixa-Luz e seu programa neste dispositivo.
+Close the Glowbox|Fechar a Caixa-Luz
+Inside the Glowbox|Dentro da Caixa-Luz
 `.trim().split('\n').map(line => line.split('|')));
 
 const commands = {

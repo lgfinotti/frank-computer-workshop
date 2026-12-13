@@ -3,6 +3,8 @@ import { labs } from './labs.js';
 import { getLanguage, setLanguage, t } from './i18n.js';
 import { Board } from './board.js';
 import { mountWorkbench, parts } from './workbench.js';
+import { extendGuide, mountPractice, practiceWaits } from './practice.js';
+import { setSound, soundOn } from './sound.js';
 
 const trail = document.querySelector('#trail');
 const lesson = document.querySelector('#lesson');
@@ -90,6 +92,7 @@ function renderGuide() {
       <p>${t('Let the learner predict what changes after a part is fitted. Use the unplug control to compare with the previous version. The lamp, bits, memory, and CPU output are linked on the board.')}</p>
       <p>${t('In this teaching model, the drawing screen receives the arithmetic result in its signal cell when you load a program. The clock button advances one CPU instruction at a time.')}</p>
       <p>${t('Machine state is saved on this browser. Switching off the simulated power clears RAM, the CPU output, and the screen. Parts, saved flash, and the typed program stay.')}</p>`;
+    extendGuide(guideContent, active?.id);
     return;
   }
   const item = active.localize(getLanguage());
@@ -106,6 +109,7 @@ function renderGuide() {
       <p>${t('Start with the story problem. Ask the child to predict what happens, try a case, and explain the result in their own words. Open the circuit view together once they can describe the rule.')}</p>
       <p><a href="https://doi.org/10.1080/08993408.2019.1608781" target="_blank" rel="noopener noreferrer">${t('Research on predicting and tracing code')} ↗</a></p>
     </details>`;
+  extendGuide(guideContent, active?.id);
 }
 
 function leaveActivity() {
@@ -171,7 +175,9 @@ function renderLesson(entry) {
     <p>${item.challenge}</p>
     <details><summary>${t('Show a hint')}</summary><p>${item.hint}</p></details>
     <a class="bench-lab-return" href="#build">${t(part.name)} →</a>`;
-  cleanup = lab.mount(lesson.querySelector('.lab'), drafts.get(item.id));
+  // A challenge done on the practice presses “Mark complete” for the child.
+  const markDone = () => done.has(item.id) || lesson.querySelector('#mark-complete').click();
+  cleanup = mountPractice(lesson, challenge, entry, markDone) ? null : lab.mount(lesson.querySelector('.lab'), drafts.get(item.id));
   const mark = lesson.querySelector('#mark-complete');
   const updateMark = () => {
     mark.textContent = done.has(item.id) ? '✓ ' + t('Lesson complete') : t('Mark complete');
@@ -179,6 +185,7 @@ function renderLesson(entry) {
   };
   updateMark();
   mark.addEventListener('click', () => {
+    if (!done.has(item.id) && practiceWaits(item.id)) return;
     if (done.has(item.id)) done.delete(item.id);
     else done.add(item.id);
     try { localStorage.setItem(storageKey, JSON.stringify([...done])); } catch { /* Keep progress for this visit. */ }
@@ -216,6 +223,14 @@ document.querySelector('.languages').addEventListener('click', event => {
     route(false, 'auto', true);
   }
 });
+// The sounds of the bell, the relay and the clock can be turned off here (docs/MUDANCAS_NO_ORIGINAL.md).
+const soundSwitch = document.querySelector('#sound');
+const showSound = () => soundSwitch.setAttribute('aria-checked', String(soundOn()));
+soundSwitch.addEventListener('click', () => {
+  setSound(!soundOn());
+  showSound();
+});
+showSound();
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (link && (link.hash === location.hash || link.hash === '#activity')) {

@@ -1,0 +1,41 @@
+# The gate: every push and pull request runs the tests of the original and of the new
+# content. Nothing goes into main with this red. See docs/TESTES.md.
+name: Portão
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the original commit must be here to compare with it
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Testes sem navegador
+        run: npm run unit
+      - name: Testes no navegador
+        run: npm run browser
+        env:
+          REQUIRE_BROWSER: '1'
+      - name: Guardar as fotos das telas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas
+          path: tests/artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
