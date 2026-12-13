@@ -2,7 +2,7 @@
 
 Cada ponto em que um arquivo do original (commit `d4f6671`) foi tocado, com o motivo.
 O portão (`tests/unit/docs.test.mjs`) falha se um arquivo do original mudar sem aparecer aqui
-entre crases. O `README.md` nunca muda.
+entre crases. O texto do `README.md` do Akita não muda: só tem uma nota no topo sobre a cópia e os links trocados para esta cópia (o teste confere).
 
 Para ver tudo o que mudou: `git diff d4f6671 -- app.js board.js i18n.js index.html lab-ui.js labs.js story-labs.js styles.css workbench.js`.
 
