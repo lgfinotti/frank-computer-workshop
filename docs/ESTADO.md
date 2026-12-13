@@ -3,6 +3,12 @@
 Atualizado em 2026-12-13.
 
 ## Onde parou
+- 13/12, 17h: a oficina inteira está na `main` (PR 15) e no ar no GitHub Pages. Branch
+  `claude/oficina-trava-ligada`: a trava começa ligada (decisão do Leandro, 13/12). O início do
+  site é a aventura nova do Akita (o farol); a nossa história está dentro das lições.
+- Branch `claude/oficina-farol` (em cima da trava ligada): cada parte da aventura do farol leva
+  ao capítulo de lições dela, e com a trava ligada a parte seguinte espera os desafios do
+  capítulo (Leandro, 13/12: "Pode ligar").
 - 13/12: as mudanças do Akita (`af0fc4f`, `d4f6671`) foram juntadas na branch `claude/oficina-atualizar`
   (PR em cima do 13); 101 testes unitários e 39 de navegador passam.
 - Nada foi juntado na `main` ainda (conferido em 13/12, 16h40). Os PRs 1 a 14 estão abertos,

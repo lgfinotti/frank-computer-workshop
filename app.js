@@ -3,7 +3,7 @@ import { labs } from './labs.js';
 import { getLanguage, setLanguage, t } from './i18n.js';
 import { Board } from './board.js';
 import { mountWorkbench, parts } from './workbench.js';
-import { extendGuide, mountPractice, practiceWaits } from './practice.js';
+import { adventureLink, adventureWaits, extendGuide, mountPractice, practiceWaits } from './practice.js';
 import { setSound, soundOn } from './sound.js';
 
 const trail = document.querySelector('#trail');
@@ -130,7 +130,7 @@ function renderBuild() {
   active = null;
   workshop.hidden = true;
   build.hidden = false;
-  cleanup = mountWorkbench(build, board, lessonLinks);
+  cleanup = mountWorkbench(build, board, lessonLinks, { link: adventureLink, waits: adventureWaits });
   if (guide.open) renderGuide();
 }
 

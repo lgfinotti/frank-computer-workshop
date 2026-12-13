@@ -251,7 +251,8 @@ export function createStore(storage) {
   } catch {
     done = new Set();
   }
-  let locked = read(keys.lock) === 'on';
+  // On unless the adult turned it off in the guide (Leandro, 13/12/2026).
+  let locked = read(keys.lock) !== 'off';
   return {
     isDone: id => done.has(id),
     complete(id) {

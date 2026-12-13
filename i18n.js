@@ -428,9 +428,11 @@ Power|Energia
 This lesson opens when the challenge of “{name}” is complete.|Esta lição abre quando o desafio de «{name}» estiver cumprido.
 Go to “{name}”|Ir para «{name}»
 Complete the challenge first. Then you can mark the lesson.|Cumpra o desafio primeiro. Depois dá para marcar a lição.
+Practice chapter {number} in the lessons|Treine o capítulo {number} nas lições
+The next part opens when the challenges of chapter {number} are complete.|A próxima parte abre quando os desafios do capítulo {number} estiverem cumpridos.
 Lock mode|Modo com trava
 Open each lesson only after the previous challenge is complete|Abrir cada lição só depois do desafio da anterior
-Off by default. When on, “Mark complete” also waits for the challenge. Lessons without a checked challenge stay open.|Desligado no começo. Ligado, o «Marcar como concluída» também espera o desafio. Lições sem desafio conferido continuam livres.
+On by default. While on, “Mark complete” also waits for the challenge. Lessons without a checked challenge stay open.|Ligado no começo. Ligado, o «Marcar como concluída» também espera o desafio. Lições sem desafio conferido continuam livres.
 Moments at the station|Momentos na estação
 What “Challenge complete” checks|O que o «Desafio cumprido» confere
 Carry out the next order|Cumprir a próxima ordem

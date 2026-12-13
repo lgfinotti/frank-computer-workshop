@@ -258,7 +258,7 @@ test('the store keeps challenges and the lock apart from Akita’s keys', () => 
   const storage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
   const store = createStore(storage);
   assert.equal(store.isDone('power'), true);
-  assert.equal(store.locked, false, 'the lock starts off');
+  assert.equal(store.locked, true, 'the lock starts on (Leandro, 13/12/2026)');
   store.complete('relay');
   store.locked = true;
   assert.deepEqual(JSON.parse(data.get('computer-workshop:challenges')), ['power', 'relay']);
