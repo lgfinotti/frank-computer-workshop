@@ -10,7 +10,24 @@ Atualizado em 2026-12-13.
   para a branch do capítulo 1 enquanto ela não estiver na `main`): o capítulo 2 («Envie um
   sinal»): revisão de abertura, momentos de «Bits», «Códigos» e «Encomendas», a quarta luz
   dentro de «Bits», desafios, pontes, Missão de bancada 2 e fecho.
-- Próximo: os capítulos 3 a 5, um por vez.
+- Branch `claude/oficina-capitulo-3`, feita em cima da do capítulo 2 (PR próprio, que aponta
+  para a branch do capítulo 2): o capítulo 3 («Guarde uma mensagem»): revisão de abertura,
+  momentos de «A bandeira fica no alto», «Armários» e «Quando a energia cai», desafios,
+  pontes, Missão de bancada 3 e fecho.
+- Próximo: os capítulos 4 e 5, um por vez.
+
+## Escolhas do capítulo 3 (para o Leandro conferir)
+- A Missão de bancada 3 usa a gaveta de memória da bancada do Akita (etapa 3: capturar o sinal
+  na RAM, salvar na flash, restaurar da flash), com os nomes dos botões dele. A Caixa-Luz não
+  tem ROM nem armários; a bandeira e os armários entram nas falas da missão, e a ROM fica só
+  na lição «Quando a energia cai».
+- O último passo da missão pede o 5 de volta sem mexer nas chaves: assim só a flash resolve
+  (capturar de novo daria 2).
+- Em «Quando a energia cai», cada momento só fecha quando a energia volta, não no estado em
+  que a bancada já está.
+- O fecho fala do número que voltou da flash, e não de um desenho, porque a missão guarda um
+  número na Caixa-Luz.
+- A revisão de abertura é de bits e soma, na Caixa-Luz com as três chaves.
 
 ## Escolhas do capítulo 2 (para o Leandro conferir)
 - A lição-ponte «Uma quarta luz» (7b do plano) ficou dentro de «Bits», por decisão do Leandro
@@ -46,6 +63,6 @@ Atualizado em 2026-12-13.
 - Proteger a `main` (aceitar junção só com o portão verde) é ajuste do Leandro no GitHub.
 
 ## Onde fica cada coisa
-- Conteúdo novo: `expansion/` (`chapter1.js` é o capítulo 1; `practice.js` desenha na página).
+- Conteúdo novo: `expansion/` (`chapter1.js` a `chapter3.js` são os capítulos; `practice.js` desenha na página).
 - Testes: `tests/` (ver `TESTES.md`).
 - Regras: `AGENTS.md` (e `CLAUDE.md`, que aponta para ele).

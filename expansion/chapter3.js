@@ -1,0 +1,273 @@
+// Chapter 3, “Keep a message”: the moments inside each scene, the checked challenges, the
+// opening with its three reminders of chapter 2, the story between the lessons and the
+// workbench mission. Same shapes as chapter2.js; the lore rules are in docs/HISTORIA.md.
+
+const choice = (id, en, pt) => ({ id, text: [en, pt] });
+const line = (speaker, en, pt) => ({ speaker, text: [en, pt] });
+
+// A lab moment may read the lab its own way (`read`) and say what it saw (`results`).
+const lab = (say, ask, set, when, more = {}) => ({ say, ask, set, when, ...more });
+const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
+const number = n => choice(String(n), String(n), String(n));
+
+// Akita's flag lab (story-labs.js) reports { up, pressed }.
+const latch = {
+  speaker: 'Nori',
+  choices: [choice('up', 'Up high', 'No alto'), choice('down', 'Down low', 'Embaixo'),
+    choice('middle', 'Halfway', 'No meio do caminho')],
+  answer: state => state.up ? 'up' : 'down',
+  results: {
+    up: ['The flag is up high.', 'A bandeira está no alto.'],
+    down: ['The flag is down low.', 'A bandeira está embaixo.']
+  },
+  hint: ['The flag keeps the last command, raise or lower, even after the button is let go.',
+    'A bandeira guarda o último comando, subir ou baixar, mesmo depois de soltar o botão.'],
+  rounds: [
+    lab(['Nori presses “raise” and keeps holding the button.', 'Nori aperta «subir» e continua segurando o botão.'],
+      ['Where is the flag now?', 'Onde está a bandeira agora?'],
+      ['Raise the flag and don’t let go yet.', 'Erga a bandeira e não solte ainda.'],
+      state => state.up && state.pressed),
+    lab(['Nori needs free paws and lets go of the button.', 'Nori precisa das patas livres e solta o botão.'],
+      ['Where is the flag now?', 'Onde está a bandeira agora?'],
+      ['Raise the flag, then release the button.', 'Erga a bandeira e depois solte o botão.'],
+      state => state.up && !state.pressed,
+      { results: () => ['Nobody is holding the button, and the flag is still up.', 'Ninguém segura o botão, e a bandeira continua no alto.'] }),
+    lab(['The delivery is done. Nori presses “lower”, then lets go.', 'A entrega acabou. Nori aperta «baixar» e depois solta.'],
+      ['Where is the flag now?', 'Onde está a bandeira agora?'],
+      ['Lower the flag, then release the button.', 'Baixe a bandeira e depois solte o botão.'],
+      state => !state.up && !state.pressed),
+    talk(['The button is free, and the flag keeps the last command.', 'O botão está livre, e a bandeira guarda o último comando.'],
+      ['What do engineers call a part that keeps one signal like this?', 'Como os engenheiros chamam uma peça que guarda um sinal assim?'],
+      [choice('latch', 'A latch', 'Uma trava'), choice('bell', 'A bell', 'Uma campainha'), choice('gate', 'A gate', 'Um portão')], 'latch',
+      ['A latch. It keeps one bit while it has power, with nobody holding the button.',
+        'Uma trava. Ela guarda um bit enquanto tem energia, sem ninguém segurar o botão.'])
+  ],
+  challenge: {
+    // Raise, let go with the flag still up, then lower it.
+    reached(state, memory) {
+      if (state.up && state.pressed) memory.step = 1;
+      else if (state.up && memory.step === 1) memory.step = 2;
+      else if (!state.up) memory.step = memory.step === 2 ? 3 : 0;
+      return memory.step === 3;
+    },
+    checks: ['The flag went up, stayed up after the button was released, and then came down.',
+      'A bandeira subiu, ficou no alto depois de soltar o botão e então baixou.']
+  },
+  guide: ['Three lab moments follow raise, release and lower; the last one names the latch.',
+    'Três momentos no laboratório seguem subir, soltar e baixar; o último dá o nome de trava.'],
+  bridge: [
+    line('Nori', 'One flag keeps one signal. But Lumi has many messages to keep.', 'Uma bandeira guarda um sinal. Mas a Lumi tem muitos recados para guardar.'),
+    line('Lumi', 'Then I’ll use lockers, each with a number on the door.', 'Então vou usar armários, cada um com um número na porta.')
+  ]
+};
+
+// Akita's memory lab (labs.js) reports { ram, address, input }: four lockers, door numbers 0 to 3.
+const inLocker = door => state => String(state.ram[door]);
+const bit = ['A locker keeps 0 or 1. The number on the door is not inside.', 'O armário guarda 0 ou 1. O número da porta não está dentro.'];
+const contentOf = door => state => [`Locker ${door} holds ${state.ram[door]}.`, `O armário ${door} guarda ${state.ram[door]}.`];
+
+const memory = {
+  speaker: 'Lumi',
+  hint: bit,
+  rounds: [
+    lab(['Lumi keeps a message in locker 2: the bit 1.', 'A Lumi guarda um recado no armário 2: o bit 1.'],
+      ['After writing, what is inside locker 2?', 'Depois de gravar, o que tem dentro do armário 2?'],
+      ['Pick door 2, set the input to 1 and write.', 'Escolha a porta 2, ponha a entrada em 1 e grave.'],
+      state => state.address === 2 && state.ram[2] === 1,
+      { choices: [number(1), number(2), number(0)], read: inLocker(2), results: contentOf(2) }),
+    lab(['Now Lumi writes 0 in locker 3.', 'Agora a Lumi grava 0 no armário 3.'],
+      ['What is in locker 2 now?', 'O que tem no armário 2 agora?'],
+      ['Pick door 3, set the input to 0 and write. Look at locker 2.', 'Escolha a porta 3, ponha a entrada em 0 e grave. Olhe o armário 2.'],
+      state => state.address === 3 && state.input === 0 && state.ram[3] === 0 && state.ram[2] === 1,
+      { choices: [number(1), number(0), number(3)], read: inLocker(2), results: contentOf(2) }),
+    lab(['Tico flips the input to 0 at door 2, but doesn’t press write.', 'O Tico muda a entrada para 0 na porta 2, mas não aperta gravar.'],
+      ['Does locker 2 change?', 'O armário 2 muda?'],
+      ['Pick door 2 and set the input to 0, without writing.', 'Escolha a porta 2 e ponha a entrada em 0, sem gravar.'],
+      state => state.address === 2 && state.input === 0 && state.ram[2] === 1,
+      {
+        choices: [choice('same', 'No, it still holds 1', 'Não, continua com 1'), choice('changed', 'Yes, it becomes 0', 'Sim, vira 0')],
+        read: state => state.ram[2] === 1 ? 'same' : 'changed',
+        results: () => ['Only the input changed. A locker changes only when you press write.', 'Só a entrada mudou. O armário só muda quando você aperta gravar.']
+      }),
+    lab(['Lumi also writes 1 in locker 0.', 'A Lumi também grava 1 no armário 0.'],
+      ['How many lockers hold 1 now?', 'Quantos armários guardam 1 agora?'],
+      ['Write 1 in locker 0, and keep the 1 in locker 2.', 'Grave 1 no armário 0 e mantenha o 1 no armário 2.'],
+      state => state.ram[0] === 1 && state.ram[2] === 1,
+      {
+        choices: [number(2), number(1), number(3)],
+        read: state => String(state.ram.filter(bit => bit === 1).length),
+        results: state => [`Lockers holding 1: ${state.ram.filter(bit => bit === 1).length}.`,
+          `Armários com 1: ${state.ram.filter(bit => bit === 1).length}.`]
+      }),
+    talk(['Each locker has a number on its door and a bit inside.', 'Cada armário tem um número na porta e um bit dentro.'],
+      ['What is the number on the door called?', 'Como se chama o número da porta?'],
+      [choice('address', 'The address', 'O endereço'), choice('content', 'The content', 'O conteúdo'), choice('bit', 'The bit', 'O bit')], 'address',
+      ['The address. The bit inside is the content. Together, the lockers are RAM.',
+        'O endereço. O bit dentro é o conteúdo. Juntos, os armários são a memória RAM.'])
+  ],
+  challenge: {
+    // 1 in locker 2, a look at locker 1, then back to door 2.
+    reached(state, memory) {
+      if (state.ram[2] !== 1) memory.step = 0;
+      else if (state.address === 2) memory.step = memory.step === 2 ? 3 : 1;
+      else if (state.address === 1 && memory.step === 1) memory.step = 2;
+      return memory.step === 3;
+    },
+    ask: ['You came back to door 2. What stayed in locker 2?', 'Você voltou à porta 2. O que ficou no armário 2?'],
+    choices: [number(1), number(2), number(0)],
+    answer: '1',
+    checks: ['Locker 2 held 1, the child looked at locker 1 and came back to door 2, and chose 1.',
+      'O armário 2 guardou 1, a criança olhou o armário 1, voltou à porta 2 e escolheu 1.']
+  },
+  guide: ['Four lab moments write, look and count; the last one names address and content.',
+    'Quatro momentos no laboratório gravam, olham e contam; o último dá os nomes endereço e conteúdo.'],
+  bridge: [
+    line('Tico', 'The sky is closing in. A storm is coming!', 'O céu está fechando. Vem tempestade por aí!'),
+    line('Lumi', 'If the power goes out, what will the station still remember?', 'Se a energia cair, do que a estação ainda vai lembrar?')
+  ]
+};
+
+// Akita's power-cycle bench (labs.js) reports { powered, working, saved }. Working RAM is the
+// workbench, flash is the drawer, and ROM always shows START (labs.js and lessons.js).
+const yesNo = [choice('yes', 'Yes, it comes back', 'Sim, volta'), choice('no', 'No, it is gone', 'Não, sumiu')];
+
+const storage = {
+  speaker: 'Tico',
+  needsTest: true,
+  choices: yesNo,
+  hint: ['Working RAM forgets without power. Flash keeps the saved copy. ROM comes ready.',
+    'A RAM de trabalho esquece sem energia. A flash guarda a cópia salva. A ROM já vem pronta.'],
+  rounds: [
+    lab(['Tico draws on the workbench, in RAM. Then the storm cuts the power.', 'O Tico desenha na bancada, na RAM. Aí a tempestade corta a energia.'],
+      ['When the power comes back, does the RAM drawing come back?', 'Quando a energia voltar, o desenho da RAM volta?'],
+      ['Draw, switch off, then switch on again.', 'Desenhe, desligue e depois religue.'],
+      state => state.powered && state.working === null,
+      {
+        read: state => state.working === null ? 'no' : 'yes',
+        results: () => ['Working RAM is empty. The drawing went away with the power.', 'A RAM de trabalho está vazia. O desenho foi embora com a energia.']
+      }),
+    lab(['This time Tico saves a copy in the flash drawer before the storm.', 'Desta vez o Tico salva uma cópia na gaveta flash antes da tempestade.'],
+      ['When the power comes back, is the flash copy still there?', 'Quando a energia voltar, a cópia da flash ainda está lá?'],
+      ['Draw, save, switch off, then switch on again.', 'Desenhe, salve, desligue e depois religue.'],
+      state => state.powered && state.working === null && state.saved !== null,
+      {
+        read: state => state.saved === null ? 'no' : 'yes',
+        results: state => [`The flash still holds ${state.saved}. It keeps it without power.`, `A flash ainda guarda ${state.saved}. Ela guarda sem energia.`]
+      }),
+    lab(['Every time it switches on, the station reads instructions nobody wrote today: the ROM.',
+      'Toda vez que liga, a estação lê instruções que ninguém escreveu hoje: a ROM.'],
+    ['After the storm, are the ROM instructions there?', 'Depois da tempestade, as instruções da ROM estão lá?'],
+    ['Switch off, then switch on again. Look at the ROM.', 'Desligue e religue. Olhe a ROM.'],
+    state => state.powered && state.working === null,
+    {
+      read: state => state.powered ? 'yes' : 'no',
+      results: () => ['The ROM showed START again. It comes ready and never changes.', 'A ROM mostrou START de novo. Ela já vem pronta e não muda.']
+    }),
+    talk(['The storm will come back one day.', 'Um dia a tempestade volta.'],
+      ['Where do you keep a drawing so it survives the storm?', 'Onde você guarda um desenho para ele passar pela tempestade?'],
+      [choice('flash', 'In flash', 'Na flash'), choice('ram', 'In working RAM', 'Na RAM de trabalho'), choice('rom', 'In ROM', 'Na ROM')], 'flash',
+      ['In flash. RAM forgets without power, and ROM comes ready and can’t be changed.',
+        'Na flash. A RAM esquece sem energia, e a ROM já vem pronta e não muda.'])
+  ],
+  challenge: {
+    // Save a drawing, draw again, switch off and on, then load the copy back.
+    reached(state, memory) {
+      memory.step ??= 0;
+      if (state.powered && state.saved !== null && state.working === state.saved && memory.step < 4) {
+        memory.saved = state.saved;
+        memory.step = 2;
+      } else if (memory.step === 2 && state.powered && state.working !== null && state.working !== memory.saved) memory.step = 3;
+      else if (memory.step === 3 && !state.powered) memory.step = 4;
+      else if (memory.step === 4 && state.powered && state.working === null) memory.step = 5;
+      else if (memory.step === 5 && state.working === memory.saved) memory.step = 6;
+      return memory.step === 6;
+    },
+    ask: ['You loaded the copy after the storm. Which drawing came back?', 'Você carregou a cópia depois da tempestade. Qual desenho voltou?'],
+    choices: [choice('saved', 'The one I saved', 'O que eu salvei'), choice('last', 'The last one I drew', 'O último que eu desenhei'),
+      choice('none', 'None of them', 'Nenhum')],
+    answer: 'saved',
+    checks: ['A drawing was saved, a new one drawn, the power cut and restored, the copy loaded, and the child chose “the one I saved”.',
+      'Um desenho foi salvo, outro foi feito, a energia caiu e voltou, a cópia foi carregada, e a criança escolheu «o que eu salvei».']
+  },
+  guide: ['Three lab moments cut the power: RAM empties, flash keeps, ROM comes back; the last one picks where to save.',
+    'Três momentos no laboratório cortam a energia: a RAM esvazia, a flash guarda, a ROM volta; o último escolhe onde salvar.'],
+  bridge: [
+    line('Lumi', 'The storm is reaching the station. Let’s protect the Glowbox’s number too.', 'A tempestade está chegando à estação. Vamos proteger o número da Caixa-Luz também.')
+  ]
+};
+
+// The Glowbox's memory drawer is Akita's workbench stage 3 (board.js and workbench.js):
+// capture the signal in RAM, save RAM to flash, restore flash into RAM.
+const step = (speaker, say, task, hint, ok) => ({ speaker, say, task, hint, ok });
+
+const review = {
+  name: 'review-3',
+  controls: ['power', 'a', 'b', 'c', 'signal'],
+  start: { power: true },
+  intro: [line('Nori', 'Before the storm, let’s check the Glowbox still sends numbers.', 'Antes da tempestade, vamos ver se a Caixa-Luz ainda manda números.')],
+  steps: [
+    step('Lumi', ['Tico asks how many lanterns we have: six.', 'O Tico pergunta quantas lanternas temos: seis.'],
+      ['Send 6 with the three switches.', 'Mande 6 com as três chaves.'],
+      ['Six is 4 + 2: A and B.', 'Seis é 4 + 2: A e B.'],
+      ({ power, signal }) => power && signal === 6),
+    step('Tico', ['Three parcels here and two more there.', 'Três encomendas aqui e mais duas ali.'],
+      ['Send the total.', 'Mande o total.'],
+      ['3 + 2 = 5. Five is 4 + 1: A and C.', '3 + 2 = 5. Cinco é 4 + 1: A e C.'],
+      ({ power, signal }) => power && signal === 5),
+    step('Nori', ['One parcel and one more, the station way.', 'Uma encomenda e mais uma, do jeito da estação.'],
+      ['Send 1 + 1 as crates and loose parcels.', 'Mande 1 + 1 em caixas e soltas.'],
+      ['One crate, no loose parcel: 10. On three switches, that’s 010.', 'Uma caixa, nenhuma solta: 10. Em três chaves, fica 010.'],
+      ({ power, signal }) => power && signal === 2)
+  ]
+};
+
+const mission = {
+  number: 3,
+  after: 'storage',
+  controls: ['power', 'a', 'b', 'c', 'signal', 'memory'],
+  start: { installed: 3, tested: 3 },
+  intro: [line('Nori', 'The Glowbox now has a memory drawer: RAM and flash.', 'A Caixa-Luz agora tem uma gaveta de memória: RAM e flash.')],
+  steps: [
+    step('Lumi', ['The storm is coming. First, power and the number 5.', 'A tempestade vem aí. Primeiro, energia e o número 5.'],
+      ['Turn the power on and send 5.', 'Ligue a energia e mande 5.'],
+      ['Power first. Five is 4 + 1: A and C.', 'Energia primeiro. Cinco é 4 + 1: A e C.'],
+      ({ power, signal }) => power && signal === 5),
+    step('Nori', ['Like my flag, the 5 must stay after we let go.', 'Igual à minha bandeira, o 5 tem que ficar depois que a gente soltar.'],
+      ['Keep the 5 in RAM.', 'Guarde o 5 na RAM.'],
+      ['The drawer button that captures the signal puts it in RAM.', 'O botão da gaveta que captura o sinal põe o número na RAM.'],
+      ({ power, ram }) => power && ram === 5),
+    step('Tico', ['I need the switches for another message: 2.', 'Preciso das chaves para outro recado: 2.'],
+      ['Send 2 without losing the 5 in RAM.', 'Mande 2 sem perder o 5 da RAM.'],
+      ['Change only the switches. RAM keeps its number until you capture again.', 'Mude só as chaves. A RAM guarda o número até você capturar de novo.'],
+      ({ power, signal, ram }) => power && signal === 2 && ram === 5),
+    step('Lumi', ['Thunder! RAM forgets when the power goes.', 'Trovão! A RAM esquece quando a energia cai.'],
+      ['Save the 5 in flash.', 'Salve o 5 na flash.'],
+      ['Use the drawer button that saves RAM to flash.', 'Use o botão da gaveta que salva a RAM na flash.'],
+      ({ power, flash }) => power && flash === 5),
+    step('Nori', ['The storm cut the station’s power.', 'A tempestade cortou a energia da estação.'],
+      ['Switch the power off, like the storm did.', 'Desligue a energia, como a tempestade fez.'],
+      ['The power button. The flash will keep the 5.', 'O botão de energia. A flash vai guardar o 5.'],
+      ({ power, flash }) => !power && flash === 5),
+    step('Tico', ['The storm has passed.', 'A tempestade passou.'],
+      ['Switch on and bring the 5 back to RAM, without touching the switches.', 'Religue e traga o 5 de volta para a RAM, sem mexer nas chaves.'],
+      ['RAM is empty after the storm. The flash kept the 5: restore it.', 'A RAM está vazia depois da tempestade. A flash guardou o 5: restaure.'],
+      ({ power, signal, ram }) => power && signal === 2 && ram === 5)
+  ]
+};
+
+export const chapter3 = {
+  number: 3,
+  first: 'latch',
+  opening: [
+    line('Nori', 'Tico wants the flag to stay up, and I need my paws free.', 'O Tico quer a bandeira no alto, e eu preciso das patas livres.'),
+    line('Lumi', 'But the signal disappears when nobody holds the button.', 'Mas o sinal some quando ninguém segura o botão.'),
+    line('Nori', 'Then the station has to learn to keep it.', 'Então a estação precisa aprender a guardar.')
+  ],
+  review,
+  lessons: { latch, memory, storage },
+  mission,
+  closing: [
+    line('Tico', 'The power is back, and the 5 came back from the flash!', 'A energia voltou, e o 5 voltou da memória flash!'),
+    line('Nori', 'Now the station remembers, even after a storm.', 'Agora a estação lembra, mesmo depois de uma tempestade.')
+  ]
+};

@@ -8,11 +8,12 @@ import { escapeHTML } from '../lab-ui.js';
 import { getLanguage, t } from '../i18n.js';
 import { chapter1 } from './chapter1.js';
 import { chapter2 } from './chapter2.js';
+import { chapter3 } from './chapter3.js';
 import { Challenge, Mission, Scene, boardView } from './rounds.js';
 import { createStore } from './store.js';
 import { fill, pick, reactions, ui } from './text.js';
 
-const chapters = [chapter1, chapter2];
+const chapters = [chapter1, chapter2, chapter3];
 const speakers = { Lumi: 'Lumi the firefly', Tico: 'Tico the turtle', Nori: 'Nori the otter' };
 let browserStorage;
 try { browserStorage = window.localStorage; } catch { /* Practice still works for this visit. */ }
@@ -278,9 +279,11 @@ function missionBoard(start = {}) {
 }
 
 const rules = { both: 'Both A and B', either: 'A or B, or both', dark: 'When A is off' };
+// Akita's memory drawer on the workbench (workbench.js), with his own button names.
+const drawer = [['capture', 'Capture signal in RAM'], ['flash', 'Save RAM to flash'], ['restore', 'Restore flash into RAM']];
 
-// A workbench session on that Glowbox: chapter 1's mission, chapter 2's opening review and
-// mission. The spec says which controls the child gets (chapter 1 used the first five).
+// A workbench session on that Glowbox: chapter 1's mission, the opening reviews and the
+// missions of chapters 2 and 3. The spec says which controls the child gets (chapter 1 used the first five).
 function mountWorkbench(anchor, spec, id, where, closing = null) {
   const controls = spec.controls ?? ['lamp', 'power', 'a', 'b', 'rules'];
   const review = !spec.number;
@@ -316,6 +319,9 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
         ${has('signal') ? `<p class="x-signal">${say(ui.signal)}: <strong>${pattern} = ${view.signal}</strong></p>` : ''}
         <div class="x-choices">${has('power') ? toggle('power', say(ui.power), view.power) : ''}${['a', 'b', 'c'].filter(has).map(key =>
           toggle(key, key.toUpperCase(), view[key])).join('')}</div>
+        ${has('memory') ? `<p class="x-signal">${t('Working RAM')}: <strong>${view.ram ?? '—'}</strong> · ${t('Previous saved signal')}: <strong>${view.flash ?? '—'}</strong></p>
+          <div class="x-choices" role="group" aria-label="${t('Memory drawer')}">${drawer.map(([action, label]) =>
+            `<button type="button" class="button" data-x-board="${action}">${t(label)}</button>`).join('')}</div>` : ''}
         ${has('rules') ? `<div class="x-choices" role="group" aria-label="${say(ui.rule)}">${Object.entries(rules).map(([key, label]) =>
           toggle('rule-' + key, t(label), view.rule === key)).join('')}</div>` : ''}
         <button type="button" class="button button-primary" data-x-board="show">${say(ui.show)}</button>
@@ -329,6 +335,9 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
     const bit = ['a', 'b', 'c'].indexOf(action);
     if (bit >= 0) board.flipBit(bit);
     if (action.startsWith('rule-')) board.setRule(action.slice(5));
+    if (action === 'capture') board.capture();
+    if (action === 'flash') board.saveToFlash();
+    if (action === 'restore') board.restoreFlash();
     if (action === 'show' && mission.show(boardView(board)) && mission.finished) store.complete(id);
     draw();
     const again = box.querySelector(`[data-x-board="${action}"]`);

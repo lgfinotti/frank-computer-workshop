@@ -93,11 +93,12 @@ export class Challenge {
 }
 
 // The Glowbox as a mission reads it, from Akita's Board model.
-// The three switches make Akita's three-bit signal: A is worth 4, B 2, C 1.
+// The three switches make Akita's three-bit signal: A is worth 4, B 2, C 1. RAM and flash
+// are the memory drawer of chapter 3 (null while empty).
 export const boardView = board => ({
   power: board.state.power, rule: board.state.rule,
   a: Boolean(board.state.switches[0]), b: Boolean(board.state.switches[1]), c: Boolean(board.state.switches[2]),
-  signal: board.signal, lamp: board.lamp
+  signal: board.signal, lamp: board.lamp, ram: board.state.ram, flash: board.state.flash
 });
 
 // The chapter's workbench mission: one step at a time, shown to the visitor when ready.

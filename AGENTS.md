@@ -36,7 +36,10 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   (`read`) e dizer o que viu (`results`); um desafio pode sortear (`setup`) e mudar o pedido
   (`prompt`, `target`); a revisão de abertura (`review`) e a missão dizem que botões da
   Caixa-Luz pequena aparecem (`controls`); uma lição pode ter uma parte depois do desafio, com
-  quadro de luzes próprio (`extra`, a quarta luz de «Bits»).
+  quadro de luzes próprio (`extra`, a quarta luz de «Bits»). O `chapter3.js` acrescenta a
+  gaveta de memória do Akita na Caixa-Luz pequena (`controls: [..., 'memory']`, com
+  `start: { installed: 3, tested: 3 }`) e um momento que só fecha depois de a criança mexer
+  no laboratório (`needsTest`).
 
 ## Testes e portão
 - O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).

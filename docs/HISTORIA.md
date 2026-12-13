@@ -52,6 +52,20 @@ Só o que acontece entre as cenas que já existem.
   acendem a lâmpada.
 - A quarta luz é só da Nori, num quadro dela; a bancada do Akita continua com três chaves.
 
-Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js` (falas, momentos,
+## O que a expansão conta (capítulo 3)
+- Abertura: Tico quer a bandeira no alto (o pedido é do próprio Akita, na lição «A bandeira
+  fica no alto»), Nori precisa das patas livres, e o sinal some quando ninguém segura o botão.
+  Antes das lições, uma revisão de bits e soma na Caixa-Luz.
+- Pontes: uma bandeira guarda um sinal, mas Lumi tem muitos recados → armários com número na
+  porta (a lição do Akita diz o mesmo: «Uma bandeira guarda um bit») → o céu fecha e vem
+  tempestade, a mesma da lição «Quando a energia cai».
+- Nomes depois da situação: trava (depois de soltar o botão), endereço e conteúdo (depois de
+  gravar e olhar os armários), RAM, flash e ROM (depois de a tempestade passar). Bancada =
+  RAM e gaveta = flash, como o Akita escreveu; a ROM mostra START, como no laboratório dele.
+- Missão de bancada 3: a tempestade passa pela estação; o 5 fica na RAM enquanto as chaves
+  mudam, vai para a flash, a energia cai e o 5 volta da flash.
+- Fecho: a energia volta, o 5 volta da memória flash, e a estação passa a lembrar.
+
+Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js`, `expansion/chapter3.js` (falas, momentos,
 desafios, revisão, missão) e `expansion/text.js` (botões e avisos). Os testes conferem o tamanho das falas, as duas
 línguas e que só Lumi, Tico e Nori falam.

@@ -40,6 +40,14 @@ Da pasta `tests/`:
   livros sem mudar luz; os quatro casos do somador. A revisão e a missão resolvidas no
   `Board` do Akita, com os sinais 5, 6, 7, 3 e 2. A quarta luz: cada momento só usa números
   de 8 a 15, as respostas batem com as quatro luzes, e o desafio pede 9, 12 e 15 nessa ordem.
+- `unit/chapter3.test.mjs`: o capítulo 3 sem navegador. Os três laboratórios do Akita
+  (bandeira, armários e bancada que desliga) são refeitos no teste botão por botão, e cada
+  cena é jogada neles: as respostas são as que o laboratório mostra. Um momento de «Quando a
+  energia cai» não fecha no estado inicial nem só com a energia desligada. Os desafios:
+  baixar sem soltar antes não conta; olhar o armário 3 não vale pelo 1, e regravar o armário
+  2 recomeça; sem a segunda edição não conta, e volta o desenho salvo. A revisão e a missão
+  resolvidas no `Board` do Akita com a gaveta de memória; mandar 5 de novo não vale por
+  trazer da flash.
 - `unit/gate.test.mjs`: confere o próprio portão. Um teste que sempre falha, pulado do jeito
   dos testes do navegador, tem que deixar o portão vermelho quando o navegador existe, e só
   ser pulado (com o motivo) quando não existe (ver `ACHADOS.md` 3).
@@ -55,6 +63,10 @@ Da pasta `tests/`:
   página, como a criança lê), as pontes, a missão e o fecho, e o que fica guardado depois de
   recarregar. Um palpite diferente mostra o número que as luzes fazem e a dica da Lumi. No
   tablet, nas duas línguas, nada passa da largura da tela.
+- `browser/chapter3.test.mjs`: o capítulo 3 jogado em português, com os botões dos próprios
+  laboratórios: revisão, momentos, desafios, pontes, a missão (a RAM mostra 5) e o fecho, e o
+  que fica guardado depois de recarregar. O momento da bandeira espera soltar o botão, e um
+  palpite diferente volta no fim. No tablet, nas duas línguas, nada passa da largura da tela.
 
 ## No GitHub
 `.github/workflows/portao.yml` roda `npm run unit` e `npm run browser` a cada envio e guarda

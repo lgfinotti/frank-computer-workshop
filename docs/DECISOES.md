@@ -2,6 +2,10 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: capítulo 3
+- "Maravilha! Vamos ao capítulo 3, sempre seguindo o plano. Tá com ele em mãos?" Escolha:
+  branch nova, `claude/oficina-capitulo-3`, em cima da do capítulo 2, com PR próprio.
+
 ## 2026-12-13: a quarta luz dentro de «Bits»
 - Pergunta: a lição-ponte «Uma quarta luz» (7b do plano) entra como lição nova (22ª, mexendo
   no `lessons.js`, no `labs.js` e nos testes do original) ou dentro de «Bits»?
