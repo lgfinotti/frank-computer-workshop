@@ -20,6 +20,7 @@ const store = createStore(browserStorage);
 const scenes = new Map();
 const challenges = new Map();
 const missions = new Map();
+const extras = new Map();
 
 const say = (pair, values = {}) => escapeHTML(fill(pick(pair), values));
 const chapterOf = id => chapters.find(chapter => chapter.lessons[id]);
@@ -59,6 +60,35 @@ function blockedBy(entry) {
   return store.isDone(previous.id) ? null : previous;
 }
 
+// One moment of a scene: the question, the guess, then what the lab showed.
+function showMoment(moment, scene, data) {
+  const speaker = data.speaker;
+  if (scene.finished) {
+    moment.innerHTML = speech(speaker, say(ui.allDone)) +
+      `<button type="button" class="text-button" data-x-restart>${say(ui.restart)}</button>`;
+    return;
+  }
+  const { round } = scene;
+  const count = `<p class="x-count">${say(ui.roundOf, { now: Math.min(scene.position + 1, scene.queue.length), total: scene.queue.length })}</p>`;
+  const guessed = scene.guess && say(ui.guessed, { choice: pick(scene.choices.find(option => option.id === scene.guess).text) });
+  if (scene.phase === 'ask') {
+    moment.innerHTML = count + speech(speaker, say(round.say) + ' <strong>' + say(round.ask) + '</strong>') +
+      `<p class="x-label">${say(ui.yourGuess)}</p>` + buttons('choice', scene.choices);
+  } else if (scene.phase === 'test') {
+    moment.innerHTML = count + speech(speaker, say(round.say) + ' <strong>' + say(round.ask) + '</strong>') +
+      `<p class="x-guess">${guessed}</p><p class="x-task">${say(round.set)} ${say(ui.testIt)}</p>`;
+  } else {
+    const { actual, match, again } = scene.result;
+    const shown = !scene.inLab ? say(round.explain)
+      : say(round.results ? round.results(scene.seen) : data.results[actual]);
+    const extra = !match && scene.inLab ? ' ' + say(data.hint) : '';
+    moment.innerHTML = count + `<p class="x-guess">${guessed}</p>` +
+      speech(speaker, say(reactions[speaker][match ? 'match' : 'differ']) + ' ' + shown + extra) +
+      (again ? `<p class="x-count">${say(ui.again)}</p>` : '') +
+      `<button type="button" class="button button-primary" data-x-next>${say(ui.next)}</button>`;
+  }
+}
+
 export function mountPractice(lesson, challengeAside, entry) {
   link('./expansion.css');
   const lab = lesson.querySelector('section.lab');
@@ -96,48 +126,20 @@ export function mountPractice(lesson, challengeAside, entry) {
     `<p class="x-done" data-expansion hidden>✓ ${say(ui.done)}</p>`);
   const asideDone = challengeAside.querySelector('.x-done');
 
-  function drawMoment() {
-    const speaker = data.speaker;
-    if (scene.finished) {
-      moment.innerHTML = speech(speaker, say(ui.allDone)) +
-        `<button type="button" class="text-button" data-x-restart>${say(ui.restart)}</button>`;
-      return;
-    }
-    const { round } = scene;
-    const count = `<p class="x-count">${say(ui.roundOf, { now: Math.min(scene.position + 1, scene.queue.length), total: scene.queue.length })}</p>`;
-    const guessed = scene.guess && say(ui.guessed, { choice: pick(scene.choices.find(option => option.id === scene.guess).text) });
-    if (scene.phase === 'ask') {
-      moment.innerHTML = count + speech(speaker, say(round.say) + ' <strong>' + say(round.ask) + '</strong>') +
-        `<p class="x-label">${say(ui.yourGuess)}</p>` + buttons('choice', scene.choices);
-    } else if (scene.phase === 'test') {
-      moment.innerHTML = count + speech(speaker, say(round.say) + ' <strong>' + say(round.ask) + '</strong>') +
-        `<p class="x-guess">${guessed}</p><p class="x-task">${say(round.set)} ${say(ui.testIt)}</p>`;
-    } else {
-      const { actual, match, again } = scene.result;
-      const shown = !scene.inLab ? say(round.explain)
-        : say(round.results ? round.results(scene.seen) : data.results[actual]);
-      const extra = !match && scene.inLab ? ' ' + say(data.hint) : '';
-      moment.innerHTML = count + `<p class="x-guess">${guessed}</p>` +
-        speech(speaker, say(reactions[speaker][match ? 'match' : 'differ']) + ' ' + shown + extra) +
-        (again ? `<p class="x-count">${say(ui.again)}</p>` : '') +
-        `<button type="button" class="button button-primary" data-x-next>${say(ui.next)}</button>`;
-    }
-  }
+  const drawMoment = () => showMoment(moment, scene, data);
+  const extraPart = data.extra ? mountExtra(lab, data.extra, entry, chapter) : null;
 
   function drawChallenge() {
     asideDone.hidden = !challenge.done;
     if (challenge.done) {
-      const next = lessons[lessons.indexOf(entry) + 1];
+      // With a part after the lesson (chapter 2's fourth light), the way on is at its end.
       challengeBox.innerHTML = `<p class="x-done">✓ ${say(ui.done)}</p>
-        <p class="eyebrow">${say(ui.bridge)}</p>${story(data.bridge)}` +
-        (next && chapter.mission.after !== entry.id
-          ? `<a class="button" href="#${next.id}">${say(ui.nextLesson)} →</a>` : '');
+        <p class="eyebrow">${say(ui.bridge)}</p>${story(data.bridge)}` + (data.extra ? '' : nextLink(entry, chapter));
+      extraPart?.show();
       return;
     }
     if (!challenge.reached && challenge.prompt) {
-      const [text, values] = challenge.prompt;
-      challengeBox.innerHTML = `<p class="eyebrow">${say(ui.challenge)}</p>` +
-        `<div data-x-target="${challenge.target ?? ''}">${speech(data.speaker, '<strong>' + say(text, values) + '</strong>')}</div>`;
+      challengeBox.innerHTML = showPrompt(challenge, data.speaker);
       return;
     }
     if (!challenge.reached || !data.challenge.ask) {
@@ -197,6 +199,75 @@ export function mountPractice(lesson, challengeAside, entry) {
   if (chapter.mission.after === entry.id) mountWorkbench(lab, chapter.mission, 'mission-' + chapter.mission.number, 'afterend', chapter.closing);
   drawMoment();
   drawChallenge();
+}
+
+function nextLink(entry, chapter) {
+  const next = lessons[lessons.indexOf(entry) + 1];
+  return next && chapter.mission.after !== entry.id ? `<a class="button" href="#${next.id}">${say(ui.nextLesson)} →</a>` : '';
+}
+
+// A challenge that asks one thing at a time; the page reads data-x-target, like the tests do.
+function showPrompt(challenge, speaker) {
+  const [text, values] = challenge.prompt;
+  return `<p class="eyebrow">${say(ui.challenge)}</p>` +
+    `<div data-x-target="${challenge.target ?? ''}">${speech(speaker, '<strong>' + say(text, values) + '</strong>')}</div>`;
+}
+
+// A part after the lesson, with its own small board of lights (chapter 2's fourth light,
+// the plan's lesson 7b kept inside “Bits”). It shows once the lesson's challenge is done.
+function mountExtra(lab, spec, entry, chapter) {
+  const id = spec.name;
+  const part = remember(extras, id, () => ({
+    scene: new Scene(spec), challenge: new Challenge(spec.challenge, store.isDone(id)), bits: spec.lights.map(() => 0)
+  }));
+  const { scene, challenge, bits } = part;
+  lab.insertAdjacentHTML('afterend', `<section class="x-panel x-extra" data-expansion hidden aria-label="${say(spec.title)}">
+      <p class="eyebrow">${say(spec.title)}</p>
+      <div class="x-board" role="group" aria-label="${say(spec.title)}"></div>
+      <div class="x-moment" tabindex="-1" aria-live="polite"></div>
+      <div class="x-challenge" aria-live="polite"></div>
+    </section>`);
+  const section = lab.parentElement.querySelector('.x-extra');
+  const board = section.querySelector('.x-board');
+  const moment = section.querySelector('.x-moment');
+  const challengeBox = section.querySelector('.x-challenge');
+  const state = () => {
+    const pattern = bits.join('');
+    return { pattern, number: bits.reduce((total, bit, index) => total + bit * spec.lights[index], 0) };
+  };
+
+  function draw() {
+    const { pattern, number } = state();
+    board.innerHTML = `<div class="x-choices">${spec.lights.map((weight, index) =>
+      `<button type="button" class="button${bits[index] ? ' control-on' : ''}" data-x-light="${index}" aria-pressed="${Boolean(bits[index])}">` +
+      `${bits[index] ? '●' : '○'} ${escapeHTML(t('{weight} light', { weight }))}</button>`).join('')}</div>
+      <p class="x-signal">${escapeHTML(t('{bits} in binary = {number} in decimal', { bits: pattern, number }))}</p>`;
+    showMoment(moment, scene, spec);
+    if (challenge.done) {
+      challengeBox.innerHTML = `<p class="x-done">✓ ${say(ui.done)}</p>
+        <p class="eyebrow">${say(ui.bridge)}</p>${story(spec.bridge)}${nextLink(entry, chapter)}`;
+    } else challengeBox.innerHTML = showPrompt(challenge, spec.speaker);
+  }
+
+  section.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const { xLight, xChoice } = button.dataset;
+    if (xLight !== undefined) {
+      bits[xLight] = 1 - bits[xLight];
+      const now = state();
+      scene.see(now);
+      if (challenge.see(now) && !store.isDone(id)) store.complete(id);
+    } else if (xChoice) scene.choose(xChoice, state());
+    else if ('xNext' in button.dataset) scene.next();
+    else if ('xRestart' in button.dataset) scene.restart();
+    else return;
+    draw();
+    const again = xLight !== undefined ? board.querySelector(`[data-x-light="${xLight}"]`) : moment.querySelector('button');
+    (again ?? moment).focus({ preventScroll: true });
+  });
+  draw();
+  return { show() { section.hidden = false; } };
 }
 
 // A small Glowbox with the parts the chapter fitted, using Akita's Board for the lamp and
@@ -274,6 +345,8 @@ function extendGuide(content) {
   content.insertAdjacentHTML('beforeend', `<section class="x-guide" data-expansion>
     ${data ? `<h4>${say(ui.guideRounds)}</h4><p>${say(data.guide)}</p>
       <h4>${say(ui.guideCheck)}</h4><p>${say(data.challenge.checks)}</p>` : ''}
+    ${data?.extra ? `<h4>${say(data.extra.title)}</h4><p>${say(data.extra.guide)}</p>
+      <p>${say(data.extra.challenge.checks)}</p>` : ''}
     <h4>${say(ui.lockTitle)}</h4>
     <label class="x-lock"><input type="checkbox"${store.locked ? ' checked' : ''}> ${say(ui.lockLabel)}</label>
     <p>${say(ui.lockNote)}</p></section>`);

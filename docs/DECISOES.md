@@ -2,6 +2,11 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: a quarta luz dentro de «Bits»
+- Pergunta: a lição-ponte «Uma quarta luz» (7b do plano) entra como lição nova (22ª, mexendo
+  no `lessons.js`, no `labs.js` e nos testes do original) ou dentro de «Bits»?
+- Resposta: "Dentro de «Bits»". As 21 lições, a trilha e os testes do original ficam como estão.
+
 ## 2026-12-13: capítulo 2 antes de juntar o capítulo 1
 - "Juntar ao main faço depois. Queria agora avançar para o capítulo 2, na mesma branch ou em
   nova, vc decide." Escolha: branch nova, `claude/oficina-capitulo-2`, em cima da do

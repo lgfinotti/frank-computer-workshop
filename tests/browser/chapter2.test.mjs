@@ -74,19 +74,47 @@ const moments = {
   codes: [['5', lab => lab.set('101', false)], ['dock', lab => lab.set('101', true)],
     ['lantern', lab => lab.set('011', true)], ['100']],
   adder: [['loose', lab => lab.set(1, 0)], ['loose', lab => lab.set(0, 1)], ['crate', lab => lab.set(1, 1)],
-    ['none', lab => lab.set(0, 0)], ['10']]
+    ['none', lab => lab.set(0, 0)], ['10']],
+  fourth: [['8', lab => lab.set('1000')], ['1001', lab => lab.set('1001')], ['8', lab => lab.set('1100')],
+    ['11', lab => lab.set('1011')], ['15']]
 };
 
-async function playMoments(page, id, lab) {
+async function playMoments(page, id, lab, scope = '.x-practice') {
   for (const [guess, act] of moments[id]) {
-    await page.click(`.x-practice [data-x-choice="${guess}"]`);
+    await page.click(`${scope} [data-x-choice="${guess}"]`);
     if (act) await act(lab);
-    await page.waitForSelector('.x-practice [data-x-next]');
-    const said = await page.locator('.x-moment').textContent();
+    await page.waitForSelector(`${scope} [data-x-next]`);
+    const said = await page.locator(`${scope} .x-moment`).textContent();
     assert.ok(!said.includes('That one comes back later') && !said.includes('Essa volta'), `${id}: every guess matched`);
-    await page.click('.x-practice [data-x-next]');
+    await page.click(`${scope} [data-x-next]`);
   }
-  await page.waitForSelector('.x-practice [data-x-restart]');
+  await page.waitForSelector(`${scope} [data-x-restart]`);
+}
+
+// Nori's four lights, after the “Bits” challenge: buttons worth 8, 4, 2 and 1.
+function fourLightsDriver(page) {
+  const now = [0, 0, 0, 0];
+  return {
+    async set(pattern) {
+      for (const [index, bit] of [...pattern].map(Number).entries()) {
+        if (now[index] === bit) continue;
+        await page.click(`.x-extra [data-x-light="${index}"]`);
+        now[index] = bit;
+      }
+    }
+  };
+}
+
+async function playFourthLight(page) {
+  await page.waitForSelector('.x-extra:not([hidden])');
+  const lights = fourLightsDriver(page);
+  await playMoments(page, 'fourth', lights, '.x-extra');
+  for (let turn = 0; turn < 5 && !(await page.locator('.x-extra .x-challenge .x-done').count()); turn++) {
+    const target = Number(await page.locator('.x-extra [data-x-target]').getAttribute('data-x-target'));
+    await lights.set(target.toString(2).padStart(4, '0'));
+  }
+  assert.match(await page.locator('.x-extra .x-challenge').textContent(), /Desafio cumprido.*venha ao cais/s);
+  assert.equal(await page.locator('.x-extra .x-challenge a[href="#codes"]').count(), 1);
 }
 
 const binary = number => number.toString(2).padStart(3, '0');
@@ -96,7 +124,7 @@ const challenges = {
   // 5, then 7, then each number Tico asks for, read from the page as the child would.
   async bits(page, lab) {
     for (let turn = 0; turn < 10 && !(await done(page)); turn++) {
-      const target = await page.locator('.x-challenge [data-x-target]').getAttribute('data-x-target');
+      const target = await page.locator('.x-practice .x-challenge [data-x-target]').getAttribute('data-x-target');
       if (target === '') { await lab.set(binary(5)); await lab.set(binary(7)); }
       else await lab.set(binary(Number(target)));
     }
@@ -138,14 +166,15 @@ test('the whole of chapter 2 can be played in Portuguese, from the opening to th
     const lab = id === 'adder' ? parcelsDriver(page) : lightsDriver(page);
     await playMoments(page, id, lab);
     await doChallenge(page, id, lab);
-    assert.match(await page.locator('.x-challenge').textContent(), /Enquanto isso, na estação/);
+    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
+    if (id === 'bits') await playFourthLight(page);
     await page.screenshot({ path: join(shots, `chapter2-${id}-pt-BR.png`), fullPage: true });
   }
   await playBoard(page, '.x-mission', missionMoves, 'Missão');
   assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida.*Chegou tudo certinho/s);
   await page.screenshot({ path: join(shots, 'chapter2-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
-  assert.deepEqual(saved.sort(), [...ids, 'mission-2', 'review-2'].sort());
+  assert.deepEqual(saved.sort(), [...ids, 'fourth-light', 'mission-2', 'review-2'].sort());
   await page.reload();
   await page.waitForSelector('#lesson .x-practice');
   assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida/);
@@ -161,7 +190,7 @@ test('a moment shows the number the lights make, and a missed guess comes back o
   assert.match(await page.locator('.x-task').textContent(), /Light the 4 and the 2/);
   await lightsDriver(page).set('110');
   await page.waitForSelector('.x-practice [data-x-next]');
-  const said = await page.locator('.x-moment').textContent();
+  const said = await page.locator('.x-practice .x-moment').textContent();
   assert.match(said, /The lit lights add up to 6\..*Add the values of the lights/s);
   assert.doesNotMatch(said, /\b(right|wrong|correct)\b/i);
   assert.match(said, /That one comes back later/);

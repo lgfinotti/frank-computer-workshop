@@ -83,10 +83,79 @@ const bits = {
   guide: ['Four lab moments read and build numbers from 0 to 7; the last one names the bit.',
     'Quatro momentos no laboratório leem e montam números de 0 a 7; o último dá o nome de bit.'],
   bridge: [
-    line('Lumi', 'Tico, I lit 101 to say “meet at the dock”!', 'Tico, acendi 101 para dizer «venha ao cais»!'),
-    line('Tico', 'I counted five and brought five lanterns…', 'Eu contei cinco e trouxe cinco lanternas…')
-  ]
+    line('Tico', 'Nine parcels arrived! Three lights only go up to 7.', 'Chegaram 9 encomendas! Três luzes só vão até 7.'),
+    line('Nori', 'Then I’ll fit a fourth light, worth 8. It’s just below.', 'Então vou instalar uma quarta luz, que vale 8. Está logo abaixo.')
+  ],
+  extra: fourthLight()
 };
+
+// The plan's bridge lesson 7b, kept inside “Bits” so Akita's 21 lessons stay as they are
+// (Leandro, 2026-12-13). Nori's own small board with four lights; nothing of Akita's changes.
+function fourthLight() {
+  const highest = state => String([8, 4, 2, 1][state.pattern.indexOf('1')] ?? 0);
+  return {
+    name: 'fourth-light',
+    title: ['A fourth light', 'Uma quarta luz'],
+    speaker: 'Nori',
+    lights: [8, 4, 2, 1],
+    hint: ['Start with the biggest light that fits, then add the rest.', 'Comece pela maior luz que cabe, depois some o resto.'],
+    rounds: [
+      lab(['The new light is worth 8. Tico sees only that one on.', 'A luz nova vale 8. Tico vê só ela acesa.'],
+        ['What number does he read?', 'Que número ele lê?'],
+        ['Turn on only the 8 light.', 'Acenda só a luz do 8.'],
+        state => state.pattern === '1000',
+        { choices: [number(8), number(1), number(4)], read: state => String(state.number), results: sumOf }),
+      lab(['The nine parcels are waiting at the dock.', 'As nove encomendas estão esperando no cais.'],
+        ['Which lights do you turn on for 9?', 'Quais luzes você acende para o 9?'],
+        ['Turn on the lights that add up to 9.', 'Acenda as luzes que somam 9.'],
+        state => state.number === 9,
+        {
+          choices: [choice('1001', 'The 8 and the 1', 'A do 8 e a do 1'), choice('0111', 'The 4, the 2 and the 1', 'A do 4, a do 2 e a do 1'),
+            choice('1100', 'The 8 and the 4', 'A do 8 e a do 4')],
+          read: state => state.pattern,
+          results: () => ['9 is 8 + 1: the 8 light and the 1 light.', 'O 9 é 8 + 1: a luz do 8 e a luz do 1.']
+        }),
+      lab(['Now there are 12 parcels.', 'Agora são 12 encomendas.'],
+        ['Which light do you turn on first for 12?', 'Qual luz você acende primeiro para o 12?'],
+        ['Turn on the lights that add up to 12.', 'Acenda as luzes que somam 12.'],
+        state => state.number === 12,
+        {
+          choices: [number(8), number(4), number(2)],
+          read: highest,
+          results: () => ['12 is 8 + 4. The biggest light that fits comes first.', 'O 12 é 8 + 4. A maior luz que cabe vem primeiro.']
+        }),
+      lab(['Tico sees 1011.', 'Tico vê 1011.'],
+        ['What number does he read?', 'Que número ele lê?'],
+        ['Make 1011 with the lights.', 'Monte 1011 com as luzes.'],
+        state => state.pattern === '1011',
+        { choices: [number(11), number(13), number(7)], read: state => String(state.number), results: sumOf }),
+      talk(['Four lights, and each one is on or off.', 'São quatro luzes, e cada uma está acesa ou apagada.'],
+        ['What is the biggest number four lights can send?', 'Qual é o maior número que quatro luzes conseguem mandar?'],
+        [number(15), number(16), number(8)], '15',
+        ['All on: 8 + 4 + 2 + 1 = 15. One more light gives twice as many numbers.',
+          'Tudo aceso: 8 + 4 + 2 + 1 = 15. Uma luz a mais dá o dobro de números.'])
+    ],
+    challenge: {
+      // 9, then 12, then 15, in that order.
+      setup(memory) { memory.step = 0; },
+      reached(state, memory) {
+        if (state.number === [9, 12, 15][memory.step]) memory.step++;
+        return memory.step === 3;
+      },
+      prompt: memory => [['Tico asks for 9, then 12, then 15. Now send {number}.', 'Tico pede 9, depois 12, depois 15. Agora mande {number}.'],
+        { number: [9, 12, 15][memory.step] }],
+      target: memory => [9, 12, 15][memory.step] ?? null,
+      checks: ['The four lights showed 9, then 12, then 15, in that order.',
+        'As quatro luzes mostraram 9, depois 12, depois 15, nessa ordem.']
+    },
+    guide: ['Nori’s board with a light worth 8: numbers from 8 to 15, and the biggest light that fits comes first.',
+      'O quadro da Nori com uma luz que vale 8: números de 8 a 15, e a maior luz que cabe vem primeiro.'],
+    bridge: [
+      line('Lumi', 'Tico, I lit 101 to say “meet at the dock”!', 'Tico, acendi 101 para dizer «venha ao cais»!'),
+      line('Tico', 'I counted five and brought five lanterns…', 'Eu contei cinco e trouxe cinco lanternas…')
+    ]
+  };
+}
 
 const codes = {
   speaker: 'Tico',

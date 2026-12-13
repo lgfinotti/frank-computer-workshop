@@ -38,7 +38,8 @@ Da pasta `tests/`:
   do somador podem mostrar (e o livro de códigos do Akita). Os desafios: 7 sem o 5 antes não
   conta; os três números sorteados são diferentes, de 0 a 7, sem o 5 e o 7; 101 lido nos dois
   livros sem mudar luz; os quatro casos do somador. A revisão e a missão resolvidas no
-  `Board` do Akita, com os sinais 5, 6, 7, 3 e 2.
+  `Board` do Akita, com os sinais 5, 6, 7, 3 e 2. A quarta luz: cada momento só usa números
+  de 8 a 15, as respostas batem com as quatro luzes, e o desafio pede 9, 12 e 15 nessa ordem.
 - `unit/gate.test.mjs`: confere o próprio portão. Um teste que sempre falha, pulado do jeito
   dos testes do navegador, tem que deixar o portão vermelho quando o navegador existe, e só
   ser pulado (com o motivo) quando não existe (ver `ACHADOS.md` 3).
@@ -50,7 +51,7 @@ Da pasta `tests/`:
   «Marcar como concluída» espera o desafio. No tablet, nas duas línguas, nada passa da
   largura da tela. Sem erro no console.
 - `browser/chapter2.test.mjs`: o capítulo 2 jogado em português: revisão de abertura, todos
-  os momentos com os botões do laboratório, os desafios (os números sorteados são lidos da
+  os momentos com os botões do laboratório, a quarta luz da Nori depois do desafio de «Bits», os desafios (os números sorteados são lidos da
   página, como a criança lê), as pontes, a missão e o fecho, e o que fica guardado depois de
   recarregar. Um palpite diferente mostra o número que as luzes fazem e a dica da Lumi. No
   tablet, nas duas línguas, nada passa da largura da tela.

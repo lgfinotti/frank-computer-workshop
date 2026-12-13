@@ -40,7 +40,8 @@ Só o que acontece entre as cenas que já existem.
 ## O que a expansão conta (capítulo 2)
 - Abertura: Tico sai para entregas longe; a voz de Lumi não alcança; Lumi tem a ideia de
   falar com luzes. Antes das lições, Nori pede uma revisão rápida das três regras da Caixa-Luz.
-- Pontes: Lumi acendeu 101 para dizer «venha ao cais» e Tico contou cinco (o mal-entendido que
+- Pontes: chegam 9 encomendas e três luzes só vão até 7, então Nori instala uma quarta luz,
+  que vale 8 (dentro de «Bits») → Lumi acendeu 101 para dizer «venha ao cais» e Tico contou cinco (o mal-entendido que
   o próprio Akita conta na lição «Códigos») → chegam encomendas dos dois lados do cais e
   Lumi propõe pôr duas numa caixa → Tico está longe e precisa de números e recados.
 - O livro da estação é o do Akita (000, 011, 101, 111). A página nova «100 = chegou visita» é
@@ -49,7 +50,7 @@ Só o que acontece entre as cenas que já existem.
   (A vale 4, B vale 2, C vale 1, como na bancada do Akita).
 - Fecho: tudo chega certinho até Tico; as chaves da Caixa-Luz agora mandam sinais, não só
   acendem a lâmpada.
-- Ainda não feito: a lição-ponte «Uma quarta luz» (o plano chama de 7b). Ver `ESTADO.md`.
+- A quarta luz é só da Nori, num quadro dela; a bancada do Akita continua com três chaves.
 
 Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js` (falas, momentos,
 desafios, revisão, missão) e `expansion/text.js` (botões e avisos). Os testes conferem o tamanho das falas, as duas

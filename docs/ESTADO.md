@@ -8,14 +8,16 @@ Atualizado em 2026-12-13.
   bancada 1, fecho e trava opcional no Guia). Vai para a `main` por PR; juntar é do Leandro.
 - Branch `claude/oficina-capitulo-2`, feita em cima da do capítulo 1 (PR próprio, que aponta
   para a branch do capítulo 1 enquanto ela não estiver na `main`): o capítulo 2 («Envie um
-  sinal»): revisão de abertura, momentos de «Bits», «Códigos» e «Encomendas», desafios,
-  pontes, Missão de bancada 2 e fecho.
+  sinal»): revisão de abertura, momentos de «Bits», «Códigos» e «Encomendas», a quarta luz
+  dentro de «Bits», desafios, pontes, Missão de bancada 2 e fecho.
 - Próximo: os capítulos 3 a 5, um por vez.
 
 ## Escolhas do capítulo 2 (para o Leandro conferir)
-- A lição-ponte «Uma quarta luz» (7b do plano) ainda não existe. Ela seria uma lição nova, e
-  uma lição nova muda o que os testes do original conferem (21 lições, a trilha). Isso só com
-  decisão do Leandro. As pontes foram escritas para ela caber depois, entre «Bits» e «Códigos».
+- A lição-ponte «Uma quarta luz» (7b do plano) ficou dentro de «Bits», por decisão do Leandro
+  (ver `DECISOES.md`): aparece depois do desafio de «Bits», num quadro próprio da Nori com
+  quatro luzes (8, 4, 2 e 1). São 5 momentos com números de 8 a 15 e o desafio 9, 12 e 15.
+  As 21 lições e a trilha do Akita ficam como estão. O caminho para «Códigos» só aparece no
+  fim da quarta luz.
 - No desafio de «Bits», depois do 5 e do 7, a página sorteia três números de 0 a 7 (sem o 5
   e o 7) e pede um de cada vez, na voz da Lumi.
 - A revisão de abertura é na Caixa-Luz pequena, com as três regras do capítulo 1. Fica

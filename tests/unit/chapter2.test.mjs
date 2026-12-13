@@ -27,6 +27,8 @@ for (let number = 0; number < 8; number++) for (const asMessage of [false, true]
   binaryStates.push({ pattern: number.toString(2).padStart(3, '0'), number, asMessage });
 }
 const adderStates = [0, 1].flatMap(a => [0, 1].map(b => ({ a, b, carry: a & b, sum: a ^ b })));
+// Nori's board with four lights (the fourth light inside “Bits”): 8, 4, 2 and 1.
+const fourStates = [...Array(16).keys()].map(number => ({ pattern: number.toString(2).padStart(4, '0'), number }));
 const statesOf = id => id === 'adder' ? adderStates : binaryStates.filter(state => id === 'codes' || !state.asMessage);
 
 // What each lab moment's answer must be, worked out from the labs, not from the data.
@@ -58,6 +60,12 @@ function madeTexts() {
       for (const state of statesOf(id).filter(round.when)) found.push([`${id}.rounds[${index}].results`, round.results(state)]);
     }
   }
+  const fourth = chapter2.lessons.bits.extra;
+  for (const [index, round] of fourth.rounds.entries()) {
+    if (!round.results) continue;
+    for (const state of fourStates.filter(round.when)) found.push([`bits.extra.rounds[${index}].results`, round.results(state)]);
+  }
+  found.push(['bits.extra.challenge.prompt', new Challenge(fourth.challenge).prompt[0]]);
   const challenge = new Challenge(chapter2.lessons.bits.challenge, false, () => 0);
   found.push(['bits.challenge.prompt[0]', challenge.prompt[0]]);
   challenge.memory.step = 1;
@@ -235,4 +243,48 @@ test('mission 2 can be done on the Glowbox, and its signals are Akita’s three-
   const signals = steps.slice(1).map(step => [...Array(8).keys()].filter(signal => step.ok({ power: true, signal })));
   assert.deepEqual(signals, [[5], [6], [7], [3], [2]]);
   assert.equal(codebook['111'], 'clear');
+});
+
+test('the fourth light, inside “Bits”: five moments on numbers 8 to 15, then 9, 12 and 15', () => {
+  const fourth = chapter2.lessons.bits.extra;
+  assert.equal(fourth.speaker, 'Nori');
+  assert.deepEqual(fourth.lights, [8, 4, 2, 1]);
+  assert.equal(fourth.rounds.length, 5);
+  const labRounds = fourth.rounds.filter(round => round.when);
+  const answers = ['8', '1001', '8', '11'];
+  for (const [index, round] of labRounds.entries()) {
+    const ready = fourStates.filter(round.when);
+    assert.ok(ready.length, `moment ${index} can be set up`);
+    for (const state of ready) {
+      assert.ok(state.number >= 8 && state.number <= 15, `moment ${index} uses the light worth 8`);
+      assert.equal(round.read(state), answers[index], `moment ${index}`);
+      assert.ok(round.choices.some(option => option.id === answers[index]));
+    }
+  }
+  const talk = fourth.rounds.find(round => !round.when);
+  assert.equal(talk.answer, '15');
+  // The story goes on from “Bits” to the fourth light, and from there to “Codes”.
+  assert.match(chapter2.lessons.bits.bridge.map(item => item.text[1]).join(' '), /quarta luz, que vale 8/);
+  assert.match(fourth.bridge.map(item => item.text[1]).join(' '), /venha ao cais/);
+
+  const scene = new Scene(fourth);
+  while (!scene.finished) {
+    const round = scene.round;
+    if (round.when) {
+      const state = fourStates.find(round.when);
+      scene.choose(round.read(state), null);
+      scene.see(state);
+    } else scene.choose(round.answer);
+    assert.equal(scene.result.match, true);
+    scene.next();
+  }
+
+  const challenge = new Challenge(fourth.challenge);
+  assert.equal(challenge.target, 9);
+  challenge.see(fourStates[12]);
+  assert.equal(challenge.target, 9, '12 before 9 does not count');
+  for (const number of [9, 12]) challenge.see(fourStates[number]);
+  assert.equal(challenge.done, false);
+  challenge.see(fourStates[15]);
+  assert.equal(challenge.done, true);
 });

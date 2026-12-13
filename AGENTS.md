@@ -35,7 +35,8 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   O `chapter2.js` mostra as partes opcionais: um momento pode ler o laboratório do seu jeito
   (`read`) e dizer o que viu (`results`); um desafio pode sortear (`setup`) e mudar o pedido
   (`prompt`, `target`); a revisão de abertura (`review`) e a missão dizem que botões da
-  Caixa-Luz pequena aparecem (`controls`).
+  Caixa-Luz pequena aparecem (`controls`); uma lição pode ter uma parte depois do desafio, com
+  quadro de luzes próprio (`extra`, a quarta luz de «Bits»).
 
 ## Testes e portão
 - O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).
