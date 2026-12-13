@@ -212,6 +212,8 @@ function arithmeticLab(root, mode) {
     if (pixels) ui.label('operand', t(second === 3 ? 'Use 2 + 4' : 'Use 2 + 3'));
     if (countdown) ui.label('operand', t('Starting count: {value}', { value: second }));
     ui.status(machine.message);
+    report(root, { mode, second, pc: machine.pc, acc: machine.acc, out: machine.out, phase: machine.phase,
+      halted: machine.halted, last: machine.last ? machine.program.indexOf(machine.last) : null });
   }
   bind(root, id => {
     if (id === 'step') machine.stepInstruction();

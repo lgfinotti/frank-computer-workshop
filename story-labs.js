@@ -1,7 +1,7 @@
 import { t, words } from './i18n.js';
 import { action, bind, panel, report, section, tile, tiles } from './lab-ui.js';
 import { dockScene, flagDrawing, gateDrawing, latchDrawing, relayDrawing, switchRulesDrawing, turtleDrawing } from './drawings.js';
-import { compileTurtle, instruction, Machine, X, Y } from './machine.js';
+import { compileTurtle, HEADING, instruction, Machine, X, Y } from './machine.js';
 
 export function relay(root) {
   let signal = false;
@@ -155,6 +155,7 @@ export function clock(root) {
     ));
     ui.toggle('hold', hold);
     if (message) ui.status(message);
+    report(root, { ticks, value, hold });
   };
   bind(root, id => {
     if (id === 'tick') {
@@ -194,6 +195,7 @@ export function routeLab(root) {
     ui.get('undo').disabled = next > 0 || !plan.length;
     for (const id of Object.keys(directions)) ui.get(id).disabled = next > 0 || plan.length >= 15;
     ui.status(message);
+    report(root, { plan: [...plan], next, x: machine.ram[X], y: machine.ram[Y], heading: machine.ram[HEADING] });
   };
   bind(root, id => {
     if (id === 'step') {
@@ -238,6 +240,7 @@ export function instructionLab(root) {
     bits.forEach((bit, index) => ui.toggle('bit' + index, bit));
     ui.get('send').disabled = machine.halted;
     ui.status(message);
+    report(root, { bits: bits.join(''), acc: machine.acc, out: machine.out, sent: machine.last?.op ?? null });
   };
   bind(root, id => {
     if (id === 'send') {

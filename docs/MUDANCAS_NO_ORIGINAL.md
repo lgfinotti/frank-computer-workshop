@@ -6,7 +6,7 @@ entre crases. O `README.md` nunca muda.
 
 Para ver tudo o que mudou: `git diff d5f5f20 -- app.js lab-ui.js labs.js story-labs.js`.
 
-Somando tudo: 4 arquivos, 15 linhas acrescentadas e 2 trocadas (só os `import`).
+Somando tudo: 4 arquivos, 18 linhas acrescentadas e 3 trocadas (só os `import`).
 
 ## `lab-ui.js` (2026-12-13)
 - Nova função `report(root, state)`, de uma linha, ao lado de `bind`. O laboratório avisa
@@ -31,6 +31,12 @@ Somando tudo: 4 arquivos, 15 linhas acrescentadas e 2 trocadas (só os `import`)
   `report(root, { powered, working, saved })` (2026-12-13, capítulo 3).
 - Por quê: os momentos do capítulo 3 leem o que está em cada armário, a porta escolhida, a
   RAM de trabalho e a cópia na flash.
+- No laboratório das contas (`arithmeticLab`, lições «Busque, entenda, faça», «Pule ou volte» e «Desenhe com bits»), uma
+  instrução de duas linhas no fim de `update()`: `report(root, { mode, second, pc, acc, out,
+  phase, halted, last })`, em que `last` é a posição da última instrução no programa
+  (2026-12-13, capítulo 4).
+- Por quê: os momentos do capítulo 4 leem a fase, o próximo endereço, o acumulador e a saída,
+  e o desafio dos saltos vê de qual endereço a máquina pulou.
 
 ## `story-labs.js` (2026-12-13)
 - `import` ganhou `report`.
@@ -41,6 +47,13 @@ Somando tudo: 4 arquivos, 15 linhas acrescentadas e 2 trocadas (só os `import`)
 - No `latch` («A bandeira fica no alto»), uma linha no fim de `update()`:
   `report(root, { up, pressed })` (2026-12-13, capítulo 3).
 - Por quê: os momentos e o desafio seguem subir, soltar e baixar.
+- `import` de `machine.js` ganhou `HEADING` (o lugar da RAM em que o Tico guarda para onde
+  o nariz aponta), 2026-12-13, capítulo 4.
+- No `clock` («O ritmo da máquina»): `report(root, { ticks, value, hold })`.
+- No `routeLab` («Oriente Tico»): `report(root, { plan, next, x, y, heading })`.
+- No `instructionLab` («O código da máquina»): `report(root, { bits, acc, out, sent })`.
+- Por quê: os momentos do capítulo 4 leem os pulsos, a posição e o nariz do Tico e a ordem
+  que a máquina acabou de cumprir.
 
 ## `app.js` (2026-12-13)
 - Um `import` de `mountPractice` (de `expansion/practice.js`).
