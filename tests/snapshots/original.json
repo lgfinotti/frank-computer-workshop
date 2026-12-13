@@ -915,7 +915,6 @@
    "character": "lumi",
    "task": "Fit the battery and lamp. Turn on the power, then close the lamp switch to see the loop working.",
    "gain": "Light a lamp with a powered loop.",
-   "quote": "Our lamp can shine! What else could decide when to light it?",
    "labs": [
     "power"
    ]
@@ -926,7 +925,6 @@
    "character": "tico",
    "task": "Fit the switch board where the lamp switch used to decide. Try a rule and find one input that turns the lamp on and one that keeps it off.",
    "gain": "Make the same lamp obey a rule and send a three-bit signal.",
-   "quote": "I can make the lamp obey a rule. Can we keep a copy of the signal before I touch another switch?",
    "labs": [
     "relay",
     "gates",
@@ -943,7 +941,6 @@
    "character": "nori",
    "task": "Fit the memory drawer. Capture the current signal, then change the switches. Watch the number in RAM stay put.",
    "gain": "Hold a signal in RAM while the switches change. Try saving it to flash before cutting the power.",
-   "quote": "The number stayed put when the switches moved. Now we can give that number to the CPU.",
    "labs": [
     "latch",
     "memory",
@@ -956,7 +953,6 @@
    "character": "nori",
    "task": "Fit the CPU. Load the number from RAM and tap the clock until the CPU reads it, adds one, and sends it to the display.",
    "gain": "Use instructions to change a number held in RAM.",
-   "quote": "The CPU changed the number. I want to use the result to tell Tico how far to walk.",
    "labs": [
     "adder",
     "clock",
@@ -972,7 +968,6 @@
    "character": "tico",
    "task": "Fit the drawing screen. Load the program and step the first command. The number your CPU sent tells Tico how far to go.",
    "gain": "Use the CPU’s number to draw a trail. Change the switches, capture a new number, run the CPU, and draw again.",
-   "quote": "This is the machine we built! What changes in the drawing if you start with a different signal?",
    "labs": [
     "route",
     "turtle",
@@ -4119,5 +4114,5 @@
  "texts without a separate Portuguese version": [
   "Bit {number}"
  ],
- "screen text count": 265
+ "screen text count": 268
 }

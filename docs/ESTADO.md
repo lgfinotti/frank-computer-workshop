@@ -3,6 +3,8 @@
 Atualizado em 2026-12-13.
 
 ## Onde parou
+- 13/12: as mudanças do Akita (`af0fc4f`, `d4f6671`) foram juntadas na branch `claude/oficina-atualizar`
+  (PR em cima do 13); 101 testes unitários e 39 de navegador passam.
 - Nada foi juntado na `main` ainda (conferido em 13/12, 15h50). Os PRs 1 a 11 estão abertos,
   um em cima do outro. O PR 12 leva tudo de uma vez para a `main` (a branch `claude/oficina-som`
   já contém os PRs 1 a 11): juntar só o 12, com "Create a merge commit", e fechar os outros. Os PRs 1 a 7 trazem os testes do original, o portão no GitHub, a

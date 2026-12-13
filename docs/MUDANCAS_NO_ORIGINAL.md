@@ -1,10 +1,10 @@
 # Mudanças nos arquivos do Akita
 
-Cada ponto em que um arquivo do original (commit `d5f5f20`) foi tocado, com o motivo.
+Cada ponto em que um arquivo do original (commit `d4f6671`) foi tocado, com o motivo.
 O portão (`tests/unit/docs.test.mjs`) falha se um arquivo do original mudar sem aparecer aqui
 entre crases. O `README.md` nunca muda.
 
-Para ver tudo o que mudou: `git diff d5f5f20 -- app.js board.js i18n.js index.html lab-ui.js labs.js story-labs.js styles.css workbench.js`.
+Para ver tudo o que mudou: `git diff d4f6671 -- app.js board.js i18n.js index.html lab-ui.js labs.js story-labs.js styles.css workbench.js`.
 
 Somando tudo: 9 arquivos. Nos de código, 51 linhas acrescentadas e 5 trocadas (três `import`, a
 linha que monta o laboratório em `app.js` e a do relógio em `workbench.js`). Na tabela de

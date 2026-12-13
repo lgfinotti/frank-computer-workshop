@@ -1,5 +1,5 @@
 // Characterization tests: they record how Akita's original code behaves today
-// (commit d5f5f20), so any change that breaks it shows up at once.
+// (commit d4f6671), so any change that breaks it shows up at once.
 // Rule: a photo here only changes with Leandro's decision, written in docs/DECISOES.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,7 +64,7 @@ function literalKeys() {
   }
   const data = [
     ...Object.values(labs).map(lab => lab.title),
-    ...parts.flatMap(part => [part.name, part.mission, part.task, part.gain, part.quote]),
+    ...parts.flatMap(part => [part.name, part.mission, part.task, part.gain]),
     'Lumi the firefly', 'Tico the turtle', 'Nori the otter'
   ];
   for (const key of data) keys.add(key);

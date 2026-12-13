@@ -22,7 +22,7 @@ Da pasta `tests/`:
 - `unit/docs.test.mjs`: os sete arquivos de documentação existem, o `ESTADO.md` tem data,
   nenhum arquivo do Akita sumiu, todo arquivo dele que mudou está em
   `MUDANCAS_NO_ORIGINAL.md`, o `README.md` não mudou e o site segue sem pacotes.
-- `browser/original.test.mjs`: abre o site do Akita (tirado do commit `d5f5f20` com
+- `browser/original.test.mjs`: abre o site do Akita (tirado do commit `d4f6671` com
   `git archive`) e esta cópia lado a lado, nas duas línguas, em computador e tablet, e exige
   que tudo o que o original mostra continue igual. As peças novas são marcadas com
   `data-practice` e ficam de fora da comparação. Também aperta cada botão de cada

@@ -1,7 +1,7 @@
 # Regras para quem trabalha nesta cópia (pessoa ou IA)
 
 Esta é a cópia do Leandro da Oficina do Computador, do Akita
-(`akitaonrails/frank-computer-workshop`, commit `d5f5f20`). A cópia acrescenta prática
+(`akitaonrails/frank-computer-workshop`, commit `d4f6671`). A cópia acrescenta prática
 curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Oficina.
 
 ## Antes de começar

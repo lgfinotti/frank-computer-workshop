@@ -2,6 +2,14 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: a cópia acompanha o Akita (commit `d4f6671`)
+- O pedido (16:18): "Faça". O Akita publicou dois commits depois do `d5f5f20`
+  (`af0fc4f`, a aventura do farol, e `d4f6671`, ajuste dos controles). Foram juntados na cópia;
+  o único conflito foi em `i18n.js` (os dois lados só acrescentavam textos).
+- O "original" de comparação passa a ser o `d4f6671`. Mudanças que vieram dele: a frase
+  `quote` dos capítulos saiu, e a bancada abre numa cena com a caixa de ferramentas à parte.
+  As fotos em `tests/snapshots/original.json` mudaram só por isso.
+
 ## 2026-12-13: o Akita pode ser contatado, e nomes de crianças podem aparecer
 - O pedido (16:09): "Remova a regra, e tbm a de não falar nome da criança. Bobagem. Pode dar
   nome. Zero problemas." O Leandro vai falar com o Akita (issue, e talvez um PR) e quer

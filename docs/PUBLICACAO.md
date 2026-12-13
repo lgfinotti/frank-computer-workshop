@@ -3,7 +3,7 @@
 ## Endereços (depois de ligar o Pages)
 Troque `lgfinotti` pelo usuário, se for outro.
 - Com prática e som (esta cópia): `https://lgfinotti.github.io/frank-computer-workshop/?lang=pt-BR`
-- Original do Akita (commit `d5f5f20`): `https://lgfinotti.github.io/frank-computer-workshop/original/?lang=pt-BR`
+- Original do Akita (commit `d4f6671`): `https://lgfinotti.github.io/frank-computer-workshop/original/?lang=pt-BR`
 
 Os dois são independentes: o progresso, a bancada e o idioma ficam guardados no navegador por
 endereço de site, e como os dois estão no mesmo site, **a trilha de lições e a Caixa-Luz
@@ -20,9 +20,9 @@ versão e outra.
 ## Nomes
 O Akita não numera versões: o repositório dele não tem releases, tags nem arquivo de versão.
 Por isso os nomes são só uma convenção desta cópia:
-- **Original**: o site do Akita no commit `d5f5f20`, sem mudar nada.
+- **Original**: o site do Akita no commit `d4f6671`, sem mudar nada.
 - **Com prática**: esta cópia (prática curta dentro da história, som). Depois de juntar o
   PR 12, vale marcar a `main` com uma etiqueta Git (por exemplo `v1.0-pratica`), para saber
   qual versão cada criança testou.
 
-O Akita seguiu mudando o site dele depois do `d5f5f20`; esta cópia não acompanha.
+O Akita seguiu mudando o site dele depois do `d4f6671` (13/12, 15h17 UTC); esta cópia não acompanha.

@@ -147,7 +147,7 @@ test('the Glowbox is built the same way, part by part', { skip: missing }, async
   same(await both(async (page, url, name) => {
     const steps = [];
     await page.goto(`${url}?lang=en#build`);
-    await page.waitForSelector('#build .bench-board');
+    await page.waitForSelector('#build [data-board-action]');
     // Presses the first enabled board button with each name, as a learner would.
     const press = async action => {
       const button = page.locator(`#build [data-board-action="${action}"]:not(:disabled)`).first();
