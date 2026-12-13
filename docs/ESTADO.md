@@ -15,6 +15,9 @@ Atualizado em 2026-12-13.
 - Branch `claude/oficina-ux-sete`, feita em cima da do PR 9 (PR próprio): as sete mudanças de
   UX que o Leandro aprovou (ver `DECISOES.md`). Uma linha de `app.js` a mais: o desafio
   cumprido aperta o «Marcar como concluída» do Akita.
+- Branch `claude/oficina-som`, feita em cima da do PR 10 (PR próprio): som na oficina
+  (pedido do Leandro, 13/12; pesquisa e escolhas em `DECISOES.md`). Clique do relé, campainha
+  e tique do relógio, e um botão de som no topo.
 - Próximo: o que o Leandro pedir.
 
 ## Escolhas da revisão de UX (para o Leandro conferir)
@@ -156,6 +159,6 @@ Atualizado em 2026-12-13.
 ## Onde fica cada coisa
 - Conteúdo novo: `moments.js` (um bloco por capítulo), `rounds.js` (a lógica dos momentos),
   `practice.js`, `practice-ui.js` e `practice-boards.js` (desenham na página), palavras no
-  `i18n.js` e estilo no fim do `styles.css`.
+  `i18n.js` e estilo no fim do `styles.css`. Som: `sound.js` (três sons e o botão de ligar).
 - Testes: `tests/` (ver `TESTES.md`).
 - Regras: `AGENTS.md` (e `CLAUDE.md`, que aponta para ele).

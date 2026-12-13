@@ -343,6 +343,13 @@ textarea[aria-invalid="true"] { border-color: #ad443c; }
 .socket-pop svg { animation: snap-part .52s ease-out; }
 @keyframes snap-part { 0% { transform: translateY(-7px) scale(.86); } 65% { transform: scale(1.12); } 100% { transform: scale(1); } }
 
+/* The sound switch of this copy (sound.js), beside the language buttons. */
+.sound-button { flex: none; display: grid; place-items: center; width: 39px; height: 39px; padding: 0; border: 1px solid #dacfea; border-radius: 10px; background: #fffdfb; color: #53328a; }
+.sound-button:hover { background: var(--lavender); }
+.sound-button[aria-checked="true"] .sound-off, .sound-button[aria-checked="false"] .sound-waves { display: none; }
+.sound-button[aria-checked="false"] { color: #8a7a9c; }
+@media (max-width: 630px) { .sound-button { width: 33px; height: 33px; } .sound-button svg { width: 15px; } }
+
 /* The practice of this copy, in the colours and shapes of Akita's styles.css. */
 .practice-panel { margin: 0 0 15px; padding: 13px 14px; border: 1px solid #e2d5ec; border-radius: 15px; background: #faf6ff; }
 .practice-panel > .eyebrow { margin-bottom: 6px; }

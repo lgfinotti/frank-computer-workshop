@@ -116,10 +116,22 @@ Da pasta `tests/`:
   pergunta do REPITA («Sei, sim» pode ir direto ao desafio); a revisão no quadradinho; a
   missão na Caixa-Luz do Akita, contando comandos inteiros de desenho; o projeto livre.
 - `unit/fidelity.test.mjs`: a revisão de código de 13/12 e a decisão do Leandro de pôr a
-  parte nova dentro da estrutura do Akita. Não há pasta à parte; o `index.html` não muda; o
+  parte nova dentro da estrutura do Akita. Não há pasta à parte; o `index.html` não liga
+  nada da prática (só ganhou o botão de som, 13/12); o
   estilo da prática fica no fim do `styles.css`; as palavras da página estão na tabela do
   `i18n.js`. O Guia e «Marcar como concluída» chamam a prática, sem `MutationObserver` nem
   escuta escondida; o passo de fase da CPU mora no `Board` do Akita.
+- `unit/sound.test.mjs`: o som (13/12, `DECISOES.md`). Sem alto-falante nada quebra; os três
+  sons são o clique do relé, a campainha e o tique, cada um curto e baixo; o som começa
+  ligado, desliga e a escolha fica guardada; só os laboratórios do relé, da porta OU e do
+  relógio, a bancada e o relógio da missão tocam algo, e nenhum arquivo da prática toca
+  (nada de som para certo, errado ou prêmio); o botão está no topo do Akita, traduzido.
+  Em 13/12 a contagem de textos da tela do teste do original foi de 264 para 265 (o nome do
+  botão de som).
+- `browser/sound.test.mjs`: com um alto-falante de mentira que só conta as notas. No relé,
+  apertar o botão do cais dá o clique e a campainha, soltar só o clique, a bateria sozinha
+  nada; com o som desligado, nada; a escolha continua depois de recarregar; o sino do
+  relógio dá um tique; na porta OU a campainha só toca no caso em que tocaria.
 - `unit/review.test.mjs`: a revisão da equipe (13/12). A resposta não fica sempre no primeiro
   botão (no máximo metade, e a ordem é a mesma a cada visita); nenhuma pergunta pede o nome
   antes de dá-lo, e o último momento das dez lições dá o nome na explicação; os fechos dos

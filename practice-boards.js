@@ -8,6 +8,7 @@ import { escapeHTML } from './lab-ui.js';
 import { t } from './i18n.js';
 import { formatInstruction, instruction, Machine } from './machine.js';
 import { signed } from './moments.js';
+import { play } from './sound.js';
 import { Challenge, Mission, Scene, boardView } from './rounds.js';
 import { bring, buttons, challengeHTML, react, extras, face, missions, nextLink, pick, redoButton, remember, say, showMoment, speech, store, story, tell } from './practice-ui.js';
 
@@ -355,7 +356,7 @@ export function mountWorkbench(anchor, spec, id, where, closing = null, free = n
     if (action === 'restore') board.restoreFlash();
     if (action === 'load-cpu') board.startCPU();
     if (action === 'phase') board.stepCPUPhase();
-    if (action === 'clock') board.stepCPU();
+    if (action === 'clock') { board.stepCPU(); play('tick'); }
     if (action === 'draw-load') board.loadDrawing(starterProgram());
     if (action === 'draw-command') board.stepDrawing(true);
     if (action === 'show' && mission.show(boardView(board)) && mission.finished) store.complete(id);

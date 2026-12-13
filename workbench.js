@@ -3,6 +3,7 @@ import { starterProgram, stageCount } from './board.js';
 import { escapeHTML } from './lab-ui.js';
 import { t } from './i18n.js';
 import { turtleDrawing } from './drawings.js';
+import { play } from './sound.js';
 
 export const parts = [
   {
@@ -170,7 +171,7 @@ export function mountWorkbench(root, board, lessonLinks) {
       case 'flash': board.saveToFlash(); break;
       case 'restore': board.restoreFlash(); break;
       case 'load-cpu': board.startCPU(); break;
-      case 'clock': board.stepCPU(); break;
+      case 'clock': board.stepCPU(); play('tick'); break;
       case 'load-screen':
         try { board.loadDrawing(root.querySelector('#bench-program').value); } catch (failure) { error = failure.message; }
         break;

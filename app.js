@@ -4,6 +4,7 @@ import { getLanguage, setLanguage, t } from './i18n.js';
 import { Board } from './board.js';
 import { mountWorkbench, parts } from './workbench.js';
 import { extendGuide, mountPractice, practiceWaits } from './practice.js';
+import { setSound, soundOn } from './sound.js';
 
 const trail = document.querySelector('#trail');
 const lesson = document.querySelector('#lesson');
@@ -222,6 +223,14 @@ document.querySelector('.languages').addEventListener('click', event => {
     route(false, 'auto', true);
   }
 });
+// The sounds of the bell, the relay and the clock can be turned off here (docs/MUDANCAS_NO_ORIGINAL.md).
+const soundSwitch = document.querySelector('#sound');
+const showSound = () => soundSwitch.setAttribute('aria-checked', String(soundOn()));
+soundSwitch.addEventListener('click', () => {
+  setSound(!soundOn());
+  showSound();
+});
+showSound();
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (link && (link.hash === location.hash || link.hash === '#activity')) {

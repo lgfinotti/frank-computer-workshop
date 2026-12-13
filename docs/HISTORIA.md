@@ -22,6 +22,8 @@ Fonte: os 21 textos de `lessons.js`, as falas de `dialogue` no mesmo arquivo, o 
 - Ritmo (mudanças de UX, 13/12): a abertura de cada capítulo vem uma fala por vez; o desafio
   vem no fim da cena; cada personagem reage de três jeitos ao palpite que bate e de três ao que
   dá diferente, sem "certo" nem "errado" (Lumi aposta, Tico vai devagar, Nori anota).
+- Som (13/12): só o que faz barulho na história. O braço do relé estala, a campainha do cais
+  toca, o sino do relógio bate. Nenhum som diz se o palpite bateu nem festeja o desafio.
 
 ## O que o original não explica (e a expansão também não inventa)
 - Por que a estação apagou.

@@ -28,6 +28,8 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   fica na raiz, cada arquivo ao lado do arquivo do Akita que faz a mesma coisa: `moments.js`
   (como `lessons.js`), `rounds.js` (como `board.js`), `practice-ui.js` (como `lab-ui.js`),
   `practice-boards.js` (como `story-labs.js`) e `practice.js` (a parte da página da lição).
+  O som fica em `sound.js`; som novo só para algo da história que faz barulho, depois de um
+  toque, nunca para "certo", "errado" ou prêmio (`docs/DECISOES.md`, 13/12).
   Palavras da página vão na tabela do `i18n.js`, com `t()`; estilo no fim do `styles.css`, com
   classes `practice-*` (como as `bench-*` dele). Mesmo estilo dele: módulos ES simples, sem
   pacotes, sem montagem, nomes em inglês, aspas simples, ponto e vírgula, comentários curtos.

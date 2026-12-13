@@ -401,6 +401,7 @@ Open “{name}”|Abrir «{name}»
 I already know: on to the challenge|Já sei: quero o desafio
 Skip this moment|Pular este momento
 Fit the part on your Glowbox →|Encaixe a peça na sua Caixa-Luz →
+Workshop sounds|Sons da oficina
 Turn right|Vire à direita
 Turn left|Vire à esquerda
 Orders: {list}|Ordens: {list}

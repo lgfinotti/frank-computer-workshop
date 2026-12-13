@@ -2,6 +2,7 @@ import { t, words } from './i18n.js';
 import { action, bind, panel, report, section, tile, tiles } from './lab-ui.js';
 import { dockScene, flagDrawing, gateDrawing, latchDrawing, relayDrawing, switchRulesDrawing, turtleDrawing } from './drawings.js';
 import { compileTurtle, HEADING, instruction, Machine, X, Y } from './machine.js';
+import { play } from './sound.js';
 
 export function relay(root) {
   let signal = false;
@@ -18,6 +19,8 @@ export function relay(root) {
   bind(root, id => {
     if (id === 'signal') signal = !signal;
     if (id === 'battery') power = !power;
+    if (id === 'signal') play('click');
+    if (signal && power) play('bell');
     update();
   });
   update();
@@ -107,6 +110,7 @@ export function storyGate(root, kind) {
       const bits = inputValues();
       outcome = Boolean(mode.result(a, b));
       tests.set(bits.map(Number).join(''), { bits, result: outcome });
+      if (kind === 'either' && outcome) play('bell');
     } else {
       if (id === 'a') a = !a;
       if (id === 'b') b = !b;
@@ -160,6 +164,7 @@ export function clock(root) {
   bind(root, id => {
     if (id === 'tick') {
       ticks++;
+      play('tick');
       if (!hold) value = (value + 1) % 8;
       update(t(hold ? 'The tick arrived, but Hold kept the number at {number}.' : 'One tick moved the counter to {number}.', { number: value }));
     } else if (id === 'reset') {

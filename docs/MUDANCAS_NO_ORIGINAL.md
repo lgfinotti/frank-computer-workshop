@@ -4,12 +4,17 @@ Cada ponto em que um arquivo do original (commit `d5f5f20`) foi tocado, com o mo
 O portão (`tests/unit/docs.test.mjs`) falha se um arquivo do original mudar sem aparecer aqui
 entre crases. O `README.md` nunca muda.
 
-Para ver tudo o que mudou: `git diff d5f5f20 -- app.js board.js i18n.js lab-ui.js labs.js story-labs.js styles.css`.
+Para ver tudo o que mudou: `git diff d5f5f20 -- app.js board.js i18n.js index.html lab-ui.js labs.js story-labs.js styles.css workbench.js`.
 
-Somando tudo: 7 arquivos. Nos de código, 36 linhas acrescentadas e 4 trocadas (três `import` e a
-linha que monta o laboratório em `app.js`). Na tabela de traduções (`i18n.js`), 51 linhas novas
-no fim. Na folha de estilo (`styles.css`), 53 linhas novas no fim. O `index.html` voltou a ser
-exatamente o do Akita.
+Somando tudo: 9 arquivos. Nos de código, 51 linhas acrescentadas e 5 trocadas (três `import`, a
+linha que monta o laboratório em `app.js` e a do relógio em `workbench.js`). Na tabela de
+traduções (`i18n.js`), 52 linhas novas no fim. Na folha de estilo (`styles.css`), 60 linhas novas
+no fim. No `index.html`, só o botão de som (3 linhas).
+
+## O som (2026-12-13, pedido do Leandro)
+O som mora num arquivo novo, `sound.js`, com três sons feitos pelo navegador: `click`,
+`bell` e `tick`. Os laboratórios do Akita chamam `play(...)` no ponto em que a coisa da
+história faz barulho, como chamam `report(...)`. Ver `DECISOES.md` para o porquê.
 
 ## Onde fica a parte nova (2026-12-13, decisão do Leandro)
 Não há mais pasta à parte. Cada parte nova fica num arquivo da raiz, ao lado do arquivo do Akita
@@ -80,6 +85,22 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
   `last` é a última ordem cumprida e o número dela.
 - Por quê: os momentos do capítulo 4 leem os pulsos, a posição e o nariz do Tico e a ordem
   que a máquina acabou de cumprir.
+- Som (13/12): um `import { play } from './sound.js'`. No clique do `relay`, duas linhas:
+  `if (id === 'signal') play('click');` e `if (signal && power) play('bell');`. No teste de
+  caso do `storyGate`, uma: `if (kind === 'either' && outcome) play('bell');`. No toque do
+  `clock`, uma: `play('tick');`.
+- Por quê: o braço do relé mexe, a campainha toca e o sino do relógio bate; a criança ouve o
+  que a história conta, logo depois de apertar.
+
+## `workbench.js` (2026-12-13)
+- Um `import { play } from './sound.js'`, e a linha do relógio da bancada passou a ser
+  `case 'clock': board.stepCPU(); play('tick'); break;`.
+- Por quê: o toque no relógio da Caixa-Luz faz o mesmo tique do laboratório.
+
+## `index.html` (2026-12-13)
+- Um botão `#sound` (`role="switch"`, nome «Sons da oficina») com um alto-falante, entre EN/PT-BR
+  e o Guia. Ligado mostra as ondas; desligado, um X.
+- Por quê: quem precisa de silêncio desliga em um toque, e a escolha fica guardada.
 
 ## `app.js` (2026-12-13)
 - Um `import` de `practice.js` (`extendGuide`, `mountPractice`, `practiceWaits`); até 13/12 o
@@ -98,6 +119,8 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
   primeira vez, a prática aperta o «Marcar como concluída» do próprio Akita, e a lição fica
   marcada na trilha pelo caminho dele (mesma chave, mesmo `renderTrail`). Desmarcar continua
   sendo só à mão.
+- Som (13/12): um `import` de `sound.js` (`setSound`, `soundOn`) e 7 linhas antes da escuta de
+  cliques da página: o botão de som troca `aria-checked` e guarda a escolha.
 - No fim das duas saídas de `renderGuide`: `extendGuide(guideContent, active?.id);`. A chave
   da trava e as notas das rodadas entram no Guia.
 - Por quê (revisão de código de 13/12, `docs/ACHADOS.md` 14): antes, a prática vigiava a página
@@ -106,10 +129,10 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
   liga tudo por chamadas diretas.
 
 ## `i18n.js` (2026-12-13)
-- 51 linhas novas no fim da tabela `English|Português`: as palavras da prática na página
+- 52 linhas novas no fim da tabela `English|Português`: as palavras da prática na página
   (botões, avisos, títulos, «Desafio cumprido», a trava do Guia). Nenhuma linha dele mudou.
   As três últimas (13/12, mudanças de UX): «Já sei: quero o desafio», «Pular este momento» e
-  «Encaixe a peça na sua Caixa-Luz →».
+  «Encaixe a peça na sua Caixa-Luz →». Depois, «Sons da oficina» (o nome do botão de som).
 - As palavras que o Akita já tinha não se repetem: «Lamp rule», «dark» e «Forward» usam a
   tradução dele (por isso o botão «Avance» da grade do Tico virou «Avançar», a palavra dele).
 - Por quê: o Leandro pediu a parte nova dentro da lógica do Akita (13/12). Antes as palavras
@@ -117,6 +140,8 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
 
 ## `styles.css` (2026-12-13)
 - 53 linhas novas no fim, com o comentário «The practice of this copy». Nenhuma regra dele mudou.
+- 7 linhas antes delas (13/12), com o comentário «The sound switch of this copy»: o botão de
+  som com as cores e o canto dos botões dele.
 - Por quê: antes ficavam numa folha à parte (`expansion/expansion.css`), ligada no `index.html`.
   No fim da dele, o resultado na tela é o mesmo, e o `index.html` voltou a ser o original.
 

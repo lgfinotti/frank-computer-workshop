@@ -2,6 +2,38 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: som na oficina
+- O pedido (14:53): "Ah, o sistema original tem som? Acho que cabe pôr. Pesquise a respeito
+  para ux e pedagogia infantil e adote conforme indicado".
+- O original do Akita não tem som nenhum: nem arquivo de áudio, nem código que toque algo
+  (busca no commit `d5f5f20`).
+- O que a pesquisa indicou:
+  1. Som que não faz parte do assunto atrapalha. Em duas experiências, música de fundo e
+     efeitos sem relação com a lição pioraram o que os alunos lembraram e souberam usar; os
+     autores pedem só sons "relevantes ao conteúdo da lição" (Moreno e Mayer, 2000,
+     princípio da coerência).
+  2. Em apps para crianças, som genérico a cada toque e festa a cada resposta contam contra
+     o aprendizado; um som que só acompanha o que a criança fez, como o apito do Bedtime Math
+     quando a resposta chega, conta a favor. Prêmio sem relação com a tarefa ensina a
+     depender de prêmio ("How educational are “educational” apps for young children?", Journal
+     of Children and Media, 2021, quatro pilares da aprendizagem).
+  3. Som que começa sozinho e dura mais de 3 segundos precisa de botão para parar (WCAG 1.4.2).
+     O navegador só deixa tocar depois de um toque da pessoa, e o botão de som deve dizer se
+     está ligado (MDN, Web Audio).
+- O que entrou: só as coisas da história que fazem barulho de verdade, sempre depois de um
+  toque da criança. O braço do relé dá um clique; a campainha do cais toca (no relé e na porta
+  OU, quando o caso tocaria a campainha); o sino do relógio dá um tique (no laboratório «O
+  ritmo da máquina», no relógio da bancada e no da missão). Cada som dura menos de um segundo,
+  baixinho, feito pelo próprio navegador, sem arquivo de som. Um botão com um alto-falante, ao
+  lado de EN e PT-BR, liga e desliga, e a escolha fica guardada.
+- O que ficou de fora, de propósito: som para palpite que bateu ou deu diferente (a oficina não
+  diz "certo" nem "errado"), som de festa no «Desafio cumprido» ou na missão (seria prêmio),
+  música de fundo e som em todo botão.
+- O som começa ligado: é curto e sempre segue um toque, e quem precisa de silêncio (sala de
+  aula, irmãos dormindo) desliga no alto-falante.
+- Consequência nos testes do original: a foto da contagem de textos da tela foi de 264 para
+  265, por causa do nome do botão de som («Sons da oficina»), que tem tradução.
+
 ## 2026-12-13: as sete mudanças da revisão de UX
 - O pedido (13:57, sobre a lista de sete mudanças da equipe de UX): "Dito isso, aprovo tudo".
 - Como ficou cada uma:
