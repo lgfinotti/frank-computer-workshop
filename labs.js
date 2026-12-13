@@ -53,6 +53,7 @@ function binary(root, codebook = false) {
       ui.toggle('message', asMessage);
     }
     ui.status(asMessage ? result : t('Pattern {bits}. The lit places add up to {number}.', { bits: pattern, number }));
+    report(root, { pattern, number, asMessage });
   }
   bind(root, id => {
     if (id === 'number' || id === 'message') asMessage = id === 'message';
@@ -83,6 +84,7 @@ function adder(root) {
     ui.toggle('a', a);
     ui.toggle('b', b);
     ui.status(t('Carry is {carry}. Sum is {sum}. Read together: {bits}.', { carry, sum, bits: '' + carry + sum }));
+    report(root, { a, b, carry, sum });
   }
   bind(root, id => {
     if (id === 'a') a = 1 - a;

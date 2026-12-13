@@ -6,7 +6,7 @@ entre crases. O `README.md` nunca muda.
 
 Para ver tudo o que mudou: `git diff d5f5f20 -- app.js lab-ui.js labs.js story-labs.js`.
 
-Somando tudo: 4 arquivos, 10 linhas acrescentadas e 2 trocadas (só os `import`).
+Somando tudo: 4 arquivos, 12 linhas acrescentadas e 2 trocadas (só os `import`).
 
 ## `lab-ui.js` (2026-12-13)
 - Nova função `report(root, state)`, de uma linha, ao lado de `bind`. O laboratório avisa
@@ -19,6 +19,12 @@ Somando tudo: 4 arquivos, 10 linhas acrescentadas e 2 trocadas (só os `import`)
 - No laboratório `power`, uma linha no fim de `update()`:
   `report(root, { closed, connected, lit: closed && connected })`.
 - Por quê: a lição 1 confere "acendeu e depois apagou abrindo o circuito".
+- No laboratório `binary` (lições «Bits» e «Códigos»), uma linha no fim de `update()`:
+  `report(root, { pattern, number, asMessage })` (2026-12-13, capítulo 2).
+- No laboratório `adder` («Encomendas»), uma linha no fim de `update()`:
+  `report(root, { a, b, carry, sum })` (2026-12-13, capítulo 2).
+- Por quê: os momentos do capítulo 2 leem o número, o padrão, o livro aberto e as caixas e
+  soltas que o laboratório mostra.
 
 ## `story-labs.js` (2026-12-13)
 - `import` ganhou `report`.
