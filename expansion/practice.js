@@ -6,14 +6,16 @@ import { lessons } from '../lessons.js';
 import { Board } from '../board.js';
 import { escapeHTML } from '../lab-ui.js';
 import { getLanguage, t } from '../i18n.js';
+import { formatInstruction, instruction, Machine } from '../machine.js';
 import { chapter1 } from './chapter1.js';
 import { chapter2 } from './chapter2.js';
 import { chapter3 } from './chapter3.js';
-import { Challenge, Mission, Scene, boardView } from './rounds.js';
+import { chapter4 } from './chapter4.js';
+import { Challenge, Mission, Scene, boardView, stepCPUPhase } from './rounds.js';
 import { createStore } from './store.js';
 import { fill, pick, reactions, ui } from './text.js';
 
-const chapters = [chapter1, chapter2, chapter3];
+const chapters = [chapter1, chapter2, chapter3, chapter4];
 const speakers = { Lumi: 'Lumi the firefly', Tico: 'Tico the turtle', Nori: 'Nori the otter' };
 let browserStorage;
 try { browserStorage = window.localStorage; } catch { /* Practice still works for this visit. */ }
@@ -107,7 +109,10 @@ export function mountPractice(lesson, challengeAside, entry) {
   if (entry.id === chapter.first) {
     lesson.querySelector('.eyebrow').insertAdjacentHTML('beforebegin', `<section class="x-panel x-scene" data-expansion>
       <p class="eyebrow">${say(ui.opening)}</p>${story(chapter.opening)}</section>`);
-    if (chapter.review) mountWorkbench(lesson.querySelector('.x-scene'), chapter.review, chapter.review.name, 'append');
+    const opening = lesson.querySelector('.x-scene');
+    // Chapter 4's review is played on Nori's four lights; the others on the Glowbox.
+    if (chapter.review?.board) mountExtra(opening, chapter.review, { where: 'append', open: true });
+    else if (chapter.review) mountWorkbench(opening, chapter.review, chapter.review.name, 'append');
   }
 
   const scene = remember(scenes, entry.id, () => new Scene(data));
@@ -128,7 +133,7 @@ export function mountPractice(lesson, challengeAside, entry) {
   const asideDone = challengeAside.querySelector('.x-done');
 
   const drawMoment = () => showMoment(moment, scene, data);
-  const extraPart = data.extra ? mountExtra(lab, data.extra, entry, chapter) : null;
+  const extraPart = data.extra ? mountExtra(lab, data.extra, { entry, chapter }) : null;
 
   function drawChallenge() {
     asideDone.hidden = !challenge.done;
@@ -139,17 +144,7 @@ export function mountPractice(lesson, challengeAside, entry) {
       extraPart?.show();
       return;
     }
-    if (!challenge.reached && challenge.prompt) {
-      challengeBox.innerHTML = showPrompt(challenge, data.speaker);
-      return;
-    }
-    if (!challenge.reached || !data.challenge.ask) {
-      challengeBox.innerHTML = '';
-      return;
-    }
-    challengeBox.innerHTML = `<p class="eyebrow">${say(ui.challenge)}</p>` +
-      speech(data.speaker, say(ui.challengeAsk) + ' <strong>' + say(data.challenge.ask) + '</strong>' +
-        (challenge.missed ? ' ' + say(data.hint) : '')) + buttons('challenge', data.challenge.choices);
+    challengeBox.innerHTML = challengeHTML(challenge, data);
   }
 
   function finishChallenge() {
@@ -207,6 +202,15 @@ function nextLink(entry, chapter) {
   return next && chapter.mission.after !== entry.id ? `<a class="button" href="#${next.id}">${say(ui.nextLesson)} →</a>` : '';
 }
 
+// What the challenge box shows while the challenge is open: what to do, then the question.
+function challengeHTML(challenge, spec) {
+  if (!challenge.reached && challenge.prompt) return showPrompt(challenge, spec.speaker);
+  if (!challenge.reached || !spec.challenge.ask) return '';
+  return `<p class="eyebrow">${say(ui.challenge)}</p>` +
+    speech(spec.speaker, say(spec.challenge.lead ?? ui.challengeAsk) + ' <strong>' + say(spec.challenge.ask) + '</strong>' +
+      (challenge.missed ? ' ' + say(spec.hint) : '')) + buttons('challenge', spec.challenge.choices);
+}
+
 // A challenge that asks one thing at a time; the page reads data-x-target, like the tests do.
 function showPrompt(challenge, speaker) {
   const [text, values] = challenge.prompt;
@@ -214,57 +218,114 @@ function showPrompt(challenge, speaker) {
     `<div data-x-target="${challenge.target ?? ''}">${speech(speaker, '<strong>' + say(text, values) + '</strong>')}</div>`;
 }
 
-// A part after the lesson, with its own small board of lights (chapter 2's fourth light,
-// the plan's lesson 7b kept inside “Bits”). It shows once the lesson's challenge is done.
-function mountExtra(lab, spec, entry, chapter) {
+// A part with its own small board: chapter 2's fourth light (the plan's lesson 7b, kept
+// inside “Bits”) and chapter 4's opening review on the same four lights, or chapter 4's
+// orders in words (the plan's lesson 14b, kept inside “Give Tico directions”), a small
+// machine of Akita's (machine.js) that runs orders one at a time. A part after a lesson
+// shows once the lesson's challenge is done; a review is open from the start.
+function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'afterend', open = false } = {}) {
   const id = spec.name;
   const part = remember(extras, id, () => ({
-    scene: new Scene(spec), challenge: new Challenge(spec.challenge, store.isDone(id)), bits: spec.lights.map(() => 0)
+    scene: new Scene(spec), challenge: spec.challenge ? new Challenge(spec.challenge, store.isDone(id)) : null,
+    bits: (spec.lights ?? []).map(() => 0), machine: null, lines: null, key: null
   }));
   const { scene, challenge, bits } = part;
-  lab.insertAdjacentHTML('afterend', `<section class="x-panel x-extra" data-expansion hidden aria-label="${say(spec.title)}">
+  const orders = spec.board === 'orders';
+  const html = `<section class="x-panel x-extra${open ? ' x-review' : ''}" data-expansion data-x-part="${id}"${open ? '' : ' hidden'} aria-label="${say(spec.title)}">
       <p class="eyebrow">${say(spec.title)}</p>
       <div class="x-board" role="group" aria-label="${say(spec.title)}"></div>
       <div class="x-moment" tabindex="-1" aria-live="polite"></div>
       <div class="x-challenge" aria-live="polite"></div>
-    </section>`);
-  const section = lab.parentElement.querySelector('.x-extra');
+    </section>`;
+  anchor.insertAdjacentHTML(where === 'append' ? 'beforeend' : 'afterend', html);
+  const section = (where === 'append' ? anchor : anchor.parentElement).querySelector(`[data-x-part="${id}"]`);
   const board = section.querySelector('.x-board');
   const moment = section.querySelector('.x-moment');
   const challengeBox = section.querySelector('.x-challenge');
+
+  // The orders on the board: each moment's own list, then the challenge's, run from the top.
+  function loadOrders() {
+    const key = scene.finished ? 'challenge' : String(scene.position);
+    const lines = scene.finished ? spec.challenge.program : scene.round.program;
+    if (part.key === key || (!lines && part.machine)) return;
+    part.key = key;
+    part.lines = lines ?? spec.rounds[0].program;
+    part.machine = new Machine([...part.lines.map(([op, value]) => instruction(op, value ?? undefined)), instruction('HALT')]);
+  }
+
   const state = () => {
+    if (orders) {
+      const { machine, lines, key } = part;
+      return { program: key === 'challenge' ? 'challenge' : 'moment', line: Math.min(machine.pc, lines.length), acc: machine.acc, out: machine.out };
+    }
     const pattern = bits.join('');
     return { pattern, number: bits.reduce((total, bit, index) => total + bit * spec.lights[index], 0) };
   };
+  // The challenge's program is predicted before it runs.
+  const waitsForGuess = () => challenge?.reached && !challenge.done;
 
-  function draw() {
+  function drawOrders() {
+    const { machine, lines } = part;
+    const { line } = state();
+    board.innerHTML = `<ol class="x-orders">${lines.map(([op, value], index) =>
+      `<li${index === line ? ' aria-current="step"' : ''}><code>${escapeHTML(formatInstruction(instruction(op, value ?? undefined)))}</code></li>`).join('')}</ol>
+      <p class="x-signal">${t('Accumulator')}: <strong>${machine.acc}</strong> · ${t('Output')}: <strong>${machine.out}</strong></p>
+      <div class="x-choices"><button type="button" class="button" data-x-run${line >= lines.length || waitsForGuess() ? ' disabled' : ''}>${say(ui.runOrder)}</button>
+        <button type="button" class="button" data-x-again>${say(ui.startAgain)}</button></div>`;
+  }
+
+  function drawLights() {
     const { pattern, number } = state();
     board.innerHTML = `<div class="x-choices">${spec.lights.map((weight, index) =>
       `<button type="button" class="button${bits[index] ? ' control-on' : ''}" data-x-light="${index}" aria-pressed="${Boolean(bits[index])}">` +
       `${bits[index] ? '●' : '○'} ${escapeHTML(t('{weight} light', { weight }))}</button>`).join('')}</div>
       <p class="x-signal">${escapeHTML(t('{bits} in binary = {number} in decimal', { bits: pattern, number }))}</p>`;
+  }
+
+  function check(now) {
+    if (challenge?.see(now) && !store.isDone(id)) store.complete(id);
+  }
+
+  function draw() {
+    if (orders) {
+      loadOrders();
+      check(state());
+      drawOrders();
+    } else drawLights();
     showMoment(moment, scene, spec);
-    if (challenge.done) {
+    if (!challenge) {
+      challengeBox.innerHTML = scene.finished ? `<p class="x-done">✓ ${say(ui.reviewDone)}</p>` : '';
+    } else if (challenge.done) {
       challengeBox.innerHTML = `<p class="x-done">✓ ${say(ui.done)}</p>
-        <p class="eyebrow">${say(ui.bridge)}</p>${story(spec.bridge)}${nextLink(entry, chapter)}`;
-    } else challengeBox.innerHTML = showPrompt(challenge, spec.speaker);
+        <p class="eyebrow">${say(ui.bridge)}</p>${story(spec.bridge)}${entry ? nextLink(entry, chapter) : ''}`;
+    } else challengeBox.innerHTML = challengeHTML(challenge, spec);
   }
 
   section.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const { xLight, xChoice } = button.dataset;
-    if (xLight !== undefined) {
-      bits[xLight] = 1 - bits[xLight];
-      const now = state();
-      scene.see(now);
-      if (challenge.see(now) && !store.isDone(id)) store.complete(id);
-    } else if (xChoice) scene.choose(xChoice, state());
+    const { xLight, xChoice, xChallenge } = button.dataset;
+    const changes = xLight !== undefined || 'xRun' in button.dataset || 'xAgain' in button.dataset;
+    if (xLight !== undefined) bits[xLight] = 1 - bits[xLight];
+    else if ('xRun' in button.dataset) part.machine.stepInstruction();
+    else if ('xAgain' in button.dataset) part.key = null;
+    else if (xChoice) scene.choose(xChoice, state());
     else if ('xNext' in button.dataset) scene.next();
     else if ('xRestart' in button.dataset) scene.restart();
-    else return;
+    else if (xChallenge) {
+      challenge.answer(xChallenge);
+      if (challenge.done && !store.isDone(id)) store.complete(id);
+    } else return;
+    if (orders) loadOrders();
+    if (changes) {
+      const now = state();
+      scene.see(now);
+      check(now);
+    }
     draw();
-    const again = xLight !== undefined ? board.querySelector(`[data-x-light="${xLight}"]`) : moment.querySelector('button');
+    const again = xLight !== undefined ? board.querySelector(`[data-x-light="${xLight}"]`)
+      : changes ? board.querySelector('[data-x-run]:not([disabled])') ?? board.querySelector('[data-x-again]')
+        : xChallenge ? challengeBox.querySelector('.x-done, button') : moment.querySelector('button');
     (again ?? moment).focus({ preventScroll: true });
   });
   draw();
@@ -279,11 +340,15 @@ function missionBoard(start = {}) {
 }
 
 const rules = { both: 'Both A and B', either: 'A or B, or both', dark: 'When A is off' };
+
 // Akita's memory drawer on the workbench (workbench.js), with his own button names.
 const drawer = [['capture', 'Capture signal in RAM'], ['flash', 'Save RAM to flash'], ['restore', 'Restore flash into RAM']];
+// Akita's clock and CPU on the workbench, with his button names, and the phase step of his CPU lessons.
+const cpuButtons = [['load-cpu', 'Load number from RAM'], ['phase', 'Step phase'], ['clock', 'Tap clock once']];
 
 // A workbench session on that Glowbox: chapter 1's mission, the opening reviews and the
-// missions of chapters 2 and 3. The spec says which controls the child gets (chapter 1 used the first five).
+// missions of chapters 2 to 4. The spec says which controls the child gets (chapter 1 used the
+// first five). A step with a guess (chapter 4) asks it first and shows what came out after.
 function mountWorkbench(anchor, spec, id, where, closing = null) {
   const controls = spec.controls ?? ['lamp', 'power', 'a', 'b', 'rules'];
   const review = !spec.number;
@@ -307,12 +372,25 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
     }
     const { step } = mission;
     const view = boardView(board);
+    const count = `<p class="x-count">${say(review ? ui.reviewMoment : ui.missionMoment, { now: mission.position + 1, total: spec.steps.length })}</p>`;
+    if (mission.result) {
+      const { match } = mission.result;
+      box.innerHTML = count + `<p class="x-guess">${guessedText(step)}</p>` +
+        speech(step.speaker, say(reactions[step.speaker][match ? 'match' : 'differ']) + ' ' + say(step.predict.results(view))) +
+        `<button type="button" class="button button-primary" data-x-board="next">${say(ui.next)}</button>`;
+      return;
+    }
     const toggle = (action, label, on) =>
       `<button type="button" class="button${on ? ' control-on' : ''}" data-x-board="${action}" aria-pressed="${on}">${label}</button>`;
     const has = name => controls.includes(name);
     const pattern = [view.a, view.b, view.c].map(Number).join('');
-    box.innerHTML = `<p class="x-count">${say(review ? ui.reviewMoment : ui.missionMoment, { now: mission.position + 1, total: spec.steps.length })}</p>` +
-      speech(step.speaker, say(step.say) + ' <strong>' + say(step.task) + '</strong>' + (mission.missed ? ' ' + say(step.hint) : '')) + `
+    const cpu = view.cpu;
+    const talkPart = mission.waiting
+      ? speech(step.speaker, say(step.say) + ' <strong>' + say(step.predict.ask) + '</strong>') +
+        `<p class="x-label">${say(ui.yourGuess)}</p>` + buttons('mission', step.predict.choices)
+      : speech(step.speaker, say(step.say) + ' <strong>' + say(step.task) + '</strong>' + (mission.missed ? ' ' + say(step.hint) : '')) +
+        (step.predict ? `<p class="x-guess">${guessedText(step)}</p>` : '');
+    box.innerHTML = count + talkPart + `
       <div class="x-board">
         ${has('lamp') ? `<p class="x-lamp${view.lamp ? ' x-lamp-on' : ''}"><span class="lamp-gem${view.lamp ? ' glowing' : ''}" aria-hidden="true">✦</span>
           ${say(ui.lamp)}: <strong>${say(view.lamp ? ui.lampOn : ui.lampOff)}</strong></p>` : ''}
@@ -324,11 +402,27 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
             `<button type="button" class="button" data-x-board="${action}">${t(label)}</button>`).join('')}</div>` : ''}
         ${has('rules') ? `<div class="x-choices" role="group" aria-label="${say(ui.rule)}">${Object.entries(rules).map(([key, label]) =>
           toggle('rule-' + key, t(label), view.rule === key)).join('')}</div>` : ''}
-        <button type="button" class="button button-primary" data-x-board="show">${say(ui.show)}</button>
+        ${has('cpu') ? `<p class="x-signal">${t('Accumulator')}: <strong>${cpu?.acc ?? '—'}</strong> · ${t('CPU output')}: <strong>${view.output ?? '—'}</strong></p>
+          <p class="x-signal">${t('Next instruction')}: <strong>${cpu && !cpu.halted ? escapeHTML(formatInstruction(board.cpu.current ?? board.cpu.program[board.cpu.pc])) : '—'}</strong> ·
+            ${escapeHTML(t('Next phase: {phase}', { phase: t(cpu?.phase ?? 'Fetch') }))}</p>
+          <div class="x-choices" role="group" aria-label="${t('Clock & CPU')}">${cpuButtons.map(([action, label]) =>
+            `<button type="button" class="button" data-x-board="${action}">${t(label)}</button>`).join('')}</div>` : ''}
+        ${mission.waiting ? '' : `<button type="button" class="button button-primary" data-x-board="show">${say(ui.show)}</button>`}
       </div>`;
   }
 
+  function guessedText(step) {
+    return say(ui.guessed, { choice: pick(step.predict.choices.find(option => option.id === mission.guess).text) });
+  }
+
   section.addEventListener('click', event => {
+    const guess = event.target.closest('button[data-x-mission]')?.dataset.xMission;
+    if (guess) {
+      mission.choose(guess);
+      draw();
+      (box.querySelector('[data-x-board]') ?? box).focus({ preventScroll: true });
+      return;
+    }
     const action = event.target.closest('button[data-x-board]')?.dataset.xBoard;
     if (!action) return;
     if (action === 'power') board.flipPower();
@@ -338,7 +432,11 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
     if (action === 'capture') board.capture();
     if (action === 'flash') board.saveToFlash();
     if (action === 'restore') board.restoreFlash();
+    if (action === 'load-cpu') board.startCPU();
+    if (action === 'phase') stepCPUPhase(board);
+    if (action === 'clock') board.stepCPU();
     if (action === 'show' && mission.show(boardView(board)) && mission.finished) store.complete(id);
+    if (action === 'next' && mission.next() && mission.finished) store.complete(id);
     draw();
     const again = box.querySelector(`[data-x-board="${action}"]`);
     (again ?? box).focus({ preventScroll: true });

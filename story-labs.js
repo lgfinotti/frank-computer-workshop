@@ -240,7 +240,7 @@ export function instructionLab(root) {
     bits.forEach((bit, index) => ui.toggle('bit' + index, bit));
     ui.get('send').disabled = machine.halted;
     ui.status(message);
-    report(root, { bits: bits.join(''), acc: machine.acc, out: machine.out, sent: machine.last?.op ?? null });
+    report(root, { bits: bits.join(''), acc: machine.acc, out: machine.out, last: machine.last && [machine.last.op, machine.last.value ?? null] });
   };
   bind(root, id => {
     if (id === 'send') {

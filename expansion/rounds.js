@@ -84,38 +84,83 @@ export class Challenge {
   get prompt() { return this.spec.prompt?.(this.memory) ?? null; }
   get target() { return this.spec.target?.(this.memory) ?? null; }
 
+  // The answer may depend on what the child set up (chapter 4's pixels). A challenge with
+  // `again` asks once more on a new case before it is complete.
   answer(id) {
     if (this.done || !this.reached || !this.spec.ask) return false;
-    this.missed = id !== this.spec.answer;
-    if (!this.missed) this.done = true;
+    const answer = typeof this.spec.answer === 'function' ? this.spec.answer(this.memory) : this.spec.answer;
+    this.missed = id !== answer;
+    if (this.missed) return false;
+    if (this.spec.again?.(this.memory)) this.reached = false;
+    else this.done = true;
     return this.done;
   }
 }
 
 // The Glowbox as a mission reads it, from Akita's Board model.
 // The three switches make Akita's three-bit signal: A is worth 4, B 2, C 1. RAM and flash
-// are the memory drawer of chapter 3 (null while empty).
+// are the memory drawer of chapter 3 (null while empty). The CPU and its window (output) are
+// chapter 4's clock and CPU, with the phase that comes next, as Akita's labs show it.
 export const boardView = board => ({
   power: board.state.power, rule: board.state.rule,
   a: Boolean(board.state.switches[0]), b: Boolean(board.state.switches[1]), c: Boolean(board.state.switches[2]),
-  signal: board.signal, lamp: board.lamp, ram: board.state.ram, flash: board.state.flash
+  signal: board.signal, lamp: board.lamp, ram: board.state.ram, flash: board.state.flash, output: board.state.output,
+  cpu: board.cpu && {
+    input: board.state.cpuInput, pc: board.cpu.pc, acc: board.cpu.acc, halted: board.cpu.halted,
+    phase: board.cpu.halted ? 'Stopped' : board.cpu.phase, last: board.cpu.last?.op ?? null,
+    next: board.cpu.halted ? null : (board.cpu.current ?? board.cpu.program[board.cpu.pc]).op
+  }
 });
 
+// One phase of the Glowbox's CPU. Akita's clock pulse (board.stepCPU) runs a whole
+// instruction; the copy also steps a phase, as his CPU lessons do, and the window gets the
+// number when OUT is carried out, as his stepCPU does.
+export function stepCPUPhase(board) {
+  const { cpu } = board;
+  if (board.connected < 4 || !board.state.power || !cpu || cpu.halted) return;
+  cpu.stepPhase();
+  if (cpu.phase === 'Fetch' && cpu.last?.op === 'OUT') board.state.output = cpu.out;
+}
+
 // The chapter's workbench mission: one step at a time, shown to the visitor when ready.
+// A step with `predict` first takes a guess, then shows what the Glowbox did (chapter 4).
 export class Mission {
   constructor(spec, done = false) {
     this.spec = spec;
     this.position = done ? spec.steps.length : 0;
     this.missed = false;
+    this.guess = null;
+    this.result = null;
   }
 
   get step() { return this.spec.steps[this.position]; }
   get finished() { return this.position >= this.spec.steps.length; }
+  get waiting() { return Boolean(this.step?.predict) && this.guess === null; }
+
+  choose(id) {
+    if (this.finished || !this.step.predict || this.result) return;
+    if (this.step.predict.choices.some(option => option.id === id)) this.guess = id;
+  }
 
   show(view) {
-    if (this.finished) return false;
+    if (this.finished || this.waiting || this.result) return false;
     this.missed = !this.step.ok(view);
-    if (!this.missed) this.position++;
-    return !this.missed;
+    if (this.missed) return false;
+    if (!this.step.predict) return this.advance();
+    const actual = this.step.predict.read(view);
+    this.result = { actual, match: actual === this.guess };
+    return false;
+  }
+
+  // After a guessed step, the child reads what happened and moves on.
+  next() {
+    return this.result ? this.advance() : false;
+  }
+
+  advance() {
+    this.position++;
+    this.guess = null;
+    this.result = null;
+    return true;
   }
 }

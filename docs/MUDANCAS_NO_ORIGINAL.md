@@ -51,7 +51,8 @@ Somando tudo: 4 arquivos, 18 linhas acrescentadas e 3 trocadas (só os `import`)
   o nariz aponta), 2026-12-13, capítulo 4.
 - No `clock` («O ritmo da máquina»): `report(root, { ticks, value, hold })`.
 - No `routeLab` («Oriente Tico»): `report(root, { plan, next, x, y, heading })`.
-- No `instructionLab` («O código da máquina»): `report(root, { bits, acc, out, sent })`.
+- No `instructionLab` («O código da máquina»): `report(root, { bits, acc, out, last })`, em que
+  `last` é a última ordem cumprida e o número dela.
 - Por quê: os momentos do capítulo 4 leem os pulsos, a posição e o nariz do Tico e a ordem
   que a máquina acabou de cumprir.
 

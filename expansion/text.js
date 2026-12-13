@@ -42,7 +42,9 @@ export const ui = {
   lockNote: ['Off by default. When on, “Mark complete” also waits for the challenge. Lessons without a checked challenge stay open.',
     'Desligado no começo. Ligado, o «Marcar como concluída» também espera o desafio. Lições sem desafio conferido continuam livres.'],
   guideRounds: ['Moments at the station', 'Momentos na estação'],
-  guideCheck: ['What “Challenge complete” checks', 'O que o «Desafio cumprido» confere']
+  guideCheck: ['What “Challenge complete” checks', 'O que o «Desafio cumprido» confere'],
+  runOrder: ['Carry out the next order', 'Cumprir a próxima ordem'],
+  startAgain: ['Start from the top', 'Começar do início']
 };
 
 // How each character reacts when the machine shows the result. Never “right” or “wrong”.
