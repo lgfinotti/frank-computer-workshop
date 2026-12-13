@@ -32,7 +32,11 @@ export function mountPractice(lesson, challengeAside, entry, complete = () => {}
   const chapter = chapterOf(entry.id);
   if (!chapter) return;
   const data = chapter.lessons[entry.id];
-  if (entry.id === chapter.first) {
+  // A compact chapter (chapter 1, after Luiz's first try, 13/12/2026) says one line at a time,
+  // in one place right above the lab, and lights the one thing to do now.
+  const compact = Boolean(chapter.compact);
+  const opens = compact && entry.id === chapter.first;
+  if (entry.id === chapter.first && !compact) {
     lesson.querySelector('.eyebrow').insertAdjacentHTML('beforebegin', `<section class="practice-panel practice-scene" data-practice>
       <p class="eyebrow">${tell('Before we start')}</p><div class="practice-opening" aria-live="polite"></div></section>`);
     const opening = lesson.querySelector('.practice-scene');
@@ -49,8 +53,9 @@ export function mountPractice(lesson, challengeAside, entry, complete = () => {}
   if (store.isDone(entry.id) && !challenge.done && !challenge.retry) challenge.done = challenge.reached = true;
   let state = null;
 
-  lab.insertAdjacentHTML('beforebegin', `<section class="practice-panel practice-moments" data-practice aria-label="${tell('At the station')}">
-      <p class="eyebrow">${tell('At the station')}</p>
+  lab.insertAdjacentHTML('beforebegin', `<section class="practice-panel practice-moments${compact ? ' practice-compact' : ''}" data-practice aria-label="${tell('At the station')}">
+      <p class="eyebrow">${tell('At the station')}</p>${opens ? `
+      <div class="practice-scene"><div class="practice-opening" aria-live="polite"></div></div>` : ''}
       <div class="practice-moment" tabindex="-1" aria-live="polite"></div>
       <div class="practice-challenge" aria-live="polite"></div>
     </section>`);
@@ -60,6 +65,9 @@ export function mountPractice(lesson, challengeAside, entry, complete = () => {}
   challengeAside.querySelector('h2 + p').insertAdjacentHTML('afterend',
     `<p class="practice-done" data-practice hidden>✓ ${tell('Challenge complete')}</p>`);
   const asideDone = challengeAside.querySelector('.practice-done');
+
+  // In a compact chapter the panel comes to the top of the screen, with the lab right under it.
+  const show = element => compact ? bring(panel, 'start') : bring(element);
 
   const extraPart = data.extra ? mountExtra(lab, data.extra, { entry, chapter }) : null;
   const detour = data.detour ? mountExtra(lab, data.detour, { onChange: () => drawMoment() }) : null;
@@ -114,7 +122,7 @@ export function mountPractice(lesson, challengeAside, entry, complete = () => {}
     if (before !== look()) {
       drawMoment();
       drawChallenge();
-      bring(phase !== scene.phase || scene.stuck ? moment : challengeBox);
+      show(phase !== scene.phase || scene.stuck ? moment : challengeBox);
     }
   });
 
@@ -130,7 +138,7 @@ export function mountPractice(lesson, challengeAside, entry, complete = () => {}
         if (state) challenge.see(state);
         finishChallenge();
         drawChallenge();
-        bring(challengeBox);
+        show(challengeBox);
       }
       if (detourWait()) detour.focus();
       else (moment.querySelector('button:not([data-practice-restart])') ?? moment).focus({ preventScroll: true });
@@ -146,7 +154,7 @@ export function mountPractice(lesson, challengeAside, entry, complete = () => {}
       drawChallenge();
       if (scene.finished) {
         drawMoment();
-        bring(challengeBox);
+        show(challengeBox);
         (challengeBox.querySelector('button') ?? moment).focus({ preventScroll: true });
         return;
       }
@@ -187,14 +195,48 @@ export function mountPractice(lesson, challengeAside, entry, complete = () => {}
   }
   drawMoment();
   drawChallenge();
+  if (!compact) return;
+
+  // The one thing to do now glows: the line's button, the guesses, the lab while it is the
+  // lab's turn, “Next”, the challenge's answers, then the way to the next lesson.
+  function markNow() {
+    for (const old of lesson.querySelectorAll('.practice-now')) old.classList.remove('practice-now');
+    const reading = panel.querySelector('[data-practice-line]');
+    const pressing = moment.hidden ? [] : moment.querySelectorAll('[data-practice-next]');
+    const guessing = moment.hidden ? [] : moment.querySelectorAll('[data-practice-choice], [data-practice-way]');
+    const answering = challengeBox.querySelectorAll('[data-practice-challenge]');
+    const now = reading ? [reading] : pressing.length ? pressing : guessing.length ? guessing : answering.length ? answering
+      : challenge.done ? challengeBox.querySelectorAll('a.button')
+      : scene.phase === 'test' || (scene.finished && !challenge.reached) ? [lab] : [];
+    for (const element of now) element.classList.add('practice-now');
+  }
+  // After the page's own handlers, which run first.
+  panel.addEventListener('click', markNow);
+  lab.addEventListener('lab-state', markNow);
+  if (opens) {
+    const hide = waiting => { moment.hidden = challengeBox.hidden = waiting; };
+    showOpening(panel.querySelector('.practice-opening'), chapter, null, {
+      waiting: hide,
+      done: () => { show(moment); (moment.querySelector('button:not([data-practice-restart])') ?? moment).focus({ preventScroll: true }); }
+    });
+  }
+  markNow();
 }
 
 // The chapter's opening, one line at a time; the opening review waits until it is read. Once
 // read it shows whole on the next visit.
-function showOpening(box, chapter, review) {
+// In a compact chapter only the line being read shows, the moments wait under it, and once
+// read the opening steps aside for them (`waiting` and `done` come from mountPractice).
+function showOpening(box, chapter, review, compact = null) {
   const read = 'opening-' + chapter.first;
-  let shown = store.isDone(read) ? chapter.opening.length : 1;
-  const draw = () => {
+  let shown = store.isDone(read) ? chapter.opening.length + (compact ? 1 : 0) : 1;
+  const draw = compact ? () => {
+    const all = shown > chapter.opening.length;
+    box.parentElement.hidden = all;
+    compact.waiting(!all);
+    box.innerHTML = all ? '' : story([chapter.opening[shown - 1]]) +
+      `<div class="practice-choices"><button type="button" class="button button-primary" data-practice-line>${tell(shown < chapter.opening.length ? 'Next' : 'Let’s go')}</button></div>`;
+  } : () => {
     const all = shown >= chapter.opening.length;
     box.innerHTML = story(chapter.opening.slice(0, shown)) +
       (all ? '' : `<div class="practice-choices"><button type="button" class="button" data-practice-line>${tell('Next')}</button></div>`);
@@ -203,8 +245,9 @@ function showOpening(box, chapter, review) {
   box.addEventListener('click', event => {
     if (!event.target.closest('[data-practice-line]')) return;
     shown++;
-    if (shown >= chapter.opening.length) store.complete(read);
+    if (shown >= chapter.opening.length + (compact ? 1 : 0)) store.complete(read);
     draw();
+    if (compact && shown > chapter.opening.length) return compact.done();
     (box.querySelector('[data-practice-line]') ?? box.lastElementChild)?.focus?.({ preventScroll: true });
   });
   draw();

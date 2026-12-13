@@ -391,6 +391,7 @@ Your guess|Seu palpite
 Now test it in the lab below.|Agora teste no laboratório aqui embaixo.
 Your guess: {choice}|Seu palpite: {choice}
 Next|Continuar
+Let’s go|Vamos lá
 That one comes back later.|Essa volta daqui a pouco.
 Moment {now} of {total}|Momento {now} de {total}
 That was every moment of this scene. The challenge is waiting.|Esses foram todos os momentos da cena. O desafio está esperando.

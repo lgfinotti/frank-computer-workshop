@@ -337,6 +337,9 @@ const lightsMission = {
 export const chapter1 = {
   number: 1,
   first: 'power',
+  // One line at a time, right above the lab, with a glow on what to do now (Luiz, 9, got lost
+  // in the text on 13/12/2026; Leandro: “Pode começar”, chapter 1 first).
+  compact: true,
   opening: [
     line('Lumi', 'Night at the dock. I blink and blink, but I can’t light the whole station alone.', 'Noite no cais. Eu pisco, pisco… mas sozinha não ilumino a estação inteira.'),
     line('Nori', 'On the workbench I found a battery and a lamp, still with no wires. It’s the start of a Glowbox!', 'Achei na bancada uma bateria e uma lâmpada, ainda sem fios. É o começo de uma Caixa-Luz!'),

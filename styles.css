@@ -405,3 +405,14 @@ textarea[aria-invalid="true"] { border-color: #ad443c; }
 .practice-drawing svg { display: block; width: min(100%, 240px); height: auto; }
 .practice-free { margin-top: 14px; }
 @media (max-width: 510px) { .practice-plank > svg { width: 20px; height: 20px; } .practice-plank { font-size: 11px; } }
+
+/* A compact chapter (chapter 1): one line at a time, right above the lab, and a soft glow on
+   the one thing to do now, in the lighthouse's warm yellow. */
+.practice-compact > .eyebrow, .practice-compact .practice-label { display: none; }
+.practice-compact .practice-scene { margin-top: 0; padding: 0; background: none; }
+.practice-compact .practice-line p { font-size: 18px; }
+.practice-compact .practice-choices .button { min-height: 48px; padding-inline: 20px; font-size: 17px; }
+.practice-now { animation: practice-glow 1.6s ease-in-out infinite; }
+section.lab.practice-now { border-radius: 10px; }
+@keyframes practice-glow { 50% { box-shadow: 0 0 0 5px #ffd47aa8, 0 0 18px #ffd47a; } }
+@media (prefers-reduced-motion: reduce) { .practice-now { box-shadow: 0 0 0 4px #ffd47a; } }
