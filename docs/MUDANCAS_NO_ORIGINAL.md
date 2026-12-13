@@ -6,8 +6,8 @@ entre crases. O `README.md` nunca muda.
 
 Para ver tudo o que mudou: `git diff d5f5f20 -- app.js board.js i18n.js lab-ui.js labs.js story-labs.js styles.css`.
 
-Somando tudo: 7 arquivos. Nos de código, 34 linhas acrescentadas e 4 trocadas (três `import` e a
-linha que monta o laboratório em `app.js`). Na tabela de traduções (`i18n.js`), 48 linhas novas
+Somando tudo: 7 arquivos. Nos de código, 36 linhas acrescentadas e 4 trocadas (três `import` e a
+linha que monta o laboratório em `app.js`). Na tabela de traduções (`i18n.js`), 51 linhas novas
 no fim. Na folha de estilo (`styles.css`), 53 linhas novas no fim. O `index.html` voltou a ser
 exatamente o do Akita.
 
@@ -92,6 +92,12 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
 - No clique de «Marcar como concluída», uma linha no começo:
   `if (!done.has(item.id) && practiceWaits(item.id)) return;`. Com a trava ligada, marcar
   espera o desafio; desmarcar nunca espera.
+- Em `renderLesson`, duas linhas antes dela (mudança 5 da revisão de UX, 13/12): um comentário e
+  `const markDone = () => done.has(item.id) || lesson.querySelector('#mark-complete').click();`,
+  passado como quarto argumento de `mountPractice`. Quando a criança cumpre o desafio pela
+  primeira vez, a prática aperta o «Marcar como concluída» do próprio Akita, e a lição fica
+  marcada na trilha pelo caminho dele (mesma chave, mesmo `renderTrail`). Desmarcar continua
+  sendo só à mão.
 - No fim das duas saídas de `renderGuide`: `extendGuide(guideContent, active?.id);`. A chave
   da trava e as notas das rodadas entram no Guia.
 - Por quê (revisão de código de 13/12, `docs/ACHADOS.md` 14): antes, a prática vigiava a página
@@ -100,8 +106,10 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
   liga tudo por chamadas diretas.
 
 ## `i18n.js` (2026-12-13)
-- 48 linhas novas no fim da tabela `English|Português`: as palavras da prática na página
+- 51 linhas novas no fim da tabela `English|Português`: as palavras da prática na página
   (botões, avisos, títulos, «Desafio cumprido», a trava do Guia). Nenhuma linha dele mudou.
+  As três últimas (13/12, mudanças de UX): «Já sei: quero o desafio», «Pular este momento» e
+  «Encaixe a peça na sua Caixa-Luz →».
 - As palavras que o Akita já tinha não se repetem: «Lamp rule», «dark» e «Forward» usam a
   tradução dele (por isso o botão «Avance» da grade do Tico virou «Avançar», a palavra dele).
 - Por quê: o Leandro pediu a parte nova dentro da lógica do Akita (13/12). Antes as palavras

@@ -19,6 +19,9 @@ Fonte: os 21 textos de `lessons.js`, as falas de `dialogue` no mesmo arquivo, o 
 - Frases curtas, perguntas, humor leve. Cada fala com até umas 20 palavras.
 - A situação vem primeiro; o nome técnico vem depois.
 - Todo texto em português e inglês.
+- Ritmo (mudanças de UX, 13/12): a abertura de cada capítulo vem uma fala por vez; o desafio
+  vem no fim da cena; cada personagem reage de três jeitos ao palpite que bate e de três ao que
+  dá diferente, sem "certo" nem "errado" (Lumi aposta, Tico vai devagar, Nori anota).
 
 ## O que o original não explica (e a expansão também não inventa)
 - Por que a estação apagou.

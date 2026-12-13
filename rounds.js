@@ -11,6 +11,9 @@ export const arranged = options => {
   return [...options].sort((a, b) => weight(key + a.id) - weight(key + b.id));
 };
 
+// A slider or a button pressed again on the same case does not count as a new try.
+const stuckAfter = 5;
+
 export class Scene {
   constructor(lesson) {
     this.lesson = lesson;
@@ -26,11 +29,16 @@ export class Scene {
     this.result = null;
     this.seen = null;
     this.ways = new Map();
+    this.tries = 0;
+    this.lastTry = null;
   }
 
   get index() { return this.queue[this.position]; }
   get round() { return this.lesson.rounds[this.index]; }
   get finished() { return this.position >= this.queue.length; }
+  // After a few changes on the lab that do not set up the case, the moment offers a hint and a
+  // way past it.
+  get stuck() { return this.phase === 'test' && this.tries >= stuckAfter; }
   get inLab() { return Boolean(this.round?.when); }
   get choices() { return this.round.choices ?? this.lesson.choices; }
   // A lab moment may read the lab its own way (chapter 2 reads numbers, patterns and messages).
@@ -68,7 +76,28 @@ export class Scene {
 
   // Every change on the lab comes here.
   see(state) {
-    if (this.phase === 'test' && this.round.when(state)) this.settle(this.read(state), state);
+    if (this.phase !== 'test') return;
+    if (this.round.when(state)) return this.settle(this.read(state), state);
+    const key = JSON.stringify(state);
+    if (key !== this.lastTry) this.tries++;
+    this.lastTry = key;
+  }
+
+  // “Skip this moment”: it goes to the end of the line once, like a guess that differs; the
+  // second time it is left behind.
+  pass() {
+    if (this.phase !== 'test') return;
+    if (!this.returned.has(this.index)) {
+      this.returned.add(this.index);
+      this.queue.push(this.index);
+    }
+    this.position++;
+    this.ask();
+  }
+
+  // “I already know, on to the challenge”: the child who already knows does not have to repeat.
+  skipToChallenge() {
+    if (this.phase === 'ask') this.position = this.queue.length;
   }
 
   settle(actual, state = null) {
@@ -86,9 +115,15 @@ export class Scene {
   next() {
     if (this.phase !== 'seen') return;
     this.position++;
+    this.ask();
+  }
+
+  ask() {
     this.phase = 'ask';
     this.guess = null;
     this.result = null;
+    this.tries = 0;
+    this.lastTry = null;
   }
 }
 

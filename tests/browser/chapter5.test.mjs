@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, site } from '../helpers/paths.mjs';
-import { serve, openBrowser, freshPage, viewports, browserMissing } from '../helpers/browser.mjs';
+import { serve, openBrowser, freshPage, viewports, browserMissing, readOpening } from '../helpers/browser.mjs';
 
 const { chapter5 } = await import(site('moments.js'));
 const missing = await browserMissing();
@@ -110,6 +110,7 @@ test('the whole of chapter 5 can be played in Portuguese, from the opening to th
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#turtle`);
   await page.waitForSelector('#lesson .practice-moments');
+  await readOpening(page);
   assert.match(await page.locator('.practice-scene').textContent(), /Revisão de abertura/);
   await playMoments(page, 'review', review);
   assert.match(await page.locator(review).textContent(), /Revisão feita/);
@@ -144,7 +145,7 @@ test('the whole of chapter 5 can be played in Portuguese, from the opening to th
   await page.click('#guide [aria-label="Fechar guia"], #guide [aria-label="Close guide"]');
   await page.waitForFunction(() => document.querySelector('.practice-mission [data-practice-free] .practice-done'));
   const saved = await page.evaluate(name => JSON.parse(localStorage.getItem(name)), key);
-  assert.deepEqual(saved.sort(), [...ids, 'mission-5', chapter5.review.name, chapter5.free.name].sort());
+  assert.deepEqual(saved.sort(), [...ids, 'mission-5', chapter5.review.name, chapter5.free.name, 'opening-turtle'].sort());
   await page.reload();
   await page.waitForSelector('#lesson .practice-moments');
   assert.match(await page.locator('.practice-mission [data-practice-free]').textContent(), /✓/, 'the letter stays confirmed');

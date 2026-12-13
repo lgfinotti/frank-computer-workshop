@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, site } from '../helpers/paths.mjs';
-import { serve, openBrowser, freshPage, viewports, browserMissing } from '../helpers/browser.mjs';
+import { serve, openBrowser, freshPage, viewports, browserMissing, readOpening } from '../helpers/browser.mjs';
 
 const { chapter4 } = await import(site('moments.js'));
 const missing = await browserMissing();
@@ -160,6 +160,7 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#clock`);
   await page.waitForSelector('#lesson .practice-moments');
+  await readOpening(page);
   assert.match(await page.locator('.practice-scene').textContent(), /Revisão de abertura/);
   await playMoments(page, 'review', null, review);
   assert.match(await page.locator(review).textContent(), /Revisão feita/);
@@ -185,7 +186,7 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
   assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida.*pensou sozinha/s);
   await page.screenshot({ path: join(shots, 'chapter4-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
-  assert.deepEqual(saved.sort(), [...ids, extra.name, behind.name, 'mission-4', chapter4.review.name].sort());
+  assert.deepEqual(saved.sort(), [...ids, extra.name, behind.name, 'mission-4', chapter4.review.name, 'opening-clock'].sort());
   await page.reload();
   await page.waitForSelector('#lesson .practice-moments');
   assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida/);

@@ -12,7 +12,10 @@ Atualizado em 2026-12-13.
   da pasta à parte e entra na estrutura do Akita (decisão do Leandro, 13/12; ver
   `DECISOES.md` e o mapa em `MUDANCAS_NO_ORIGINAL.md`). Só muda de lugar: o que a criança vê
   é o mesmo, menos a palavra «Avançar» no botão da grade do Tico, que é a do Akita.
-- Próximo: as sete mudanças de UX aprovadas, já na estrutura nova.
+- Branch `claude/oficina-ux-sete`, feita em cima da do PR 9 (PR próprio): as sete mudanças de
+  UX que o Leandro aprovou (ver `DECISOES.md`). Uma linha de `app.js` a mais: o desafio
+  cumprido aperta o «Marcar como concluída» do Akita.
+- Próximo: o que o Leandro pedir.
 
 ## Escolhas da revisão de UX (para o Leandro conferir)
 - Os pareceres: `docs/revisao-ux-2026-12-13/` (código, interação, leitura e visual,
@@ -29,10 +32,9 @@ Atualizado em 2026-12-13.
   encurtados. O leitor de programas do capítulo 5 continua próprio, agora com o nome
   `spelled`: o compilador do Akita desdobra o REPITA, e o desafio precisa ver o programa
   como foi digitado.
-- Esperam o Leandro: desafio só no fim da cena; o resultado rolando para a vista; saída para o
-  momento travado; encaixar a peça na Caixa-Luz de verdade no fim de cada capítulo; o
-  «Desafio cumprido» marcando a lição e três reações por personagem; a abertura uma fala por
-  vez; dividir `practice.js` em partes, como o Akita separa os arquivos dele.
+- As outras sete foram aprovadas (13/12) e estão na branch `claude/oficina-ux-sete`. A quarta
+  ficou diferente do proposto: a missão não vai para a bancada salva da criança (apagaria a
+  máquina dela); no fim de cada capítulo um botão leva até lá.
 
 ## Escolhas da revisão (para o Leandro conferir)
 - Os pareceres: `docs/revisao-2026-12-13/`. Só texto e ordem dos botões mudaram; nenhum

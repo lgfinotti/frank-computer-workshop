@@ -5,7 +5,7 @@ import { lessons } from './lessons.js';
 import { t } from './i18n.js';
 import { Challenge, Scene } from './rounds.js';
 import { mountExtra, mountWorkbench } from './practice-boards.js';
-import { challengeHTML, challenges, chapterOf, nameOf, nextLink, pick, redoButton, remember, say, scenes, showMoment, store, story, tell } from './practice-ui.js';
+import { bring, challengeHTML, challenges, chapterOf, nameOf, nextLink, pick, redoButton, remember, say, scenes, showMoment, store, story, tell } from './practice-ui.js';
 
 // Lock mode: the lesson after a checked challenge opens only once it is complete.
 function blockedBy(entry) {
@@ -16,7 +16,8 @@ function blockedBy(entry) {
 
 // Akita's lesson calls this before mounting its lab. It returns true when the lock keeps the
 // lesson closed, and then his lab is not mounted.
-export function mountPractice(lesson, challengeAside, entry) {
+// `complete` is Akita's own “Mark complete”: a challenge done marks the lesson on the trail.
+export function mountPractice(lesson, challengeAside, entry, complete = () => {}) {
   marking = null;
   const lab = lesson.querySelector('section.lab');
   const blocker = blockedBy(entry);
@@ -32,12 +33,14 @@ export function mountPractice(lesson, challengeAside, entry) {
   const data = chapter.lessons[entry.id];
   if (entry.id === chapter.first) {
     lesson.querySelector('.eyebrow').insertAdjacentHTML('beforebegin', `<section class="practice-panel practice-scene" data-practice>
-      <p class="eyebrow">${tell('Before we start')}</p>${story(chapter.opening)}</section>`);
+      <p class="eyebrow">${tell('Before we start')}</p><div class="practice-opening" aria-live="polite"></div></section>`);
     const opening = lesson.querySelector('.practice-scene');
     // Chapter 4's review is played on Nori's four lights, chapter 5's on Tico's little grid;
-    // the others on the Glowbox.
-    if (chapter.review?.board) mountExtra(opening, chapter.review, { where: 'append', open: true });
-    else if (chapter.review) mountWorkbench(opening, chapter.review, chapter.review.name, 'append');
+    // the others on the Glowbox. It waits until the opening is read.
+    const review = !chapter.review ? null : chapter.review.board
+      ? mountExtra(opening, chapter.review, { where: 'append', open: true })
+      : mountWorkbench(opening, chapter.review, chapter.review.name, 'append');
+    showOpening(opening.querySelector('.practice-opening'), chapter, review);
   }
 
   const scene = remember(scenes, entry.id, () => new Scene(data));
@@ -70,7 +73,10 @@ export function mountPractice(lesson, challengeAside, entry) {
     detour.show();
     return detour.finished() ? null : opened ? fork.wait : fork.help;
   }
-  const drawMoment = () => showMoment(moment, scene, data, detourWait());
+  const drawMoment = () => showMoment(moment, scene, data, detourWait(), true);
+  // The challenge comes at the end of the scene, after its moments; it is open from the start
+  // once it was complete, and when the child does it again.
+  const open = () => scene.finished || challenge.done || challenge.retry || store.isDone(entry.id);
 
   function drawChallenge() {
     // The sign stays once the challenge was complete, also while the child does it again.
@@ -84,23 +90,30 @@ export function mountPractice(lesson, challengeAside, entry) {
       extraPart?.show();
       return;
     }
-    challengeBox.innerHTML = challengeHTML(challenge, data);
+    challengeBox.innerHTML = open() ? challengeHTML(challenge, data) : '';
   }
 
+  // A challenge done the first time marks the lesson on Akita's trail.
   function finishChallenge() {
-    if (challenge.done && !store.isDone(entry.id)) store.complete(entry.id);
+    if (!challenge.done || store.isDone(entry.id)) return;
+    store.complete(entry.id);
+    // After Akita's page has finished drawing the lesson and its “Mark complete”.
+    queueMicrotask(complete);
   }
+
 
   lab.addEventListener('lab-state', event => {
     state = event.detail;
-    const look = () => [scene.phase, challenge.reached, challenge.done, challenge.target].join();
+    const look = () => [scene.phase, scene.stuck, challenge.reached, challenge.done, challenge.target].join();
     const before = look();
+    const phase = scene.phase;
     scene.see(state);
-    challenge.see(state);
+    if (open()) challenge.see(state);
     finishChallenge();
     if (before !== look()) {
       drawMoment();
       drawChallenge();
+      bring(phase !== scene.phase || scene.stuck ? moment : challengeBox);
     }
   });
 
@@ -111,11 +124,32 @@ export function mountPractice(lesson, challengeAside, entry) {
     else if (button.dataset.practiceWay) {
       scene.take(button.dataset.practiceWay);
       drawMoment();
+      // A way that skips the moments (chapter 5) opens the challenge at once.
+      if (scene.finished) {
+        if (state) challenge.see(state);
+        finishChallenge();
+        drawChallenge();
+        bring(challengeBox);
+      }
       if (detourWait()) detour.focus();
       else (moment.querySelector('button:not([data-practice-restart])') ?? moment).focus({ preventScroll: true });
       return;
     }
-    else if ('practiceNext' in button.dataset) scene.next();
+    else if ('practiceNext' in button.dataset || 'practicePass' in button.dataset || 'practiceSkip' in button.dataset) {
+      if ('practiceNext' in button.dataset) scene.next();
+      else if ('practicePass' in button.dataset) scene.pass();
+      else scene.skipToChallenge();
+      // The last moment opens the challenge, which may already be set up on the lab.
+      if (scene.finished && state) challenge.see(state);
+      finishChallenge();
+      drawChallenge();
+      if (scene.finished) {
+        drawMoment();
+        bring(challengeBox);
+        (challengeBox.querySelector('button') ?? moment).focus({ preventScroll: true });
+        return;
+      }
+    }
     else if ('practiceRestart' in button.dataset) scene.restart();
     else if (button.dataset.practiceChallenge) {
       challenge.answer(button.dataset.practiceChallenge);
@@ -152,6 +186,27 @@ export function mountPractice(lesson, challengeAside, entry) {
   }
   drawMoment();
   drawChallenge();
+}
+
+// The chapter's opening, one line at a time; the opening review waits until it is read. Once
+// read it shows whole on the next visit.
+function showOpening(box, chapter, review) {
+  const read = 'opening-' + chapter.first;
+  let shown = store.isDone(read) ? chapter.opening.length : 1;
+  const draw = () => {
+    const all = shown >= chapter.opening.length;
+    box.innerHTML = story(chapter.opening.slice(0, shown)) +
+      (all ? '' : `<div class="practice-choices"><button type="button" class="button" data-practice-line>${tell('Next')}</button></div>`);
+    if (review) review.section.hidden = !all;
+  };
+  box.addEventListener('click', event => {
+    if (!event.target.closest('[data-practice-line]')) return;
+    shown++;
+    if (shown >= chapter.opening.length) store.complete(read);
+    draw();
+    (box.querySelector('[data-practice-line]') ?? box.lastElementChild)?.focus?.({ preventScroll: true });
+  });
+  draw();
 }
 
 // Akita's “Mark complete” asks this first; unmarking never waits.

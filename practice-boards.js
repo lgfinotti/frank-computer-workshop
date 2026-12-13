@@ -7,9 +7,9 @@ import { turtleDrawing } from './drawings.js';
 import { escapeHTML } from './lab-ui.js';
 import { t } from './i18n.js';
 import { formatInstruction, instruction, Machine } from './machine.js';
-import { reactions, signed } from './moments.js';
+import { signed } from './moments.js';
 import { Challenge, Mission, Scene, boardView } from './rounds.js';
-import { buttons, challengeHTML, extras, face, missions, nextLink, pick, redoButton, remember, say, showMoment, speech, store, story, tell } from './practice-ui.js';
+import { bring, buttons, challengeHTML, react, extras, face, missions, nextLink, pick, redoButton, remember, say, showMoment, speech, store, story, tell } from './practice-ui.js';
 
 // A part with its own small board: chapter 2's fourth light and chapter 4's opening review on
 // the same four lights, chapter 4's orders in words on a small machine of Akita's
@@ -150,8 +150,10 @@ export function mountExtra(anchor, spec, { entry = null, chapter = null, where =
       <p class="practice-signal">${escapeHTML(t('{bits} in binary = {number} in decimal', { bits: pattern, number }))}</p>`;
   }
 
+  // The challenge comes after the moments, as in the lesson.
+  const ready = () => scene.finished || challenge?.done || store.isDone(id);
   function check(now) {
-    if (challenge?.see(now) && !store.isDone(id)) store.complete(id);
+    if (ready() && challenge?.see(now) && !store.isDone(id)) store.complete(id);
   }
 
   function draw() {
@@ -162,7 +164,7 @@ export function mountExtra(anchor, spec, { entry = null, chapter = null, where =
       else if (path) drawPlanks();
       else drawGrid();
     } else drawLights();
-    showMoment(moment, scene, spec);
+    showMoment(moment, scene, spec, null, Boolean(challenge));
     if (!challenge) {
       if (scene.finished && !store.isDone(id)) store.complete(id);
       // A detour (chapter 4's planks) ends with its way back to the lesson.
@@ -171,7 +173,7 @@ export function mountExtra(anchor, spec, { entry = null, chapter = null, where =
       challengeBox.innerHTML = `<p class="practice-done">✓ ${tell('Challenge complete')}</p>
         <p class="eyebrow">${tell('Right after, at the station')}</p>${story(spec.bridge)}${entry ? nextLink(entry, chapter) : ''}
         <div class="practice-choices">${redoButton()}</div>`;
-    } else challengeBox.innerHTML = challengeHTML(challenge, spec);
+    } else challengeBox.innerHTML = ready() ? challengeHTML(challenge, spec) : '';
   }
 
   section.addEventListener('click', event => {
@@ -189,6 +191,8 @@ export function mountExtra(anchor, spec, { entry = null, chapter = null, where =
     else if ('practiceAgain' in button.dataset) part.key = null;
     else if (practiceChoice) scene.choose(practiceChoice, state());
     else if ('practiceNext' in button.dataset) scene.next();
+    else if ('practicePass' in button.dataset) scene.pass();
+    else if ('practiceSkip' in button.dataset) scene.skipToChallenge();
     else if ('practiceRestart' in button.dataset) scene.restart();
     else if (practiceChallenge) {
       challenge.answer(practiceChallenge);
@@ -200,12 +204,16 @@ export function mountExtra(anchor, spec, { entry = null, chapter = null, where =
       part.key = null;
     } else return;
     load();
+    const phase = scene.phase;
+    const finished = scene.finished;
     if (changes) {
       const now = state();
       scene.see(now);
       check(now);
-    }
+    } else if (scene.finished && !finished) check(state());
     draw();
+    if (changes && phase !== scene.phase) bring(moment);
+    if (scene.finished && !finished) bring(challengeBox);
     const again = practiceLight !== undefined ? board.querySelector(`[data-practice-light="${practiceLight}"]`)
       : practiceStep !== undefined ? board.querySelector(`[data-practice-step="${practiceStep}"]:not([disabled])`) ?? board.querySelector('[data-practice-again]')
       : changes ? board.querySelector('[data-practice-run]:not([disabled])') ?? board.querySelector('[data-practice-again]')
@@ -225,6 +233,7 @@ export function mountExtra(anchor, spec, { entry = null, chapter = null, where =
       (moment.querySelector('button:not([data-practice-restart])') ?? moment).focus({ preventScroll: true });
     },
     finished: () => scene.finished,
+    section,
     focus() { (section.querySelector('button:not([disabled])') ?? moment).focus({ preventScroll: true }); }
   };
 }
@@ -270,7 +279,9 @@ export function mountWorkbench(anchor, spec, id, where, closing = null, free = n
     if (mission.finished) {
       box.innerHTML = (review ? `<p class="practice-done">✓ ${tell('Review complete')}</p>`
         : `<p class="practice-done">✓ ${tell('Mission complete')}</p><p class="eyebrow">${tell('The station tonight')}</p>${story(closing)}`) +
-        `<div class="practice-choices"><button type="button" class="button" data-practice-board="redo">${tell('Do it again')}</button></div>` +
+        // After the chapter, its part goes on the child's own Glowbox, Akita's workbench.
+        `<div class="practice-choices">${review ? '' : `<a class="button button-primary" href="#build" data-practice-bench>${tell('Fit the part on your Glowbox →')}</a>`}` +
+        `<button type="button" class="button" data-practice-board="redo">${tell('Do it again')}</button></div>` +
         (free ? freeHTML(free) : '');
       return;
     }
@@ -280,7 +291,7 @@ export function mountWorkbench(anchor, spec, id, where, closing = null, free = n
     if (mission.result) {
       const { match } = mission.result;
       box.innerHTML = count + `<p class="practice-guess">${guessedText(step)}</p>` +
-        speech(step.speaker, say(reactions[step.speaker][match ? 'match' : 'differ']) + ' ' + say(step.predict.results(view))) +
+        speech(step.speaker, react(step.speaker, match, mission.position) + ' ' + say(step.predict.results(view))) +
         `<button type="button" class="button button-primary" data-practice-board="next">${tell('Next')}</button>`;
       return;
     }
@@ -359,6 +370,7 @@ export function mountWorkbench(anchor, spec, id, where, closing = null, free = n
     else draw();
   });
   draw();
+  return { section };
 }
 
 // Akita's drawing screen: his starting drawing uses the number in the CPU's window.

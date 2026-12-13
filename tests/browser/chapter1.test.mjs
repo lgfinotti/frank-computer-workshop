@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, site } from '../helpers/paths.mjs';
-import { serve, openBrowser, freshPage, viewports, browserMissing } from '../helpers/browser.mjs';
+import { serve, openBrowser, freshPage, viewports, browserMissing, readOpening } from '../helpers/browser.mjs';
 
 const { chapter1 } = await import(site('moments.js'));
 const missing = await browserMissing();
@@ -148,6 +148,9 @@ test('the whole of chapter 1 can be played in Portuguese, from the opening to th
   await page.goto(`${server.url}?lang=pt-BR#power`);
   await page.waitForSelector('#lesson .practice-moments');
   assert.match(await page.locator('.practice-scene').textContent(), /Noite no cais/);
+  assert.equal(await page.locator('.practice-opening .practice-line').count(), 1, 'the opening starts with one line');
+  await readOpening(page);
+  assert.equal(await page.locator('.practice-opening .practice-line').count(), chapter1.opening.length);
   for (const id of ids) {
     await openLesson(page, id);
     const lab = labDriver(page, id);
@@ -166,7 +169,10 @@ test('the whole of chapter 1 can be played in Portuguese, from the opening to th
   assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida.*O caminho do cais está iluminado/s);
   await page.screenshot({ path: join(shots, 'chapter1-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
-  assert.deepEqual(saved.sort(), [...ids, 'mission-1'].sort());
+  assert.deepEqual(saved.sort(), [...ids, 'mission-1', 'opening-power'].sort());
+  assert.equal(await page.locator('.practice-mission a[href="#build"]').count(), 1, 'the mission leads to the child’s own Glowbox');
+  const marked = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:completed')));
+  assert.deepEqual(marked.sort(), [...ids].sort(), 'each challenge done marked its lesson on the trail');
   await page.reload();
   await page.waitForSelector('#lesson .practice-moments');
   assert.ok(await page.locator('#challenge .practice-done').isVisible(), 'the sign stays after a reload');
@@ -214,10 +220,12 @@ test('with the lock on, the next lesson and “Mark complete” wait for the cha
   assert.ok(await page.locator('section.lab').isHidden());
   await page.click('.practice-locked a');
   await page.waitForSelector('#lesson .practice-moments');
+  assert.equal(await page.locator('.practice-moments .practice-challenge [data-practice-challenge], .practice-moments .practice-challenge p').count(), 0,
+    'the challenge waits for the end of the scene');
+  await page.click('.practice-moments [data-practice-skip]');
   await challenges.power(labDriver(page, 'power'));
   await page.waitForSelector('#challenge .practice-done:not([hidden])');
-  await page.click('#mark-complete');
-  assert.equal(await page.locator('#mark-complete').getAttribute('aria-pressed'), 'true');
+  await page.waitForSelector('#mark-complete[aria-pressed="true"]');
 
   await openLesson(page, 'relay');
   assert.equal(await page.locator('.practice-locked').count(), 0);

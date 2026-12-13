@@ -2,6 +2,28 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: as sete mudanças da revisão de UX
+- O pedido (13:57, sobre a lista de sete mudanças da equipe de UX): "Dito isso, aprovo tudo".
+- Como ficou cada uma:
+  1. O desafio aparece no fim da cena, depois dos momentos. Quem já cumpriu o desafio, ou o faz
+     de novo, encontra o desafio aberto. Para a criança que já sabe (regra do Leandro de não
+     obrigar a repetir), o primeiro momento tem «Já sei: quero o desafio».
+  2. Quando o laboratório mostra o resultado, a página rola até a fala, devagar (de uma vez
+     para quem pediu menos movimento no aparelho). O mesmo quando o desafio abre ou se cumpre.
+  3. Depois de cinco mudanças no laboratório que não montam o caso pedido, o personagem dá a
+     dica da lição e aparece «Pular este momento». O momento pulado volta uma vez no fim, como
+     um palpite que deu diferente; pulado de novo, fica para trás.
+  4. No fim da missão de cada capítulo, um botão leva à Caixa-Luz da criança: «Encaixe a peça
+     na sua Caixa-Luz →». As missões continuam na página da lição, numa Caixa-Luz pequena (o
+     `Board` do Akita, só na memória). Não foram para a bancada salva porque ali a criança
+     encaixa as peças em ordem, e a missão apagaria a máquina dela.
+  5. Cumprir o desafio pela primeira vez marca a lição na trilha (pelo botão do próprio Akita;
+     ver `MUDANCAS_NO_ORIGINAL.md`, `app.js`). Cada personagem tem três jeitos de reagir quando
+     o palpite bate e três quando dá diferente, um por vez.
+  6. A abertura de cada capítulo mostra uma fala por vez, com «Continuar». A revisão de abertura
+     aparece depois da última fala. Lida uma vez, a abertura volta inteira nas visitas seguintes.
+  7. O arquivo da prática dividido em partes: feito na mudança para a estrutura do Akita.
+
 ## 2026-12-13: a parte nova dentro da estrutura do Akita
 - O pedido (13:57): "É, acho que criar um bloco de expansão acaba, no fim das contas, não
   sendo fiel ao código original. Eu pedi o mínimo de mudanças possível e seguir as regras e

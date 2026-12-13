@@ -152,6 +152,52 @@ test('a scene plays to the end, and a moment the guess missed comes back once', 
   assert.equal(played, lesson.rounds.length + 1, 'the missed moment came back once');
 });
 
+test('a moment the child cannot set up offers a way past it, and goes to the end of the line once', () => {
+  const lesson = chapter1.lessons.gates;
+  const scene = new Scene(lesson);
+  const first = scene.index;
+  scene.choose('open', null);
+  // The same case pressed again does not count; five different changes do.
+  const nothing = n => ({ a: n % 2 === 1, b: n % 4 > 1, outcome: null, tested: [] });
+  scene.see(nothing(0));
+  scene.see(nothing(0));
+  assert.equal(scene.tries, 1);
+  for (let n = 1; n < 5; n++) scene.see(nothing(n));
+  assert.equal(scene.stuck, true);
+  scene.pass();
+  assert.equal(scene.phase, 'ask');
+  assert.equal(scene.stuck, false);
+  assert.equal(scene.queue.at(-1), first, 'the skipped moment comes back at the end');
+  // Skipped a second time, it is left behind.
+  while (scene.index !== first || scene.position < scene.queue.length - 1) {
+    const round = scene.round;
+    if (round.when) {
+      const state = labStates('gates').find(item => item.outcome !== null && round.when(item));
+      scene.choose(lesson.answer(state), null);
+      scene.see(state);
+    } else scene.choose(round.answer);
+    scene.next();
+  }
+  scene.choose('open', null);
+  scene.pass();
+  assert.equal(scene.finished, true);
+});
+
+test('the child who already knows goes straight to the challenge', () => {
+  const scene = new Scene(chapter1.lessons.gates);
+  scene.skipToChallenge();
+  assert.equal(scene.finished, true);
+});
+
+test('each character reacts three ways to a guess that matches and three to one that differs', () => {
+  for (const [speaker, cases] of Object.entries(reactions)) {
+    for (const kind of ['match', 'differ']) {
+      assert.equal(cases[kind].length, 3, `${speaker} ${kind}`);
+      assert.equal(new Set(cases[kind].map(([en]) => en)).size, 3, `${speaker} ${kind} are different`);
+    }
+  }
+});
+
 test('in labs with no test button, a case already on the lab answers at once', () => {
   const scene = new Scene(chapter1.lessons.power);
   scene.choose('dark', { closed: false, connected: true, lit: false });

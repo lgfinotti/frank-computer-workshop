@@ -174,7 +174,9 @@ function renderLesson(entry) {
     <p>${item.challenge}</p>
     <details><summary>${t('Show a hint')}</summary><p>${item.hint}</p></details>
     <a class="bench-lab-return" href="#build">${t(part.name)} →</a>`;
-  cleanup = mountPractice(lesson, challenge, entry) ? null : lab.mount(lesson.querySelector('.lab'), drafts.get(item.id));
+  // A challenge done on the practice presses “Mark complete” for the child.
+  const markDone = () => done.has(item.id) || lesson.querySelector('#mark-complete').click();
+  cleanup = mountPractice(lesson, challenge, entry, markDone) ? null : lab.mount(lesson.querySelector('.lab'), drafts.get(item.id));
   const mark = lesson.querySelector('#mark-complete');
   const updateMark = () => {
     mark.textContent = done.has(item.id) ? '✓ ' + t('Lesson complete') : t('Mark complete');

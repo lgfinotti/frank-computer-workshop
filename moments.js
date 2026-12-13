@@ -2021,11 +2021,26 @@ export const chapter5 = {
 };
 
 
-// How each character reacts when the machine shows the result. Never “right” or “wrong”.
+// How each character reacts when the machine shows the result, three ways each, taken in turn.
+// Never “right” or “wrong”.
 export const reactions = {
-  Lumi: { match: ['Just like you bet!', 'Bem como você apostou!'], differ: ['Hmm, that’s not what we bet.', 'Hum, não foi o que a gente apostou.'] },
-  Tico: { match: ['Exactly what you said.', 'Foi exatamente o que você disse.'], differ: ['Slowly now… the machine did something else.', 'Devagar… a máquina fez outra coisa.'] },
-  Nori: { match: ['Checked: it matches your guess!', 'Conferido: bate com o seu palpite!'], differ: ['I checked: it came out different from the guess.', 'Conferi: deu diferente do palpite.'] }
+  Lumi: {
+    match: [['Just like you bet!', 'Bem como você apostou!'], ['You won the bet!', 'Ganhou a aposta!'], ['I knew you knew!', 'Eu sabia que você sabia!']],
+    differ: [['Hmm, that’s not what we bet.', 'Hum, não foi o que a gente apostou.'], ['Huh! The machine thought differently.', 'Ué! A máquina pensou diferente.'],
+      ['Oh! The lab surprised us this time.', 'Opa! O laboratório surpreendeu a gente desta vez.']]
+  },
+  Tico: {
+    match: [['Exactly what you said.', 'Foi exatamente o que você disse.'], ['Slow and steady, just as you said.', 'Devagar e sem pressa, como você disse.'],
+      ['Your guess and the machine walked together.', 'Seu palpite e a máquina andaram juntos.']],
+    differ: [['Slowly now… the machine did something else.', 'Devagar… a máquina fez outra coisa.'], ['Hmm… let’s look calmly at what happened.', 'Hmm… vamos olhar com calma o que aconteceu.'],
+      ['I didn’t expect that either. Let’s see why.', 'Eu também não esperava. Vamos ver por quê.']]
+  },
+  Nori: {
+    match: [['Checked: it matches your guess!', 'Conferido: bate com o seu palpite!'], ['Checked twice: it matches!', 'Conferi duas vezes: bateu!'],
+      ['Noted: your guess and the machine agree.', 'Anotado: seu palpite e a máquina concordam.']],
+    differ: [['I checked: it came out different from the guess.', 'Conferi: deu diferente do palpite.'], ['Noted. The machine did something else, look.', 'Anotado. A máquina fez outra coisa, olha só.'],
+      ['Interesting! Let me write down what the machine did.', 'Interessante! Vou anotar o que a máquina fez.']]
+  }
 };
 
 export const chapters = [chapter1, chapter2, chapter3, chapter4, chapter5];

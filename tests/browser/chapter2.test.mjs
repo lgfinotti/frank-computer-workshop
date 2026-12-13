@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, site } from '../helpers/paths.mjs';
-import { serve, openBrowser, freshPage, viewports, browserMissing } from '../helpers/browser.mjs';
+import { serve, openBrowser, freshPage, viewports, browserMissing, readOpening } from '../helpers/browser.mjs';
 
 const { chapter2 } = await import(site('moments.js'));
 const missing = await browserMissing();
@@ -158,6 +158,8 @@ test('the whole of chapter 2 can be played in Portuguese, from the opening to th
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#bits`);
   await page.waitForSelector('#lesson .practice-moments');
+  assert.equal(await page.locator('.practice-review:not([hidden])').count(), 0, 'the review waits for the opening');
+  await readOpening(page);
   assert.match(await page.locator('.practice-scene').textContent(), /Ele não me ouve mais.*Revisão de abertura/s);
   await playBoard(page, '.practice-review', reviewMoves, 'Revisão');
   assert.match(await page.locator('.practice-review').textContent(), /Revisão feita/);
@@ -174,7 +176,7 @@ test('the whole of chapter 2 can be played in Portuguese, from the opening to th
   assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida.*Chegou tudo certinho/s);
   await page.screenshot({ path: join(shots, 'chapter2-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
-  assert.deepEqual(saved.sort(), [...ids, 'fourth-light', 'mission-2', 'review-2'].sort());
+  assert.deepEqual(saved.sort(), [...ids, 'fourth-light', 'mission-2', 'review-2', 'opening-bits'].sort());
   await page.reload();
   await page.waitForSelector('#lesson .practice-moments');
   assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida/);

@@ -36,7 +36,14 @@ Da pasta `tests/`:
   `i18n.js`); só Lumi, Tico e Nori; cada resposta dos momentos bate
   com a tabela verdadeira do circuito; uma cena jogada inteira, com um palpite diferente que
   volta uma vez no fim; os desafios; os seis passos da missão resolvidos no `Board` do Akita;
-  o que fica guardado no navegador.
+  o que fica guardado no navegador. Desde as mudanças de UX (13/12): o momento travado (cinco
+  mudanças diferentes no laboratório, a mesma repetida não conta) ganha «Pular este momento»,
+  que manda o momento para o fim uma vez; «Já sei: quero o desafio» leva ao desafio; cada
+  personagem tem três reações diferentes para cada caso.
+- No navegador, os testes dos capítulos leem a abertura fala por fala (`readOpening`, em
+  `helpers/browser.mjs`), conferem que a revisão espera a abertura, que o desafio só aparece
+  depois dos momentos (ou do «Já sei»), que cumprir o desafio marca a lição na trilha sem
+  apertar «Marcar como concluída» e que a missão leva à Caixa-Luz da criança (`#build`).
 - `unit/chapter2.test.mjs`: o capítulo 2 sem navegador, no mesmo jeito do capítulo 1. As
   respostas dos momentos são conferidas contra todos os estados que os laboratórios de bits e
   do somador podem mostrar (e o livro de códigos do Akita). Os desafios: 7 sem o 5 antes não

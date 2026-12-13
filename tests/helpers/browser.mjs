@@ -33,6 +33,11 @@ async function playwright() {
   }
 }
 
+// The chapter's opening shows one line at a time; this reads it to the end, as a child would.
+export async function readOpening(page) {
+  while (await page.locator('.practice-scene [data-practice-line]').count()) await page.click('.practice-scene [data-practice-line]');
+}
+
 export const viewports = { desktop: { width: 1280, height: 900 }, tablet: { width: 820, height: 1180 } };
 
 // The cloud machine where Claude works has no browser to download. There the browser

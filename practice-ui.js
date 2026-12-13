@@ -50,8 +50,10 @@ export function buttons(kind, options) {
 }
 
 // One moment of a scene: the question, the guess, then what the lab showed. `wait` is what
-// the speaker says while Tico's planks (chapter 4's detour) are open below.
-export function showMoment(moment, scene, data, wait = null) {
+// the speaker says while Tico's planks (chapter 4's detour) are open below. A moment the child
+// cannot set up on the lab gets the lesson's hint and a way past it.
+// `skip` offers the child who already knows a way straight to the challenge (lesson moments only).
+export function showMoment(moment, scene, data, wait = null, skip = false) {
   const speaker = data.speaker;
   if (scene.finished) {
     moment.innerHTML = speech(speaker, tell('That was every moment of this scene. The challenge is waiting.')) +
@@ -71,21 +73,32 @@ export function showMoment(moment, scene, data, wait = null) {
     moment.innerHTML = count + speech(speaker, say(wait));
   } else if (scene.phase === 'ask') {
     moment.innerHTML = count + speech(speaker, say(round.say) + ' <strong>' + say(round.ask) + '</strong>') +
-      `<p class="practice-label">${tell('Your guess')}</p>` + buttons('choice', scene.choices);
+      `<p class="practice-label">${tell('Your guess')}</p>` + buttons('choice', scene.choices) +
+      (skip && scene.position === 0 ? `<button type="button" class="text-button" data-practice-skip>${tell('I already know: on to the challenge')}</button>` : '');
   } else if (scene.phase === 'test') {
     moment.innerHTML = count + speech(speaker, say(round.say) + ' <strong>' + say(round.ask) + '</strong>') +
-      `<p class="practice-guess">${guessed}</p><p class="practice-task">${say(round.set)} ${tell('Now test it in the lab below.')}</p>`;
+      `<p class="practice-guess">${guessed}</p><p class="practice-task">${say(round.set)} ${tell('Now test it in the lab below.')}</p>` +
+      (scene.stuck ? (data.hint ? speech(speaker, say(data.hint)) : '') +
+        `<button type="button" class="button" data-practice-pass>${tell('Skip this moment')}</button>` : '');
   } else {
     const { actual, match, again } = scene.result;
     const shown = !scene.inLab ? say(round.explain)
       : say(round.results ? round.results(scene.seen) : data.results[actual]);
     const extra = !match && scene.inLab ? ' ' + say(data.hint) : '';
     moment.innerHTML = count + `<p class="practice-guess">${guessed}</p>` +
-      speech(speaker, say(reactions[speaker][match ? 'match' : 'differ']) + ' ' + shown + extra) +
+      speech(speaker, react(speaker, match, scene.position) + ' ' + shown + extra) +
       (again ? `<p class="practice-count">${tell('That one comes back later.')}</p>` : '') +
       (wait ? speech(speaker, say(wait)) : `<button type="button" class="button button-primary" data-practice-next>${tell('Next')}</button>`);
   }
 }
+
+// The new moment or the challenge comes into view, gently unless the child asked for less motion.
+export const bring = element => element.scrollIntoView?.({ block: 'nearest',
+  behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+// Each character has three reactions for each case, taken in turn.
+export const react = (speaker, match, turn) => say(reactions[speaker][match ? 'match' : 'differ'][turn % 3]);
+
 export const redoButton = () => `<button type="button" class="button" data-practice-redo>${tell('Do it again')}</button>`;
 
 export function nextLink(entry, chapter) {
