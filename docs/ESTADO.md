@@ -5,9 +5,13 @@ Atualizado em 2026-12-13.
 ## Onde parou
 - 13/12: as mudanças do Akita (`af0fc4f`, `d4f6671`) foram juntadas na branch `claude/oficina-atualizar`
   (PR em cima do 13); 101 testes unitários e 39 de navegador passam.
-- Nada foi juntado na `main` ainda (conferido em 13/12, 15h50). Os PRs 1 a 11 estão abertos,
-  um em cima do outro. O PR 12 leva tudo de uma vez para a `main` (a branch `claude/oficina-som`
-  já contém os PRs 1 a 11): juntar só o 12, com "Create a merge commit", e fechar os outros. Os PRs 1 a 7 trazem os testes do original, o portão no GitHub, a
+- Nada foi juntado na `main` ainda (conferido em 13/12, 16h40). Os PRs 1 a 14 estão abertos,
+  um em cima do outro. O PR 15 leva tudo de uma vez para a `main`, a partir da branch
+  `claude/oficina-atualizar`, que já contém os PRs 1 a 14 e as mudanças do Akita: juntar só o
+  15, com "Create a merge commit", e fechar os outros (o PR 12 fica superado pelo 15).
+  Conferido em 13/12: as mudanças do Akita entraram sem conflito; nos 4 arquivos mexidos pelos
+  dois lados (`board.js`, `i18n.js`, `index.html`, `workbench.js`) as linhas dele e as nossas
+  ficaram iguais às de cada lado. Os PRs 1 a 7 trazem os testes do original, o portão no GitHub, a
   documentação, os capítulos 1 a 5 inteiros, o treino de qualquer etapa passada e a revisão
   da equipe de pedagogia e roteiro.
 - Branch `claude/oficina-ux` (PR 8, aponta para a branch da revisão): os ajustes pequenos da
