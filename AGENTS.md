@@ -26,6 +26,12 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   `docs/MUDANCAS_NO_ORIGINAL.md` no mesmo commit, com o motivo. O portão confere.
 - O `README.md` do Akita não muda. O site continua sem `package.json` na raiz.
 - Os pacotes de teste ficam só em `tests/`.
+- Como o novo se liga ao Akita: cada laboratório avisa o que mostra pelo evento `lab-state`
+  (função `report` de `lab-ui.js`), e `app.js` chama `mountPractice` de
+  `expansion/practice.js` ao abrir uma lição. Todo o resto (rodadas, desafio, pontes, missão,
+  trava, Guia) vive em `expansion/`. Cada elemento novo na página leva `data-expansion`.
+- Capítulo novo: um arquivo `expansion/chapterN.js` no formato do `chapter1.js`, posto na
+  lista `chapters` de `practice.js`, com os testes dele em `tests/unit/` e `tests/browser/`.
 
 ## Testes e portão
 - O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).

@@ -35,5 +35,7 @@ Só o que acontece entre as cenas que já existem.
 - Missão de bancada 1: a primeira visita chega à noite.
 - Fecho: o caminho do cais fica iluminado para as visitas; a Caixa-Luz ganha lâmpada e
   painel de chaves.
-Os textos exatos ficam em `expansion/` e são conferidos pelos testes (tamanho, duas línguas,
-lição que existe).
+- Humor pequeno, sem mudar ninguém: no último momento do relé, «Tico foi lanchar».
+Os textos exatos ficam em `expansion/chapter1.js` (falas, momentos, desafios, missão) e
+`expansion/text.js` (botões e avisos). Os testes conferem o tamanho das falas, as duas
+línguas e que só Lumi, Tico e Nori falam.
