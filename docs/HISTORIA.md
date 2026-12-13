@@ -111,6 +111,6 @@ Só o que acontece entre as cenas que já existem.
 - Projeto livre 21b: a criança deixa a primeira letra do nome no mapa da estação, como
   assinatura de quem ajudou. Um adulto vê e confirma no Guia.
 
-Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js`, `expansion/chapter3.js`, `expansion/chapter4.js`, `expansion/chapter5.js` (falas, momentos,
-desafios, revisão, missão) e `expansion/text.js` (botões e avisos). Os testes conferem o tamanho das falas, as duas
+Os textos exatos ficam em `moments.js` (falas, momentos, desafios, revisão, missão, um bloco
+por capítulo) e na tabela do `i18n.js` (botões e avisos). Os testes conferem o tamanho das falas, as duas
 línguas e que só Lumi, Tico e Nori falam.

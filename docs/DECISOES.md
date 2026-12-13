@@ -2,6 +2,27 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: a parte nova dentro da estrutura do Akita
+- O pedido (13:57): "É, acho que criar um bloco de expansão acaba, no fim das contas, não
+  sendo fiel ao código original. Eu pedi o mínimo de mudanças possível e seguir as regras e
+  estilo de programação, só isso. Criar uma expansão é adição de código do mesmo jeito, e não
+  tem problema adicionar código, mas melhor fazer isso dentro da lógica dele. Dito isso,
+  aprovo tudo". Sobre o plano de reorganização (14:04): "Pode reorganizar sim".
+- O que mudou: a pasta `expansion/` saiu. Falas e momentos foram para `moments.js` (escrito
+  como o `lessons.js`), a lógica para `rounds.js` (como o `board.js`), a página para
+  `practice.js`, `practice-ui.js` e `practice-boards.js` (como `app.js`, `lab-ui.js` e
+  `story-labs.js`), as palavras de botões e avisos para a tabela do `i18n.js` e o estilo para
+  o fim do `styles.css`. O `index.html` voltou a ser igual ao do Akita. Mapa em
+  `MUDANCAS_NO_ORIGINAL.md`.
+- Consequências nos testes do original, por causa desta decisão: a foto da contagem de textos
+  da tela foi de 260 para 264 (o teste do Akita conta os textos de `t()` em todo arquivo da
+  raiz, e a prática agora mora na raiz; todos têm tradução), e a marca das peças novas no
+  teste do navegador mudou de nome (`data-expansion` virou `data-practice`).
+- Uma palavra visível mudou: o botão de andar na grade do Tico usa a palavra do Akita,
+  «Avançar», em vez de «Avance».
+- Ainda sobre os nomes de duas crianças nos pareceres do PR 7 (14:05): "Deixar como está".
+  Os nomes saíram dos arquivos; o histórico do GitHub fica como está.
+
 ## 2026-12-13: código fiel ao Akita e revisão de UX para crianças
 - O pedido: "Ótimo! Uma observação: o código original pode ser modificado sim, mas o minimo
   necessário e sempre fiel a estrutura e lógica originais. Como vc está fazendo essas adições

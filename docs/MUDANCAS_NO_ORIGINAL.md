@@ -4,10 +4,27 @@ Cada ponto em que um arquivo do original (commit `d5f5f20`) foi tocado, com o mo
 O portão (`tests/unit/docs.test.mjs`) falha se um arquivo do original mudar sem aparecer aqui
 entre crases. O `README.md` nunca muda.
 
-Para ver tudo o que mudou: `git diff d5f5f20 -- app.js board.js index.html lab-ui.js labs.js story-labs.js`.
+Para ver tudo o que mudou: `git diff d5f5f20 -- app.js board.js i18n.js lab-ui.js labs.js story-labs.js styles.css`.
 
-Somando tudo: 6 arquivos, 32 linhas acrescentadas e 4 trocadas (três `import` e a linha que monta o
-laboratório em `app.js`).
+Somando tudo: 7 arquivos. Nos de código, 34 linhas acrescentadas e 4 trocadas (três `import` e a
+linha que monta o laboratório em `app.js`). Na tabela de traduções (`i18n.js`), 48 linhas novas
+no fim. Na folha de estilo (`styles.css`), 53 linhas novas no fim. O `index.html` voltou a ser
+exatamente o do Akita.
+
+## Onde fica a parte nova (2026-12-13, decisão do Leandro)
+Não há mais pasta à parte. Cada parte nova fica num arquivo da raiz, ao lado do arquivo do Akita
+que faz a mesma coisa, e é escrita do jeito dele:
+
+| Arquivo novo | Faz o papel de | O que tem |
+|---|---|---|
+| `moments.js` | `lessons.js` | falas, momentos, desafios, revisões, missões e reações, em pares [inglês, português] |
+| `rounds.js` | `board.js` | a lógica das cenas, do desafio, da missão e o que o navegador guarda, sem página |
+| `practice-ui.js` | `lab-ui.js` | o que as partes da página dividem: palavras, fala de personagem, botões, um momento |
+| `practice-boards.js` | `story-labs.js` | os quadros pequenos (quatro luzes, ordens, tábuas, grade) e a bancada da missão |
+| `practice.js` | `app.js` (a parte da lição) | a cena na página da lição, o desafio, a trava e as notas do Guia |
+
+As palavras da página (botões, avisos) estão na tabela do `i18n.js` e passam pelo `t()` dele. As
+cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padrão das `bench-*` dele.
 
 ## `lab-ui.js` (2026-12-13)
 - Nova função `report(root, state)`, de uma linha, ao lado de `bind`. O laboratório avisa
@@ -65,7 +82,8 @@ laboratório em `app.js`).
   que a máquina acabou de cumprir.
 
 ## `app.js` (2026-12-13)
-- Um `import` de `expansion/practice.js` (`extendGuide`, `mountPractice`, `practiceWaits`).
+- Um `import` de `practice.js` (`extendGuide`, `mountPractice`, `practiceWaits`); até 13/12 o
+  caminho era `expansion/practice.js`.
 - Em `renderLesson`, a linha que monta o laboratório passou a ser
   `cleanup = mountPractice(lesson, challenge, entry) ? null : lab.mount(...)`.
 - Por quê: é o único ponto em que a prática entra na página da lição. Ela vem antes do
@@ -81,15 +99,22 @@ laboratório em `app.js`).
   «Marcar como concluída»). Chamar a prática destes três pontos é mais fiel ao jeito dele, que
   liga tudo por chamadas diretas.
 
-## `index.html` (2026-12-13)
-- Uma linha logo depois da folha de estilo do Akita:
-  `<link rel="stylesheet" href="./expansion/expansion.css">`.
-- Por quê: antes a folha nova era injetada por JavaScript. Ligar ao lado da dele é o jeito
-  dele (revisão de código de 13/12).
+## `i18n.js` (2026-12-13)
+- 48 linhas novas no fim da tabela `English|Português`: as palavras da prática na página
+  (botões, avisos, títulos, «Desafio cumprido», a trava do Guia). Nenhuma linha dele mudou.
+- As palavras que o Akita já tinha não se repetem: «Lamp rule», «dark» e «Forward» usam a
+  tradução dele (por isso o botão «Avance» da grade do Tico virou «Avançar», a palavra dele).
+- Por quê: o Leandro pediu a parte nova dentro da lógica do Akita (13/12). Antes as palavras
+  ficavam num arquivo à parte, com um jeito próprio de traduzir.
+
+## `styles.css` (2026-12-13)
+- 53 linhas novas no fim, com o comentário «The practice of this copy». Nenhuma regra dele mudou.
+- Por quê: antes ficavam numa folha à parte (`expansion/expansion.css`), ligada no `index.html`.
+  No fim da dele, o resultado na tela é o mesmo, e o `index.html` voltou a ser o original.
 
 ## `board.js` (2026-12-13)
 - Novo método `stepCPUPhase()`, logo depois de `stepCPU()`, com 8 linhas no mesmo formato:
   anda uma fase da CPU e, quando a fase volta a Buscar, conta a instrução, mostra a saída de
   `OUT` e chama `check()`, como o pulso inteiro dele faz.
 - Por quê: a missão do capítulo 4 anda fase por fase. A regra morava fora da bancada, em
-  `expansion/rounds.js`, e não contava a instrução nem conferia a peça (`docs/ACHADOS.md` 12).
+  `rounds.js`, e não contava a instrução nem conferia a peça (`docs/ACHADOS.md` 12).

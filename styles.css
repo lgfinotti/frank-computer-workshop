@@ -342,3 +342,56 @@ textarea[aria-invalid="true"] { border-color: #ad443c; }
 .bench-board[data-powered="true"] .socket-fitted:has(+ .socket-fitted)::after { border-color: #a5edd2; box-shadow: 0 0 7px #9fffd080; }
 .socket-pop svg { animation: snap-part .52s ease-out; }
 @keyframes snap-part { 0% { transform: translateY(-7px) scale(.86); } 65% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* The practice of this copy, in the colours and shapes of Akita's styles.css. */
+.practice-panel { margin: 0 0 15px; padding: 13px 14px; border: 1px solid #e2d5ec; border-radius: 15px; background: #faf6ff; }
+.practice-panel > .eyebrow { margin-bottom: 6px; }
+.practice-scene { margin-top: 12px; background: #f4eafa; }
+.practice-mission { margin-top: 15px; background: #fff1c9; border-color: #e5d097; }
+.practice-review { margin: 12px 0 0; }
+.practice-locked { display: grid; gap: 10px; justify-items: start; background: #fff0be; border-color: #e7d39a; font-weight: 650; }
+.practice-line { display: flex; align-items: flex-start; gap: 9px; margin-top: 8px; }
+.practice-line > svg { flex: none; width: 40px; height: 40px; }
+.practice-line p { font-size: 16px; line-height: 1.5; max-width: 62ch; }
+.practice-moment:focus, .practice-step:focus { outline: none; }
+.practice-count { color: var(--muted); font: 750 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.practice-count .text-button { display: inline-flex; align-items: center; min-height: 44px; margin-left: 6px; }
+/* A note to the child (the moment that comes back, the free project waiting) reads as text. */
+.practice-moment > .practice-count:not(:first-child), .practice-free .practice-count { font: 650 15px/1.45 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.practice-label { margin-top: 10px; color: #5b387d; font: 790 11px/1.3 var(--mono); }
+.practice-choices { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.practice-guess { display: inline-block; margin-top: 8px; padding: 4px 9px; border-radius: 7px; background: var(--lavender); color: var(--ink); font-size: 15px; font-weight: 650; }
+.practice-guess:empty { display: none; }
+.practice-task { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--white); border: 1px dashed #bca3d8; font-size: 16px; font-weight: 650; }
+.practice-panel .button { min-height: 44px; font-size: 15px; }
+.practice-panel .button-primary { margin-top: 10px; }
+.practice-challenge:not(:empty) { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2d5ec; }
+.practice-challenge > .button { margin-top: 10px; }
+.practice-done { display: inline-block; margin-top: 6px; padding: 4px 9px; border-radius: 7px; background: var(--mint); color: #175543; font: 800 12px/1.4 var(--mono); }
+.practice-done[hidden] { display: none; }
+.practice-board { margin-top: 10px; padding: 11px; border: 1px solid #decee8; border-radius: 13px; background: #fffdf8; }
+.practice-lamp { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.practice-signal { font: 700 14px/1.4 var(--mono); }
+/* On the mission's Glowbox a switch says on (●) or off (○), not only by its colour. */
+.practice-step .practice-board .button[aria-pressed="true"]::after { content: ' ●'; }
+.practice-step .practice-board .button[aria-pressed="false"]::after { content: ' ○'; }
+.practice-step .practice-board > .practice-choices + .practice-signal { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.practice-wait { flex-basis: 100%; color: #734b20; font-size: 13px; font-weight: 650; }
+.practice-wait:empty { display: none; }
+.practice-guide h4 { margin-top: 14px; font-family: var(--display); }
+.practice-lock { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-weight: 650; }
+.practice-planks { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none; }
+.practice-plank { display: grid; grid-template-rows: 28px auto; justify-items: center; align-items: end; padding: 3px 0 5px; border: 1px solid #decee8; border-radius: 7px; background: #ebe4dd; font: 750 13px/1.2 var(--mono); }
+.practice-plank > svg { width: 26px; height: 26px; }
+.practice-plank > span { grid-row: 2; }
+.practice-zero { border: 2px solid #5b387d; background: var(--white); }
+.practice-plank[aria-current] { background: var(--mint); }
+/* Chapter 5: Tico's little grid in the opening review, the drawing screen on the workbench, the free project. */
+.practice-grid { display: grid; grid-template-columns: repeat(var(--columns), 44px); gap: 3px; margin: 0; padding: 0; list-style: none; }
+.practice-cell { position: relative; display: grid; place-items: center; height: 44px; border: 1px solid #decee8; border-radius: 7px; background: #ebe4dd; }
+.practice-cell[aria-current] { background: var(--mint); }
+.practice-cell > svg { width: 30px; height: 30px; }
+.practice-nose { position: absolute; right: 2px; bottom: 0; font: 800 14px/1 var(--mono); color: #5b387d; }
+.practice-drawing svg { display: block; width: min(100%, 240px); height: auto; }
+.practice-free { margin-top: 14px; }
+@media (max-width: 510px) { .practice-plank > svg { width: 20px; height: 20px; } .practice-plank { font-size: 11px; } }

@@ -1,6 +1,6 @@
 // Characterization in the browser. The same visits run on the site as Akita left it and
 // on this copy, side by side. Everything the original shows must still be there, the same,
-// once the new pieces (marked with data-expansion) are set aside. Run on GitHub at every push.
+// once the new pieces (marked with data-practice) are set aside. Run on GitHub at every push.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
@@ -37,7 +37,7 @@ function view(selector) {
   const element = document.querySelector(selector);
   if (!element) return null;
   const copy = element.cloneNode(true);
-  copy.querySelectorAll('[data-expansion]').forEach(node => node.remove());
+  copy.querySelectorAll('[data-practice]').forEach(node => node.remove());
   const said = node => (node.textContent || '').replace(/\s+/g, ' ').trim();
   return {
     text: said(copy),

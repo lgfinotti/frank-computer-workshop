@@ -16,20 +16,24 @@ Da pasta `tests/`:
 - `unit/original.test.mjs`: grava como o original funciona hoje (caracterização). As 21 lições
   e os textos nas duas línguas, os laboratórios e as peças da bancada, as traduções, o
   compilador do Tico (desenhos e erros), a máquina (soma e contagem fase por fase) e a
-  montagem inteira da Caixa-Luz. As "fotos" ficam em `snapshots/original.json`.
+  montagem inteira da Caixa-Luz. As "fotos" ficam em `snapshots/original.json`. Em 13/12 a
+  contagem de textos da tela foi de 260 para 264: o teste conta os textos de `t()` de todo
+  arquivo da raiz, e a prática passou a morar na raiz (decisão do Leandro, `DECISOES.md`).
 - `unit/docs.test.mjs`: os sete arquivos de documentação existem, o `ESTADO.md` tem data,
   nenhum arquivo do Akita sumiu, todo arquivo dele que mudou está em
   `MUDANCAS_NO_ORIGINAL.md`, o `README.md` não mudou e o site segue sem pacotes.
 - `browser/original.test.mjs`: abre o site do Akita (tirado do commit `d5f5f20` com
   `git archive`) e esta cópia lado a lado, nas duas línguas, em computador e tablet, e exige
   que tudo o que o original mostra continue igual. As peças novas são marcadas com
-  `data-expansion` e ficam de fora da comparação. Também aperta cada botão de cada
+  `data-practice` e ficam de fora da comparação. Também aperta cada botão de cada
   laboratório, marca lição como concluída, abre o Guia e monta a Caixa-Luz. Sem erro no
   console. Tira fotos das telas para `artifacts/` (não vão para o git).
 
 - `unit/chapter1.test.mjs`: o capítulo 1 sem navegador. Lições na ordem, número de momentos,
   quem fala; toda fala nas duas línguas, traduzida e com até 20 palavras (os textos do Guia
-  para adultos ficam fora do limite); só Lumi, Tico e Nori; cada resposta dos momentos bate
+  para adultos ficam fora do limite; as palavras de botões e avisos são lidas de
+  `practice.js`, `practice-ui.js` e `practice-boards.js` e traduzidas pela tabela do
+  `i18n.js`); só Lumi, Tico e Nori; cada resposta dos momentos bate
   com a tabela verdadeira do circuito; uma cena jogada inteira, com um palpite diferente que
   volta uma vez no fim; os desafios; os seis passos da missão resolvidos no `Board` do Akita;
   o que fica guardado no navegador.
@@ -104,8 +108,10 @@ Da pasta `tests/`:
   cópia da mesa de texto do Akita; programa e laço só depois da cena; os três desafios; a
   pergunta do REPITA («Sei, sim» pode ir direto ao desafio); a revisão no quadradinho; a
   missão na Caixa-Luz do Akita, contando comandos inteiros de desenho; o projeto livre.
-- `unit/fidelity.test.mjs`: a revisão de código de 13/12. A folha de estilo nova é ligada no
-  `index.html`; o Guia e «Marcar como concluída» chamam a prática, sem `MutationObserver` nem
+- `unit/fidelity.test.mjs`: a revisão de código de 13/12 e a decisão do Leandro de pôr a
+  parte nova dentro da estrutura do Akita. Não há pasta à parte; o `index.html` não muda; o
+  estilo da prática fica no fim do `styles.css`; as palavras da página estão na tabela do
+  `i18n.js`. O Guia e «Marcar como concluída» chamam a prática, sem `MutationObserver` nem
   escuta escondida; o passo de fase da CPU mora no `Board` do Akita.
 - `unit/review.test.mjs`: a revisão da equipe (13/12). A resposta não fica sempre no primeiro
   botão (no máximo metade, e a ordem é a mesma a cada visita); nenhuma pergunta pede o nome

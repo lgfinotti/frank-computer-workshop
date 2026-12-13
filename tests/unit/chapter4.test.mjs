@@ -9,8 +9,8 @@ const { lessons } = await import(site('lessons.js'));
 const { Board } = await import(site('board.js'));
 const { words: commands } = await import(site('i18n.js'));
 const { compileTurtle, countdownProgram, arithmeticProgram, instruction, Machine, X, Y, HEADING } = await import(site('machine.js'));
-const { chapter4 } = await import(site('expansion/chapter4.js'));
-const { Scene, Challenge, Mission, boardView } = await import(site('expansion/rounds.js'));
+const { chapter4 } = await import(site('moments.js'));
+const { Scene, Challenge, Mission, boardView } = await import(site('rounds.js'));
 
 const chapter = lessons.find(item => item.id === 'clock').chapter;
 const ids = lessons.filter(item => item.chapter === chapter).map(item => item.id);

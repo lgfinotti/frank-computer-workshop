@@ -386,6 +386,54 @@ Bottle a signal|Guarde um sinal no frasco
 Wake the clockwork|Acorde a engrenagem
 Draw a trail of starlight|Desenhe um rastro de estrelas
 Instruction just run: {instruction}|Instrução executada agora: {instruction}
+At the station|Na estação
+Your guess|Seu palpite
+Now test it in the lab below.|Agora teste no laboratório aqui embaixo.
+Your guess: {choice}|Seu palpite: {choice}
+Next|Continuar
+That one comes back later.|Essa volta daqui a pouco.
+Moment {now} of {total}|Momento {now} de {total}
+That was every moment of this scene. The challenge is waiting.|Esses foram todos os momentos da cena. O desafio está esperando.
+Play the moments again|Repetir os momentos
+Start the moments over|Recomeçar os momentos
+Do it again|Fazer de novo
+Open “{name}”|Abrir «{name}»
+Turn right|Vire à direita
+Turn left|Vire à esquerda
+Orders: {list}|Ordens: {list}
+No orders yet|Nenhuma ordem ainda
+Tico on the drawing: column {x}, row {y}|Tico no desenho: coluna {x}, linha {y}
+Challenge|Desafio
+You did it in the lab. One last question:|Você fez no laboratório. Só mais uma pergunta:
+Challenge complete|Desafio cumprido
+Before we start|Antes de começar
+Right after, at the station|Logo depois, na estação
+On to the next lesson|Para a próxima lição
+The station tonight|A estação hoje à noite
+Workbench mission {number}|Missão de bancada {number}
+Mission {now} of {total}|Missão {now} de {total}
+Ready, check it|Pronto, conferir
+Mission complete|Missão cumprida
+Opening review|Revisão de abertura
+Review {now} of {total}|Revisão {now} de {total}
+Review complete|Revisão feita
+Signal|Sinal
+Lamp|Lâmpada
+shining|acesa
+Power|Energia
+This lesson opens when the challenge of “{name}” is complete.|Esta lição abre quando o desafio de «{name}» estiver cumprido.
+Go to “{name}”|Ir para «{name}»
+Complete the challenge first. Then you can mark the lesson.|Cumpra o desafio primeiro. Depois dá para marcar a lição.
+Lock mode|Modo com trava
+Open each lesson only after the previous challenge is complete|Abrir cada lição só depois do desafio da anterior
+Off by default. When on, “Mark complete” also waits for the challenge. Lessons without a checked challenge stay open.|Desligado no começo. Ligado, o «Marcar como concluída» também espera o desafio. Lições sem desafio conferido continuam livres.
+Moments at the station|Momentos na estação
+What “Challenge complete” checks|O que o «Desafio cumprido» confere
+Carry out the next order|Cumprir a próxima ordem
+Start from the top|Começar do início
+One step back|Um passo para trás
+One step forward|Um passo para a frente
+Tico is on {number}.|O Tico está no {number}.
 `.trim().split('\n').map(line => line.split('|')));
 
 const commands = {

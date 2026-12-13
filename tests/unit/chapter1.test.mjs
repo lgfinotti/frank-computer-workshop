@@ -6,10 +6,11 @@ import { site } from '../helpers/paths.mjs';
 
 const { lessons } = await import(site('lessons.js'));
 const { Board } = await import(site('board.js'));
-const { chapter1 } = await import(site('expansion/chapter1.js'));
-const { Scene, Challenge, Mission, boardView } = await import(site('expansion/rounds.js'));
-const { createStore } = await import(site('expansion/store.js'));
-const { ui, reactions } = await import(site('expansion/text.js'));
+const { chapter1 } = await import(site('moments.js'));
+const { Scene, Challenge, Mission, boardView, createStore } = await import(site('rounds.js'));
+const { reactions } = await import(site('moments.js'));
+const { setLanguage, t } = await import(site('i18n.js'));
+const { readFileSync } = await import('node:fs');
 
 const ids = lessons.filter(item => item.chapter === lessons[0].chapter).map(item => item.id);
 const words = text => text.trim().split(/\s+/).length;
@@ -59,15 +60,31 @@ test('chapter 1 covers its six lessons, in order, with the plan’s number of mo
   }
 });
 
+// The words of the practice page go through Akita's t(): each one used in the practice files.
+function pageWords() {
+  const source = ['practice.js', 'practice-ui.js', 'practice-boards.js'].map(file => readFileSync(new URL(site(file)), 'utf8')).join('\n');
+  const found = [...source.matchAll(/(?:\bt|tell)\('((?:[^'\\]|\\.)*)'/g)].map(match => match[1]);
+  for (const ternary of source.matchAll(/tell\(\w+(?:\.\w+)* \? '([^']*)' : '([^']*)'/g)) found.push(ternary[1], ternary[2]);
+  for (const said of source.matchAll(/const said = \{([^}]*)\}/g)) found.push(...[...said[1].matchAll(/'([^']*)'/g)].map(match => match[1]));
+  return [...new Set(found)].map(en => {
+    setLanguage('pt-BR');
+    const pt = t(en);
+    setLanguage('en');
+    return [`page.${en}`, [en, pt]];
+  });
+}
+
 // The 20-word limit is for what the children read; the adult guide may say more.
 test('every text has English and Portuguese, about 20 words at most', () => {
-  const found = [...pairs(chapter1, 'chapter1'), ...pairs(ui, 'ui'), ...pairs(reactions, 'reactions')];
+  const page = pageWords();
+  assert.ok(page.length > 40, 'the page words were found');
+  const found = [...pairs(chapter1, 'chapter1'), ...page, ...pairs(reactions, 'reactions')];
   assert.ok(found.length > 200);
   const long = [];
   for (const [path, [en, pt]] of found) {
     assert.ok(en.trim() && pt.trim(), `${path} has both languages`);
     assert.notEqual(en, pt, `${path} is translated`);
-    const forAdults = /\.(guide|checks)$/.test(path) || /^ui\.(lock|guide)/.test(path);
+    const forAdults = /\.(guide|checks)$/.test(path) || /^page\.(Lock mode|Open each lesson|Off by default|Moments at|What “Challenge)/.test(path);
     if (!forAdults && (words(en) > 20 || words(pt) > 20)) long.push(path);
   }
   assert.deepEqual(long, []);

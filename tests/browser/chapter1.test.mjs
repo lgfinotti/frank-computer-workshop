@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { root, site } from '../helpers/paths.mjs';
 import { serve, openBrowser, freshPage, viewports, browserMissing } from '../helpers/browser.mjs';
 
-const { chapter1 } = await import(site('expansion/chapter1.js'));
+const { chapter1 } = await import(site('moments.js'));
 const missing = await browserMissing();
 const shots = join(root, 'tests', 'artifacts', 'screens');
 const ids = Object.keys(chapter1.lessons);
@@ -58,12 +58,12 @@ function labDriver(page, id) {
 async function openLesson(page, id) {
   const same = await page.evaluate(target => {
     if (location.hash === '#' + target) return true;
-    for (const old of document.querySelectorAll('#lesson .x-practice, #lesson .x-locked')) old.dataset.old = '';
+    for (const old of document.querySelectorAll('#lesson .practice-moments, #lesson .practice-locked')) old.dataset.old = '';
     location.hash = target;
     return false;
   }, id);
-  await page.waitForSelector(same ? '#lesson .x-practice, #lesson .x-locked'
-    : '#lesson .x-practice:not([data-old]), #lesson .x-locked:not([data-old])');
+  await page.waitForSelector(same ? '#lesson .practice-moments, #lesson .practice-locked'
+    : '#lesson .practice-moments:not([data-old]), #lesson .practice-locked:not([data-old])');
 }
 
 // A lab state where the moment's case is set up, and what the lab then shows.
@@ -88,21 +88,21 @@ async function playMoments(page, id, lab) {
   const lesson = chapter1.lessons[id];
   for (const round of lesson.rounds) {
     if (!round.when) {
-      await page.click(`.x-practice [data-x-choice="${round.answer}"]`);
+      await page.click(`.practice-moments [data-practice-choice="${round.answer}"]`);
     } else {
       const state = caseFor(id, round);
-      await page.click(`.x-practice [data-x-choice="${lesson.answer(state)}"]`);
+      await page.click(`.practice-moments [data-practice-choice="${lesson.answer(state)}"]`);
       const target = id === 'power' ? { closed: state.closed, connected: state.connected }
         : id === 'relay' ? { signal: state.signal, power: state.power } : { a: state.a, ...(id === 'invert' ? {} : { b: state.b }) };
       if (lesson.needsTest) await lab.test(target);
       else await lab.set(target);
     }
-    await page.waitForSelector('.x-practice [data-x-next]');
-    const said = await page.locator('.x-moment').textContent();
+    await page.waitForSelector('.practice-moments [data-practice-next]');
+    const said = await page.locator('.practice-moment').textContent();
     assert.ok(!said.includes('That one comes back later') && !said.includes('Essa volta'), `${id}: every guess matched`);
-    await page.click('.x-practice [data-x-next]');
+    await page.click('.practice-moments [data-practice-next]');
   }
-  await page.waitForSelector('.x-practice [data-x-restart]');
+  await page.waitForSelector('.practice-moments [data-practice-restart]');
 }
 
 // The “Try this” of each lesson, done on the lab, plus the answer when there is a question.
@@ -117,8 +117,8 @@ const challenges = {
 
 async function doChallenge(page, id, lab) {
   const answer = await challenges[id](lab);
-  if (answer) await page.click(`.x-practice [data-x-challenge="${answer}"]`);
-  await page.waitForSelector('#challenge .x-done:not([hidden])');
+  if (answer) await page.click(`.practice-moments [data-practice-challenge="${answer}"]`);
+  await page.waitForSelector('#challenge .practice-done:not([hidden])');
 }
 
 // The mission's six steps on the small Glowbox.
@@ -129,16 +129,16 @@ const missionMoves = [
 test('after “Next”, the keyboard lands on the new guess, not on “Start the moments over” (docs/ACHADOS.md 13)', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}#power`);
-  await page.waitForSelector('#lesson .x-practice');
+  await page.waitForSelector('#lesson .practice-moments');
   const lesson = chapter1.lessons.power;
   const [round] = lesson.rounds;
   const state = caseFor('power', round);
-  await page.click(`.x-practice [data-x-choice="${lesson.answer(state)}"]`);
+  await page.click(`.practice-moments [data-practice-choice="${lesson.answer(state)}"]`);
   await labDriver(page, 'power').set({ closed: state.closed, connected: state.connected });
-  await page.waitForSelector('.x-practice [data-x-next]');
-  await page.click('.x-practice [data-x-next]');
-  await page.waitForSelector('.x-practice [data-x-restart]');
-  assert.equal(await page.evaluate(() => 'xChoice' in (document.activeElement?.dataset ?? {})), true);
+  await page.waitForSelector('.practice-moments [data-practice-next]');
+  await page.click('.practice-moments [data-practice-next]');
+  await page.waitForSelector('.practice-moments [data-practice-restart]');
+  assert.equal(await page.evaluate(() => 'practiceChoice' in (document.activeElement?.dataset ?? {})), true);
   assert.deepEqual(errors, []);
   await close();
 });
@@ -146,31 +146,31 @@ test('after “Next”, the keyboard lands on the new guess, not on “Start the
 test('the whole of chapter 1 can be played in Portuguese, from the opening to the closing', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#power`);
-  await page.waitForSelector('#lesson .x-practice');
-  assert.match(await page.locator('.x-scene').textContent(), /Noite no cais/);
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.match(await page.locator('.practice-scene').textContent(), /Noite no cais/);
   for (const id of ids) {
     await openLesson(page, id);
     const lab = labDriver(page, id);
     await playMoments(page, id, lab);
     await doChallenge(page, id, lab);
-    assert.match(await page.locator('.x-challenge').textContent(), /Logo depois, na estação/);
+    assert.match(await page.locator('.practice-challenge').textContent(), /Logo depois, na estação/);
     await page.screenshot({ path: join(shots, `chapter1-${id}-pt-BR.png`), fullPage: true });
   }
   for (const [index, moves] of missionMoves.entries()) {
-    for (const move of moves) await page.click(`.x-mission [data-x-board="${move}"]`);
-    await page.click('.x-mission [data-x-board="show"]');
+    for (const move of moves) await page.click(`.practice-mission [data-practice-board="${move}"]`);
+    await page.click('.practice-mission [data-practice-board="show"]');
     if (index < missionMoves.length - 1) {
-      assert.match(await page.locator('.x-mission .x-count').textContent(), new RegExp(`Missão ${index + 2} de 6`));
+      assert.match(await page.locator('.practice-mission .practice-count').textContent(), new RegExp(`Missão ${index + 2} de 6`));
     }
   }
-  assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida.*O caminho do cais está iluminado/s);
+  assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida.*O caminho do cais está iluminado/s);
   await page.screenshot({ path: join(shots, 'chapter1-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
   assert.deepEqual(saved.sort(), [...ids, 'mission-1'].sort());
   await page.reload();
-  await page.waitForSelector('#lesson .x-practice');
-  assert.ok(await page.locator('#challenge .x-done').isVisible(), 'the sign stays after a reload');
-  assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida/);
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.ok(await page.locator('#challenge .practice-done').isVisible(), 'the sign stays after a reload');
+  assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida/);
   assert.deepEqual(errors, []);
   await close();
 });
@@ -178,18 +178,18 @@ test('the whole of chapter 1 can be played in Portuguese, from the opening to th
 test('a guess that differs gets the character’s hint, and the moment comes back once', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=en#gates`);
-  await page.waitForSelector('#lesson .x-practice');
-  assert.match(await page.locator('.x-count').first().textContent(), /Moment 1 of 5/);
-  await page.click('.x-practice [data-x-choice="open"]');
-  assert.match(await page.locator('.x-task').textContent(), /Turn only Lumi’s key/);
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.match(await page.locator('.practice-count').first().textContent(), /Moment 1 of 5/);
+  await page.click('.practice-moments [data-practice-choice="open"]');
+  assert.match(await page.locator('.practice-task').textContent(), /Turn only Lumi’s key/);
   await labDriver(page, 'gates').test({ a: true, b: false });
-  await page.waitForSelector('.x-practice [data-x-next]');
-  const said = await page.locator('.x-moment').textContent();
+  await page.waitForSelector('.practice-moments [data-practice-next]');
+  const said = await page.locator('.practice-moment').textContent();
   assert.match(said, /not what we bet.*The dock gate stayed shut.*One alone leaves a gap/s);
   assert.doesNotMatch(said, /\b(right|wrong|correct)\b/i);
   assert.match(said, /That one comes back later/);
-  await page.click('.x-practice [data-x-next]');
-  assert.match(await page.locator('.x-count').first().textContent(), /Moment 2 of 6/);
+  await page.click('.practice-moments [data-practice-next]');
+  assert.match(await page.locator('.practice-count').first().textContent(), /Moment 2 of 6/);
   assert.deepEqual(errors, []);
   await close();
 });
@@ -197,30 +197,30 @@ test('a guess that differs gets the character’s hint, and the moment comes bac
 test('with the lock on, the next lesson and “Mark complete” wait for the challenge', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=en#power`);
-  await page.waitForSelector('#lesson .x-practice');
+  await page.waitForSelector('#lesson .practice-moments');
   await page.click('#open-guide');
-  const lock = page.locator('#guide-content .x-guide input[type="checkbox"]');
+  const lock = page.locator('#guide-content .practice-guide input[type="checkbox"]');
   assert.equal(await lock.isChecked(), false, 'the lock starts off');
-  assert.match(await page.locator('#guide-content .x-guide').textContent(), /What “Challenge complete” checks/);
+  assert.match(await page.locator('#guide-content .practice-guide').textContent(), /What “Challenge complete” checks/);
   await lock.check();
   await page.click('#guide [aria-label="Close guide"]');
 
   await page.click('#mark-complete');
   assert.equal(await page.locator('#mark-complete').getAttribute('aria-pressed'), 'false');
-  assert.match(await page.locator('.x-wait').textContent(), /Complete the challenge first/);
+  assert.match(await page.locator('.practice-wait').textContent(), /Complete the challenge first/);
 
   await openLesson(page, 'relay');
-  assert.ok(await page.locator('.x-locked').isVisible());
+  assert.ok(await page.locator('.practice-locked').isVisible());
   assert.ok(await page.locator('section.lab').isHidden());
-  await page.click('.x-locked a');
-  await page.waitForSelector('#lesson .x-practice');
+  await page.click('.practice-locked a');
+  await page.waitForSelector('#lesson .practice-moments');
   await challenges.power(labDriver(page, 'power'));
-  await page.waitForSelector('#challenge .x-done:not([hidden])');
+  await page.waitForSelector('#challenge .practice-done:not([hidden])');
   await page.click('#mark-complete');
   assert.equal(await page.locator('#mark-complete').getAttribute('aria-pressed'), 'true');
 
   await openLesson(page, 'relay');
-  assert.equal(await page.locator('.x-locked').count(), 0);
+  assert.equal(await page.locator('.practice-locked').count(), 0);
   assert.ok(await page.locator('section.lab').isVisible());
   assert.deepEqual(errors, []);
   await close();

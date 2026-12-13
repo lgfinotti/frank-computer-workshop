@@ -6,8 +6,8 @@ import { site } from '../helpers/paths.mjs';
 
 const { lessons } = await import(site('lessons.js'));
 const { Board } = await import(site('board.js'));
-const { chapter2 } = await import(site('expansion/chapter2.js'));
-const { Scene, Challenge, Mission, boardView } = await import(site('expansion/rounds.js'));
+const { chapter2 } = await import(site('moments.js'));
+const { Scene, Challenge, Mission, boardView } = await import(site('rounds.js'));
 
 const chapter = lessons.find(item => item.id === 'bits').chapter;
 const ids = lessons.filter(item => item.chapter === chapter).map(item => item.id);

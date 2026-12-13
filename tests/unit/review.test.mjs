@@ -2,12 +2,12 @@
 // could learn without thinking, and the threads of the story that tie the chapters together.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arranged } from '../../expansion/rounds.js';
-import { chapter1 } from '../../expansion/chapter1.js';
-import { chapter2 } from '../../expansion/chapter2.js';
-import { chapter3 } from '../../expansion/chapter3.js';
-import { chapter4 } from '../../expansion/chapter4.js';
-import { chapter5 } from '../../expansion/chapter5.js';
+import { arranged } from '../../rounds.js';
+import { chapter1 } from '../../moments.js';
+import { chapter2 } from '../../moments.js';
+import { chapter3 } from '../../moments.js';
+import { chapter4 } from '../../moments.js';
+import { chapter5 } from '../../moments.js';
 
 const chapters = [chapter1, chapter2, chapter3, chapter4, chapter5];
 

@@ -9,11 +9,11 @@ import { join } from 'node:path';
 import { root, site } from '../helpers/paths.mjs';
 import { serve, openBrowser, freshPage, viewports, browserMissing } from '../helpers/browser.mjs';
 
-const { chapter5 } = await import(site('expansion/chapter5.js'));
+const { chapter5 } = await import(site('moments.js'));
 const missing = await browserMissing();
 const shots = join(root, 'tests', 'artifacts', 'screens');
 const ids = Object.keys(chapter5.lessons);
-const review = `[data-x-part="${chapter5.review.name}"]`;
+const review = `[data-practice-part="${chapter5.review.name}"]`;
 const key = 'computer-workshop:challenges';
 let server;
 let browser;
@@ -51,23 +51,23 @@ const steps = n => Array(n).fill('step');
 async function openLesson(page, id) {
   const same = await page.evaluate(target => {
     if (location.hash === '#' + target) return true;
-    for (const old of document.querySelectorAll('#lesson .x-practice, #lesson .x-locked')) old.dataset.old = '';
+    for (const old of document.querySelectorAll('#lesson .practice-moments, #lesson .practice-locked')) old.dataset.old = '';
     location.hash = target;
     return false;
   }, id);
-  await page.waitForSelector(same ? '#lesson .x-practice, #lesson .x-locked'
-    : '#lesson .x-practice:not([data-old]), #lesson .x-locked:not([data-old])');
+  await page.waitForSelector(same ? '#lesson .practice-moments, #lesson .practice-locked'
+    : '#lesson .practice-moments:not([data-old]), #lesson .practice-locked:not([data-old])');
 }
 
 const grid = (page, moves) => moves.reduce((done, move) =>
-  done.then(() => page.click(`${review} [data-x-move="${move}"]`)), Promise.resolve());
+  done.then(() => page.click(`${review} [data-practice-move="${move}"]`)), Promise.resolve());
 
 // Each moment: the guess, then what to do on the lab, and what to do before the guess.
 const moments = {
   turtle: [['6', async page => { await reset(page); await press(page, 'command'); }], ['no', page => press(page, 'command')],
     ['6,5', async page => { await reset(page); await run(page); }], ['6,3', page => typed(page, 'avance 2\nesquerda 90\navance 1')],
     [chapter5.lessons.turtle.rounds[4].answer]],
-  repeat: [['16', async page => { await reset(page); await run(page); }, page => page.click('.x-practice [data-x-way="new"]')],
+  repeat: [['16', async page => { await reset(page); await run(page); }, page => page.click('.practice-moments [data-practice-way="new"]')],
     ['all', page => typed(page, 'REPITA 4 [ AVANCE 2 DIREITA 90 ]')], ['no', page => typed(page, 'REPITA 3 [\n AVANCE 4\n DIREITA 90\n]')],
     ['forward-2', page => typed(page, 'REPITA 4 [ AVANCE 4 DIREITA 90 AVANCE 2 ]')], [chapter5.lessons.repeat.rounds[4].answer]],
   capstone: [['none', page => presses(page, ['reset', 'step'])], ['ram', page => presses(page, steps(2))],
@@ -76,20 +76,20 @@ const moments = {
     [chapter5.review.rounds[2].answer]]
 };
 
-async function playMoments(page, id, scope = '.x-practice') {
+async function playMoments(page, id, scope = '.practice-moments') {
   for (const [guess, act, first] of moments[id]) {
     if (first) await first(page);
-    await page.click(`${scope} [data-x-choice="${guess}"]`);
+    await page.click(`${scope} [data-practice-choice="${guess}"]`);
     if (act) await act(page);
-    await page.waitForSelector(`${scope} [data-x-next]`);
-    const said = await page.locator(`${scope} .x-moment`).textContent();
+    await page.waitForSelector(`${scope} [data-practice-next]`);
+    const said = await page.locator(`${scope} .practice-moment`).textContent();
     assert.ok(!said.includes('That one comes back later') && !said.includes('Essa volta'), `${id}: every guess matched`);
-    await page.click(`${scope} [data-x-next]`);
+    await page.click(`${scope} [data-practice-next]`);
   }
-  await page.waitForSelector(`${scope} [data-x-restart]`);
+  await page.waitForSelector(`${scope} [data-practice-restart]`);
 }
 
-const answer = (page, choice) => page.click(`.x-practice .x-challenge [data-x-challenge="${choice}"]`);
+const answer = (page, choice) => page.click(`.practice-moments .practice-challenge [data-practice-challenge="${choice}"]`);
 
 const challenges = {
   async turtle(page) { await typed(page, 'avance 3\ndireita 90\navance 1'); await answer(page, '7,5'); },
@@ -109,28 +109,28 @@ const missionMoves = [['3', ['power', 'b', 'capture', 'load-cpu', ...clock]], ['
 test('the whole of chapter 5 can be played in Portuguese, from the opening to the free project', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#turtle`);
-  await page.waitForSelector('#lesson .x-practice');
-  assert.match(await page.locator('.x-scene').textContent(), /Revisão de abertura/);
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.match(await page.locator('.practice-scene').textContent(), /Revisão de abertura/);
   await playMoments(page, 'review', review);
   assert.match(await page.locator(review).textContent(), /Revisão feita/);
   for (const id of ids) {
     await openLesson(page, id);
     await playMoments(page, id);
     await challenges[id](page);
-    await page.waitForSelector('#challenge .x-done:not([hidden])');
-    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Logo depois, na estação/);
+    await page.waitForSelector('#challenge .practice-done:not([hidden])');
+    assert.match(await page.locator('.practice-moments .practice-challenge').textContent(), /Logo depois, na estação/);
     await page.screenshot({ path: join(shots, `chapter5-${id}-pt-BR.png`), fullPage: true });
   }
   for (const [index, [guess, moves]] of missionMoves.entries()) {
-    assert.equal(await page.locator('.x-mission [data-x-board="show"]').count(), 0, 'Show waits for the guess');
-    await page.click(`.x-mission [data-x-mission="${guess}"]`);
-    for (const move of moves) await page.click(`.x-mission [data-x-board="${move}"]`);
-    await page.click('.x-mission [data-x-board="show"]');
-    const said = await page.locator('.x-mission .x-step').textContent();
+    assert.equal(await page.locator('.practice-mission [data-practice-board="show"]').count(), 0, 'Show waits for the guess');
+    await page.click(`.practice-mission [data-practice-mission="${guess}"]`);
+    for (const move of moves) await page.click(`.practice-mission [data-practice-board="${move}"]`);
+    await page.click('.practice-mission [data-practice-board="show"]');
+    const said = await page.locator('.practice-mission .practice-step').textContent();
     assert.match(said, /Seu palpite: /, `mission step ${index + 1} keeps the guess in view`);
-    await page.click('.x-mission [data-x-board="next"]');
+    await page.click('.practice-mission [data-practice-board="next"]');
   }
-  const finished = await page.locator('.x-mission').textContent();
+  const finished = await page.locator('.practice-mission').textContent();
   assert.match(finished, /Missão cumprida/);
   assert.match(finished, /Caixa-Luz está completa/);
   assert.match(finished, /primeira letra do seu nome/, 'the free project comes after the closing');
@@ -139,15 +139,15 @@ test('the whole of chapter 5 can be played in Portuguese, from the opening to th
 
   // A grown-up opens the guide on the last lesson and confirms the letter.
   await page.click('#open-guide');
-  await page.click('#guide-content .x-guide [data-x-release]');
-  assert.match(await page.locator('#guide-content .x-release').textContent(), /✓/);
+  await page.click('#guide-content .practice-guide [data-practice-release]');
+  assert.match(await page.locator('#guide-content .practice-release').textContent(), /✓/);
   await page.click('#guide [aria-label="Fechar guia"], #guide [aria-label="Close guide"]');
-  await page.waitForFunction(() => document.querySelector('.x-mission [data-x-free] .x-done'));
+  await page.waitForFunction(() => document.querySelector('.practice-mission [data-practice-free] .practice-done'));
   const saved = await page.evaluate(name => JSON.parse(localStorage.getItem(name)), key);
   assert.deepEqual(saved.sort(), [...ids, 'mission-5', chapter5.review.name, chapter5.free.name].sort());
   await page.reload();
-  await page.waitForSelector('#lesson .x-practice');
-  assert.match(await page.locator('.x-mission [data-x-free]').textContent(), /✓/, 'the letter stays confirmed');
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.match(await page.locator('.practice-mission [data-practice-free]').textContent(), /✓/, 'the letter stays confirmed');
   assert.deepEqual(errors, []);
   await close();
 });
@@ -155,17 +155,17 @@ test('the whole of chapter 5 can be played in Portuguese, from the opening to th
 test('a child who already knows how to repeat orders may go straight to the square challenge', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#repeat`);
-  await page.waitForSelector('#lesson .x-practice');
-  assert.match(await page.locator('.x-practice .x-moment').textContent(), /já sabe fazer o computador repetir ordens/);
-  assert.equal(await page.locator('.x-practice [data-x-choice]').count(), 0, 'the moment waits for the answer');
-  await page.click('.x-practice [data-x-way="know"]');
-  assert.match(await page.locator('.x-practice .x-moment').textContent(), /mesmo assim/, 'Tico invites to the moments anyway');
-  await page.click('.x-practice [data-x-way="challenge"]');
-  await page.waitForSelector('.x-practice [data-x-restart]');
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.match(await page.locator('.practice-moments .practice-moment').textContent(), /já sabe fazer o computador repetir ordens/);
+  assert.equal(await page.locator('.practice-moments [data-practice-choice]').count(), 0, 'the moment waits for the answer');
+  await page.click('.practice-moments [data-practice-way="know"]');
+  assert.match(await page.locator('.practice-moments .practice-moment').textContent(), /mesmo assim/, 'Tico invites to the moments anyway');
+  await page.click('.practice-moments [data-practice-way="challenge"]');
+  await page.waitForSelector('.practice-moments [data-practice-restart]');
   await challenges.repeat(page);
-  await page.waitForSelector('#challenge .x-done:not([hidden])');
-  await page.click('.x-practice [data-x-restart]');
-  await page.waitForSelector('.x-practice [data-x-way="know"]');
+  await page.waitForSelector('#challenge .practice-done:not([hidden])');
+  await page.click('.practice-moments [data-practice-restart]');
+  await page.waitForSelector('.practice-moments [data-practice-way="know"]');
   assert.deepEqual(errors, []);
   await close();
 });
@@ -173,14 +173,14 @@ test('a child who already knows how to repeat orders may go straight to the squa
 test('a moment on the text desk waits for the program to run, and the result shows on Tico', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=en#turtle`);
-  await page.waitForSelector('#lesson .x-practice');
-  await page.click('.x-practice [data-x-choice="5"]');
+  await page.waitForSelector('#lesson .practice-moments');
+  await page.click('.practice-moments [data-practice-choice="5"]');
   await page.fill('section.lab textarea', 'FORWARD 3');
-  assert.equal(await page.locator('.x-practice [data-x-next]').count(), 0, 'typing is not running');
+  assert.equal(await page.locator('.practice-moments [data-practice-next]').count(), 0, 'typing is not running');
   await reset(page);
   await press(page, 'command');
-  await page.waitForSelector('.x-practice [data-x-next]');
-  const said = await page.locator('.x-practice .x-moment').textContent();
+  await page.waitForSelector('.practice-moments [data-practice-next]');
+  const said = await page.locator('.practice-moments .practice-moment').textContent();
   assert.match(said, /column 6/);
   assert.doesNotMatch(said, /\b(right|wrong|correct)\b/i);
   assert.deepEqual(errors, []);
@@ -193,14 +193,14 @@ test('the training buttons work on chapter 5 too', { skip: missing }, async () =
   await page.evaluate(([name, list]) => localStorage.setItem(name, JSON.stringify(list)), [key, ['turtle', 'mission-5', chapter5.review.name]]);
   await page.goto(`${server.url}?lang=pt-BR#turtle`);
   await page.reload();
-  await page.waitForSelector('#lesson .x-practice');
-  await page.click('.x-practice .x-challenge [data-x-redo]');
+  await page.waitForSelector('#lesson .practice-moments');
+  await page.click('.practice-moments .practice-challenge [data-practice-redo]');
   await typed(page, 'avance 3\ndireita 90\navance 1');
   await answer(page, '7,5');
-  await page.waitForSelector('#challenge .x-done:not([hidden])');
+  await page.waitForSelector('#challenge .practice-done:not([hidden])');
   await openLesson(page, 'capstone');
-  await page.click('.x-mission [data-x-board="redo"]');
-  assert.ok(await page.locator('.x-mission [data-x-mission]').count() > 0, 'the mission asks the first guess again');
+  await page.click('.practice-mission [data-practice-board="redo"]');
+  assert.ok(await page.locator('.practice-mission [data-practice-mission]').count() > 0, 'the mission asks the first guess again');
   const saved = await page.evaluate(name => JSON.parse(localStorage.getItem(name)), key);
   assert.deepEqual(saved.sort(), ['turtle', 'mission-5', chapter5.review.name].sort(), 'nothing done is taken back');
   assert.deepEqual(errors, []);

@@ -3,7 +3,7 @@ import { labs } from './labs.js';
 import { getLanguage, setLanguage, t } from './i18n.js';
 import { Board } from './board.js';
 import { mountWorkbench, parts } from './workbench.js';
-import { extendGuide, mountPractice, practiceWaits } from './expansion/practice.js';
+import { extendGuide, mountPractice, practiceWaits } from './practice.js';
 
 const trail = document.querySelector('#trail');
 const lesson = document.querySelector('#lesson');

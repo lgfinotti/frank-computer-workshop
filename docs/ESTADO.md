@@ -3,40 +3,16 @@
 Atualizado em 2026-12-13.
 
 ## Onde parou
-- Branch `claude/oficina-capitulo-1`: testes do original, portão no GitHub, documentação e o
-  capítulo 1 inteiro (momentos na cena, «Desafio cumprido», pontes, abertura, Missão de
-  bancada 1, fecho e trava opcional no Guia). Vai para a `main` por PR; juntar é do Leandro.
-- Branch `claude/oficina-capitulo-2`, feita em cima da do capítulo 1 (PR próprio, que aponta
-  para a branch do capítulo 1 enquanto ela não estiver na `main`): o capítulo 2 («Envie um
-  sinal»): revisão de abertura, momentos de «Bits», «Códigos» e «Encomendas», a quarta luz
-  dentro de «Bits», desafios, pontes, Missão de bancada 2 e fecho.
-- Branch `claude/oficina-capitulo-3`, feita em cima da do capítulo 2 (PR próprio, que aponta
-  para a branch do capítulo 2): o capítulo 3 («Guarde uma mensagem»): revisão de abertura,
-  momentos de «A bandeira fica no alto», «Armários» e «Quando a energia cai», desafios,
-  pontes, Missão de bancada 3 e fecho.
-- Branch `claude/oficina-capitulo-4`, feita em cima da do capítulo 3 (PR próprio, que aponta
-  para a branch do capítulo 3): o capítulo 4 («Acorde o computador»): revisão de abertura nas
-  quatro luzes, momentos de «O ritmo da máquina», «Oriente Tico», «O código da máquina»,
-  «Busque, entenda, faça», «Pule ou volte» e «Desenhe com bits», a lição-ponte «Ordens em
-  palavras» dentro de «Oriente Tico», a etapa «Atrás do zero» (números negativos) dentro de
-  «Pule ou volte», desafios, pontes, Missão de bancada 4 e fecho.
-- Branch `claude/oficina-treino`, feita em cima da do capítulo 4 (PR próprio, que aponta
-  para a branch do capítulo 4): treinar de novo qualquer etapa passada, com botões em cada
-  lição (escolha do Leandro, 13/12). «Recomeçar os momentos» aparece assim que um momento
-  ficou para trás; o desafio cumprido, o das partes depois da lição, a missão e a revisão da
-  Caixa-Luz ganham «Fazer de novo»; «Pule ou volte» ganha «Abrir «Atrás do zero»» depois do
-  desafio. Nada do que foi cumprido é desmarcado, e não há nota, ponto ou coleção.
-- Branch `claude/oficina-capitulo-5`, feita em cima da do treino (PR próprio, que aponta para
-  a branch do treino): o capítulo 5 («Desenhe o caminho de volta»): revisão de abertura no
-  quadradinho do Tico, momentos de «Digite o caminho», «Repita um padrão» e «Abra a máquina»,
-  desafios, pontes, Missão de bancada 5 (a Caixa-Luz fica completa), fecho e o projeto livre
-  21b. É o último capítulo do plano.
-- Branch `claude/oficina-revisao`, feita em cima da do capítulo 5 (PR próprio, que aponta
-  para a branch do capítulo 5): a revisão da equipe de pedagogia, roteiro e fidelidade ao
-  Akita, nos capítulos 1 a 5 (ver «Escolhas da revisão» abaixo e `DECISOES.md`).
-- Branch `claude/oficina-ux`, feita em cima da revisão (PR próprio, que aponta para a branch
-  da revisão): a revisão de UX para crianças e do código contra o jeito do Akita (ver
-  «Escolhas da revisão de UX» abaixo). Sete mudanças grandes esperam a decisão do Leandro.
+- Na `main` (juntados pelo Leandro, PRs 1 a 7): testes do original, portão no GitHub,
+  documentação, os capítulos 1 a 5 inteiros, o treino de qualquer etapa passada e a revisão
+  da equipe de pedagogia e roteiro.
+- Branch `claude/oficina-ux` (PR 8, aponta para a branch da revisão): os ajustes pequenos da
+  revisão de UX para crianças e do código contra o jeito do Akita.
+- Branch `claude/oficina-estrutura`, feita em cima da do PR 8 (PR próprio): a parte nova sai
+  da pasta à parte e entra na estrutura do Akita (decisão do Leandro, 13/12; ver
+  `DECISOES.md` e o mapa em `MUDANCAS_NO_ORIGINAL.md`). Só muda de lugar: o que a criança vê
+  é o mesmo, menos a palavra «Avançar» no botão da grade do Tico, que é a do Akita.
+- Próximo: as sete mudanças de UX aprovadas, já na estrutura nova.
 
 ## Escolhas da revisão de UX (para o Leandro conferir)
 - Os pareceres: `docs/revisao-ux-2026-12-13/` (código, interação, leitura e visual,
@@ -48,7 +24,7 @@ Atualizado em 2026-12-13.
   tocar, ● e ○ nas chaves da Caixa-Luz da missão, um traço entre os grupos de botões da
   missão, tábuas do Tico menores no celular, e o foco que caía em «Recomeçar» (achado 13).
 - No código: as três "espiadas" viraram chamadas do Akita (achado 14), o passo de fase da CPU
-  foi para o `Board` (achado 12), os ajudantes dos capítulos foram para `expansion/shapes.js`,
+  foi para o `Board` (achado 12), os ajudantes dos capítulos foram para o topo de `moments.js`,
   duas cores fora da paleta trocadas por cores do `styles.css` e comentários com nomes e datas
   encurtados. O leitor de programas do capítulo 5 continua próprio, agora com o nome
   `spelled`: o compilador do Akita desdobra o REPITA, e o desafio precisa ver o programa
@@ -156,8 +132,8 @@ Atualizado em 2026-12-13.
   no último momento.
 
 ## Escolhas do capítulo 1 (para o Leandro conferir)
-- Os textos novos ficam em pares [inglês, português] dentro de `expansion/`, como no
-  `lessons.js`, em vez de entrar na lista de traduções do Akita (`i18n.js` fica intacto).
+- As falas novas ficam em pares [inglês, português] em `moments.js`, como no `lessons.js`;
+  as palavras de botões e avisos entram na tabela do `i18n.js` do Akita.
 - Na primeira lição, os momentos usam as duas aberturas que o laboratório já tem
   (interruptor e bateria).
 - Palpite diferente do que a máquina mostrou: o momento volta uma vez, no fim da cena. É o
@@ -165,16 +141,19 @@ Atualizado em 2026-12-13.
 - A trava só vale depois de lição com desafio conferido. Por isso «Bits», a lição depois de
   «Regras», também espera o desafio de «Regras».
 - A missão de bancada usa uma Caixa-Luz própria, já com lâmpada e chaves, e não mexe na
-  bancada de verdade da criança.
+  bancada de verdade da criança (o Leandro aprovou levá-la para a bancada de verdade; vem
+  com as mudanças de UX).
 - As fotos das telas são para olhar; não se comparam pixel a pixel (ver `TESTES.md`).
-- O Guia e o estilo novo entram por `expansion/practice.js`, sem mexer no `index.html` nem no
-  Guia do Akita.
+- O Guia do Akita chama `extendGuide` de `practice.js`; o estilo novo fica no fim do
+  `styles.css`. O `index.html` é o do Akita.
 
 ## Aberto
 - Os testes do navegador só rodam no GitHub (ver `ACHADOS.md` 2).
 - Proteger a `main` (aceitar junção só com o portão verde) é ajuste do Leandro no GitHub.
 
 ## Onde fica cada coisa
-- Conteúdo novo: `expansion/` (`chapter1.js` a `chapter5.js` são os capítulos; `practice.js` desenha na página).
+- Conteúdo novo: `moments.js` (um bloco por capítulo), `rounds.js` (a lógica dos momentos),
+  `practice.js`, `practice-ui.js` e `practice-boards.js` (desenham na página), palavras no
+  `i18n.js` e estilo no fim do `styles.css`.
 - Testes: `tests/` (ver `TESTES.md`).
 - Regras: `AGENTS.md` (e `CLAUDE.md`, que aponta para ele).

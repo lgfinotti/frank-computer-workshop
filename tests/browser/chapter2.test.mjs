@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { root, site } from '../helpers/paths.mjs';
 import { serve, openBrowser, freshPage, viewports, browserMissing } from '../helpers/browser.mjs';
 
-const { chapter2 } = await import(site('expansion/chapter2.js'));
+const { chapter2 } = await import(site('moments.js'));
 const missing = await browserMissing();
 const shots = join(root, 'tests', 'artifacts', 'screens');
 const ids = Object.keys(chapter2.lessons);
@@ -59,12 +59,12 @@ function parcelsDriver(page) {
 async function openLesson(page, id) {
   const same = await page.evaluate(target => {
     if (location.hash === '#' + target) return true;
-    for (const old of document.querySelectorAll('#lesson .x-practice, #lesson .x-locked')) old.dataset.old = '';
+    for (const old of document.querySelectorAll('#lesson .practice-moments, #lesson .practice-locked')) old.dataset.old = '';
     location.hash = target;
     return false;
   }, id);
-  await page.waitForSelector(same ? '#lesson .x-practice, #lesson .x-locked'
-    : '#lesson .x-practice:not([data-old]), #lesson .x-locked:not([data-old])');
+  await page.waitForSelector(same ? '#lesson .practice-moments, #lesson .practice-locked'
+    : '#lesson .practice-moments:not([data-old]), #lesson .practice-locked:not([data-old])');
 }
 
 // Each moment: the guess, then what to do on the lab. The answers come from Akita's labs.
@@ -79,16 +79,16 @@ const moments = {
     ['11', lab => lab.set('1011')], ['15']]
 };
 
-async function playMoments(page, id, lab, scope = '.x-practice') {
+async function playMoments(page, id, lab, scope = '.practice-moments') {
   for (const [guess, act] of moments[id]) {
-    await page.click(`${scope} [data-x-choice="${guess}"]`);
+    await page.click(`${scope} [data-practice-choice="${guess}"]`);
     if (act) await act(lab);
-    await page.waitForSelector(`${scope} [data-x-next]`);
-    const said = await page.locator(`${scope} .x-moment`).textContent();
+    await page.waitForSelector(`${scope} [data-practice-next]`);
+    const said = await page.locator(`${scope} .practice-moment`).textContent();
     assert.ok(!said.includes('That one comes back later') && !said.includes('Essa volta'), `${id}: every guess matched`);
-    await page.click(`${scope} [data-x-next]`);
+    await page.click(`${scope} [data-practice-next]`);
   }
-  await page.waitForSelector(`${scope} [data-x-restart]`);
+  await page.waitForSelector(`${scope} [data-practice-restart]`);
 }
 
 // Nori's four lights, after the “Bits” challenge: buttons worth 8, 4, 2 and 1.
@@ -98,7 +98,7 @@ function fourLightsDriver(page) {
     async set(pattern) {
       for (const [index, bit] of [...pattern].map(Number).entries()) {
         if (now[index] === bit) continue;
-        await page.click(`.x-extra [data-x-light="${index}"]`);
+        await page.click(`.practice-extra [data-practice-light="${index}"]`);
         now[index] = bit;
       }
     }
@@ -106,25 +106,25 @@ function fourLightsDriver(page) {
 }
 
 async function playFourthLight(page) {
-  await page.waitForSelector('.x-extra:not([hidden])');
+  await page.waitForSelector('.practice-extra:not([hidden])');
   const lights = fourLightsDriver(page);
-  await playMoments(page, 'fourth', lights, '.x-extra');
-  for (let turn = 0; turn < 5 && !(await page.locator('.x-extra .x-challenge .x-done').count()); turn++) {
-    const target = Number(await page.locator('.x-extra [data-x-target]').getAttribute('data-x-target'));
+  await playMoments(page, 'fourth', lights, '.practice-extra');
+  for (let turn = 0; turn < 5 && !(await page.locator('.practice-extra .practice-challenge .practice-done').count()); turn++) {
+    const target = Number(await page.locator('.practice-extra [data-practice-target]').getAttribute('data-practice-target'));
     await lights.set(target.toString(2).padStart(4, '0'));
   }
-  assert.match(await page.locator('.x-extra .x-challenge').textContent(), /Desafio cumprido.*venha ao cais/s);
-  assert.equal(await page.locator('.x-extra .x-challenge a[href="#codes"]').count(), 1);
+  assert.match(await page.locator('.practice-extra .practice-challenge').textContent(), /Desafio cumprido.*venha ao cais/s);
+  assert.equal(await page.locator('.practice-extra .practice-challenge a[href="#codes"]').count(), 1);
 }
 
 const binary = number => number.toString(2).padStart(3, '0');
-const done = page => page.locator('#challenge .x-done:not([hidden])').count();
+const done = page => page.locator('#challenge .practice-done:not([hidden])').count();
 
 const challenges = {
   // 5, then 7, then each number Tico asks for, read from the page as the child would.
   async bits(page, lab) {
     for (let turn = 0; turn < 10 && !(await done(page)); turn++) {
-      const target = await page.locator('.x-practice .x-challenge [data-x-target]').getAttribute('data-x-target');
+      const target = await page.locator('.practice-moments .practice-challenge [data-practice-target]').getAttribute('data-practice-target');
       if (target === '') { await lab.set(binary(5)); await lab.set(binary(7)); }
       else await lab.set(binary(Number(target)));
     }
@@ -135,16 +135,16 @@ const challenges = {
 
 async function doChallenge(page, id, lab) {
   const answer = await challenges[id](page, lab);
-  if (answer) await page.click(`.x-practice [data-x-challenge="${answer}"]`);
-  await page.waitForSelector('#challenge .x-done:not([hidden])');
+  if (answer) await page.click(`.practice-moments [data-practice-challenge="${answer}"]`);
+  await page.waitForSelector('#challenge .practice-done:not([hidden])');
 }
 
 async function playBoard(page, section, moves, counter) {
   for (const [index, list] of moves.entries()) {
-    for (const move of list) await page.click(`${section} [data-x-board="${move}"]`);
-    await page.click(`${section} [data-x-board="show"]`);
+    for (const move of list) await page.click(`${section} [data-practice-board="${move}"]`);
+    await page.click(`${section} [data-practice-board="show"]`);
     if (index < moves.length - 1) {
-      assert.match(await page.locator(`${section} .x-count`).textContent(), new RegExp(`${counter} ${index + 2} de ${moves.length}`));
+      assert.match(await page.locator(`${section} .practice-count`).textContent(), new RegExp(`${counter} ${index + 2} de ${moves.length}`));
     }
   }
 }
@@ -157,27 +157,27 @@ const missionMoves = [['power'], ['a', 'c'], ['c', 'b'], ['c'], ['a'], ['c']];
 test('the whole of chapter 2 can be played in Portuguese, from the opening to the closing', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=pt-BR#bits`);
-  await page.waitForSelector('#lesson .x-practice');
-  assert.match(await page.locator('.x-scene').textContent(), /Ele não me ouve mais.*Revisão de abertura/s);
-  await playBoard(page, '.x-review', reviewMoves, 'Revisão');
-  assert.match(await page.locator('.x-review').textContent(), /Revisão feita/);
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.match(await page.locator('.practice-scene').textContent(), /Ele não me ouve mais.*Revisão de abertura/s);
+  await playBoard(page, '.practice-review', reviewMoves, 'Revisão');
+  assert.match(await page.locator('.practice-review').textContent(), /Revisão feita/);
   for (const id of ids) {
     await openLesson(page, id);
     const lab = id === 'adder' ? parcelsDriver(page) : lightsDriver(page);
     await playMoments(page, id, lab);
     await doChallenge(page, id, lab);
-    assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Logo depois, na estação/);
+    assert.match(await page.locator('.practice-moments .practice-challenge').textContent(), /Logo depois, na estação/);
     if (id === 'bits') await playFourthLight(page);
     await page.screenshot({ path: join(shots, `chapter2-${id}-pt-BR.png`), fullPage: true });
   }
-  await playBoard(page, '.x-mission', missionMoves, 'Missão');
-  assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida.*Chegou tudo certinho/s);
+  await playBoard(page, '.practice-mission', missionMoves, 'Missão');
+  assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida.*Chegou tudo certinho/s);
   await page.screenshot({ path: join(shots, 'chapter2-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
   assert.deepEqual(saved.sort(), [...ids, 'fourth-light', 'mission-2', 'review-2'].sort());
   await page.reload();
-  await page.waitForSelector('#lesson .x-practice');
-  assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida/);
+  await page.waitForSelector('#lesson .practice-moments');
+  assert.match(await page.locator('.practice-mission').textContent(), /Missão cumprida/);
   assert.deepEqual(errors, []);
   await close();
 });
@@ -185,12 +185,12 @@ test('the whole of chapter 2 can be played in Portuguese, from the opening to th
 test('a moment shows the number the lights make, and a missed guess comes back once', { skip: missing }, async () => {
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=en#bits`);
-  await page.waitForSelector('#lesson .x-practice');
-  await page.click('.x-practice [data-x-choice="3"]');
-  assert.match(await page.locator('.x-task').textContent(), /Light the 4 and the 2/);
+  await page.waitForSelector('#lesson .practice-moments');
+  await page.click('.practice-moments [data-practice-choice="3"]');
+  assert.match(await page.locator('.practice-task').textContent(), /Light the 4 and the 2/);
   await lightsDriver(page).set('110');
-  await page.waitForSelector('.x-practice [data-x-next]');
-  const said = await page.locator('.x-practice .x-moment').textContent();
+  await page.waitForSelector('.practice-moments [data-practice-next]');
+  const said = await page.locator('.practice-moments .practice-moment').textContent();
   assert.match(said, /The lit lights add up to 6\..*Add the values of the lights/s);
   assert.doesNotMatch(said, /\b(right|wrong|correct)\b/i);
   assert.match(said, /That one comes back later/);
