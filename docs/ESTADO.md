@@ -3,7 +3,8 @@
 Atualizado em 2026-12-13.
 
 ## Onde parou
-- Na `main` (juntados pelo Leandro, PRs 1 a 7): testes do original, portão no GitHub,
+- Nada foi juntado na `main` ainda (conferido em 13/12, 15h20). Os PRs 1 a 11 estão abertos,
+  um em cima do outro. Os PRs 1 a 7 trazem os testes do original, o portão no GitHub, a
   documentação, os capítulos 1 a 5 inteiros, o treino de qualquer etapa passada e a revisão
   da equipe de pedagogia e roteiro.
 - Branch `claude/oficina-ux` (PR 8, aponta para a branch da revisão): os ajustes pequenos da
