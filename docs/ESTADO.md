@@ -3,8 +3,9 @@
 Atualizado em 2026-12-13.
 
 ## Onde parou
-- Nada foi juntado na `main` ainda (conferido em 13/12, 15h20). Os PRs 1 a 11 estão abertos,
-  um em cima do outro. Os PRs 1 a 7 trazem os testes do original, o portão no GitHub, a
+- Nada foi juntado na `main` ainda (conferido em 13/12, 15h50). Os PRs 1 a 11 estão abertos,
+  um em cima do outro. O PR 12 leva tudo de uma vez para a `main` (a branch `claude/oficina-som`
+  já contém os PRs 1 a 11): juntar só o 12, com "Create a merge commit", e fechar os outros. Os PRs 1 a 7 trazem os testes do original, o portão no GitHub, a
   documentação, os capítulos 1 a 5 inteiros, o treino de qualquer etapa passada e a revisão
   da equipe de pedagogia e roteiro.
 - Branch `claude/oficina-ux` (PR 8, aponta para a branch da revisão): os ajustes pequenos da
@@ -19,6 +20,8 @@ Atualizado em 2026-12-13.
 - Branch `claude/oficina-som`, feita em cima da do PR 10 (PR próprio): som na oficina
   (pedido do Leandro, 13/12; pesquisa e escolhas em `DECISOES.md`). Clique do relé, campainha
   e tique do relógio, e um botão de som no topo.
+- Branch `claude/oficina-publicar`: publica as duas versões no GitHub Pages, a com prática na
+  raiz e a original do Akita em `/original/` (ver `PUBLICACAO.md`).
 - Próximo: o que o Leandro pedir.
 
 ## Escolhas da revisão de UX (para o Leandro conferir)
@@ -155,6 +158,7 @@ Atualizado em 2026-12-13.
 
 ## Aberto
 - Os testes do navegador só rodam no GitHub (ver `ACHADOS.md` 2).
+- Ligar o Pages (Settings → Pages → Source: GitHub Actions), depois de juntar o PR 12.
 - Proteger a `main` (aceitar junção só com o portão verde) é ajuste do Leandro no GitHub.
 
 ## Onde fica cada coisa

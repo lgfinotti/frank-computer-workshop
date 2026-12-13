@@ -1,0 +1,41 @@
+# Publishes two versions of the site from main (see docs/PUBLICACAO.md):
+#   /          this copy, with the practice moments and sounds
+#   /original/ Akita's site as it was at commit d5f5f20, untouched
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the original commit must be here
+      - name: Montar as duas versões
+        run: |
+          mkdir -p _site/original
+          git archive HEAD | tar -x -C _site --exclude=tests --exclude=docs --exclude=.github --exclude='*.md'
+          git archive d5f5f20b44afd8a88d78cf8d7cd926d606fb51eb | tar -x -C _site/original --exclude=README.md
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
