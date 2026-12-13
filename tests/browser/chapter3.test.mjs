@@ -86,12 +86,13 @@ async function doChallenge(page, id, lab) {
   await page.waitForSelector('#challenge .x-done:not([hidden])');
 }
 
-async function playBoard(page, section, moves, counter) {
+// Plays the moves from step `from` on; `total` is the whole number of steps.
+async function playBoard(page, section, moves, counter, from = 0, total = moves.length) {
   for (const [index, list] of moves.entries()) {
     for (const move of list) await page.click(`${section} [data-x-board="${move}"]`);
     await page.click(`${section} [data-x-board="show"]`);
-    if (index < moves.length - 1) {
-      assert.match(await page.locator(`${section} .x-count`).textContent(), new RegExp(`${counter} ${index + 2} de ${moves.length}`));
+    if (from + index < total - 1) {
+      assert.match(await page.locator(`${section} .x-count`).textContent(), new RegExp(`${counter} ${from + index + 2} de ${total}`));
     }
   }
 }
@@ -116,9 +117,9 @@ test('the whole of chapter 3 can be played in Portuguese, from the opening to th
     assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
     await page.screenshot({ path: join(shots, `chapter3-${id}-pt-BR.png`), fullPage: true });
   }
-  await playBoard(page, '.x-mission', missionMoves.slice(0, 2), 'Missão');
+  await playBoard(page, '.x-mission', missionMoves.slice(0, 2), 'Missão', 0, missionMoves.length);
   assert.match(await page.locator('.x-mission .x-board').textContent(), /RAM de trabalho: 5/);
-  await playBoard(page, '.x-mission', missionMoves.slice(2), 'Missão');
+  await playBoard(page, '.x-mission', missionMoves.slice(2), 'Missão', 2, missionMoves.length);
   assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida.*voltou da memória flash/s);
   await page.screenshot({ path: join(shots, 'chapter3-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
