@@ -44,8 +44,10 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   quatro luzes (`review.board: 'lights'`), um desafio cuja resposta depende do caso
   (`answer` como função) e que pede mais de um caso (`again`), a CPU na Caixa-Luz pequena
   (`controls: [..., 'cpu']`) e passos de missão que pedem o palpite antes (`predict`). E as
-  tábuas do Tico (`board: 'path'`, com `planks`, e um `start` por momento e no desafio), na
-  etapa «Atrás do zero».
+  tábuas do Tico (`board: 'path'`, com `planks` e um `start` por momento), na etapa «Atrás do
+  zero», que é um desvio (`detour` da lição, com `back` como fala de volta): um momento com
+  `fork` primeiro pergunta o caminho (`Scene.take`; um `invite` faz uma segunda pergunta
+  depois de uma das respostas), e os caminhos de `opens` abrem o desvio.
 
 ## Testes e portão
 - O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).

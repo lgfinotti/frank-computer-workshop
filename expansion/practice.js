@@ -63,8 +63,9 @@ function blockedBy(entry) {
   return store.isDone(previous.id) ? null : previous;
 }
 
-// One moment of a scene: the question, the guess, then what the lab showed.
-function showMoment(moment, scene, data) {
+// One moment of a scene: the question, the guess, then what the lab showed. `wait` is what
+// the speaker says while Tico's planks (chapter 4's detour) are open below.
+function showMoment(moment, scene, data, wait = null) {
   const speaker = data.speaker;
   if (scene.finished) {
     moment.innerHTML = speech(speaker, say(ui.allDone)) +
@@ -74,7 +75,13 @@ function showMoment(moment, scene, data) {
   const { round } = scene;
   const count = `<p class="x-count">${say(ui.roundOf, { now: Math.min(scene.position + 1, scene.queue.length), total: scene.queue.length })}</p>`;
   const guessed = scene.guess && say(ui.guessed, { choice: pick(scene.choices.find(option => option.id === scene.guess).text) });
-  if (scene.phase === 'ask') {
+  if (scene.forking) {
+    const { fork } = round;
+    moment.innerHTML = count + (scene.inviting ? story(fork.invite.lines) + buttons('way', fork.invite.choices)
+      : story(fork.lines) + speech(speaker, '<strong>' + say(fork.ask) + '</strong>') + buttons('way', fork.choices));
+  } else if (scene.phase === 'ask' && wait) {
+    moment.innerHTML = count + speech(speaker, say(wait));
+  } else if (scene.phase === 'ask') {
     moment.innerHTML = count + speech(speaker, say(round.say) + ' <strong>' + say(round.ask) + '</strong>') +
       `<p class="x-label">${say(ui.yourGuess)}</p>` + buttons('choice', scene.choices);
   } else if (scene.phase === 'test') {
@@ -88,7 +95,7 @@ function showMoment(moment, scene, data) {
     moment.innerHTML = count + `<p class="x-guess">${guessed}</p>` +
       speech(speaker, say(reactions[speaker][match ? 'match' : 'differ']) + ' ' + shown + extra) +
       (again ? `<p class="x-count">${say(ui.again)}</p>` : '') +
-      `<button type="button" class="button button-primary" data-x-next>${say(ui.next)}</button>`;
+      (wait ? speech(speaker, say(wait)) : `<button type="button" class="button button-primary" data-x-next>${say(ui.next)}</button>`);
   }
 }
 
@@ -132,8 +139,20 @@ export function mountPractice(lesson, challengeAside, entry) {
     `<p class="x-done" data-expansion hidden>✓ ${say(ui.done)}</p>`);
   const asideDone = challengeAside.querySelector('.x-done');
 
-  const drawMoment = () => showMoment(moment, scene, data);
   const extraPart = data.extra ? mountExtra(lab, data.extra, { entry, chapter }) : null;
+  const detour = data.detour ? mountExtra(lab, data.detour, { onChange: () => drawMoment() }) : null;
+
+  // Tico's planks open at the fork: before the guess for “Not yet” or “Let's walk the planks”,
+  // after a missed guess for “Straight to the count”. The moment waits until they are done.
+  function detourWait() {
+    const fork = scene.round?.fork;
+    if (!fork || !detour || !scene.way || scene.forking) return null;
+    const opened = fork.opens.includes(scene.way);
+    if (!(opened ? scene.phase === 'ask' : scene.phase === 'seen' && !scene.result.match)) return null;
+    detour.show();
+    return detour.finished() ? null : opened ? fork.wait : fork.help;
+  }
+  const drawMoment = () => showMoment(moment, scene, data, detourWait());
 
   function drawChallenge() {
     asideDone.hidden = !challenge.done;
@@ -168,6 +187,13 @@ export function mountPractice(lesson, challengeAside, entry) {
     const button = event.target.closest('button');
     if (!button) return;
     if (button.dataset.xChoice) scene.choose(button.dataset.xChoice, state);
+    else if (button.dataset.xWay) {
+      scene.take(button.dataset.xWay);
+      drawMoment();
+      if (detourWait()) detour.focus();
+      else (moment.querySelector('button') ?? moment).focus({ preventScroll: true });
+      return;
+    }
     else if ('xNext' in button.dataset) scene.next();
     else if ('xRestart' in button.dataset) scene.restart();
     else if (button.dataset.xChallenge) {
@@ -221,9 +247,10 @@ function showPrompt(challenge, speaker) {
 // A part with its own small board: chapter 2's fourth light (the plan's lesson 7b, kept
 // inside “Bits”) and chapter 4's opening review on the same four lights, or chapter 4's
 // orders in words (the plan's lesson 14b, kept inside “Give Tico directions”), a small
-// machine of Akita's (machine.js) that runs orders one at a time. A part after a lesson
-// shows once the lesson's challenge is done; a review is open from the start.
-function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'afterend', open = false } = {}) {
+// machine of Akita's (machine.js) that runs orders one at a time, or Tico's planks in “Skip or
+// go back”. A part after a lesson shows once the lesson's challenge is done; a review is open
+// from the start; a detour (the planks) opens when the lesson's moment asks for it.
+function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'afterend', open = false, onChange = null } = {}) {
   const id = spec.name;
   const part = remember(extras, id, () => ({
     scene: new Scene(spec), challenge: spec.challenge ? new Challenge(spec.challenge, store.isDone(id)) : null,
@@ -260,7 +287,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   // Tico's planks: each moment starts him on its own plank, the challenge on its own.
   function loadPlanks() {
     const key = scene.finished ? 'challenge' : String(scene.position);
-    const start = scene.finished ? spec.challenge.start : scene.round.start;
+    const start = scene.finished ? spec.challenge?.start : scene.round.start;
     if (part.key === key || (start === undefined && part.position !== null)) return;
     part.key = key;
     part.start = part.position = start ?? spec.rounds[0].start;
@@ -330,7 +357,8 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     showMoment(moment, scene, spec);
     if (!challenge) {
       if (scene.finished && !store.isDone(id)) store.complete(id);
-      challengeBox.innerHTML = scene.finished ? `<p class="x-done">✓ ${say(ui.reviewDone)}</p>` : '';
+      // A detour (chapter 4's planks) ends with its way back to the lesson.
+      challengeBox.innerHTML = !scene.finished ? '' : spec.back ? story(spec.back) : `<p class="x-done">✓ ${say(ui.reviewDone)}</p>`;
     } else if (challenge.done) {
       challengeBox.innerHTML = `<p class="x-done">✓ ${say(ui.done)}</p>
         <p class="eyebrow">${say(ui.bridge)}</p>${story(spec.bridge)}${entry ? nextLink(entry, chapter) : ''}`;
@@ -368,9 +396,14 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
       : changes ? board.querySelector('[data-x-run]:not([disabled])') ?? board.querySelector('[data-x-again]')
         : xChallenge ? challengeBox.querySelector('.x-done, button') : moment.querySelector('button');
     (again ?? moment).focus({ preventScroll: true });
+    onChange?.();
   });
   draw();
-  return { show() { section.hidden = false; } };
+  return {
+    show() { section.hidden = false; },
+    finished: () => scene.finished,
+    focus() { (section.querySelector('button:not([disabled])') ?? moment).focus({ preventScroll: true }); }
+  };
 }
 
 // A small Glowbox with the parts the chapter fitted, using Akita's Board for the lamp and
@@ -490,11 +523,12 @@ function extendGuide(content) {
   if (!content || content.querySelector('.x-guide')) return;
   const id = location.hash.slice(1);
   const data = chapterOf(id)?.lessons[id];
+  const part = data?.extra ?? data?.detour;
   content.insertAdjacentHTML('beforeend', `<section class="x-guide" data-expansion>
     ${data ? `<h4>${say(ui.guideRounds)}</h4><p>${say(data.guide)}</p>
       <h4>${say(ui.guideCheck)}</h4><p>${say(data.challenge.checks)}</p>` : ''}
-    ${data?.extra ? `<h4>${say(data.extra.title)}</h4><p>${say(data.extra.guide)}</p>
-      <p>${say(data.extra.challenge.checks)}</p>` : ''}
+    ${part ? `<h4>${say(part.title)}</h4><p>${say(part.guide)}</p>
+      ${part.challenge ? `<p>${say(part.challenge.checks)}</p>` : ''}` : ''}
     <h4>${say(ui.lockTitle)}</h4>
     <label class="x-lock"><input type="checkbox"${store.locked ? ' checked' : ''}> ${say(ui.lockLabel)}</label>
     <p>${say(ui.lockNote)}</p></section>`);

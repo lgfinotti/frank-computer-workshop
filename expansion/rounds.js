@@ -16,6 +16,7 @@ export class Scene {
     this.guess = null;
     this.result = null;
     this.seen = null;
+    this.ways = new Map();
   }
 
   get index() { return this.queue[this.position]; }
@@ -26,9 +27,26 @@ export class Scene {
   // A lab moment may read the lab its own way (chapter 2 reads numbers, patterns and messages).
   read(state) { return (this.round.read ?? this.lesson.answer)(state); }
 
+  // A moment with a `fork` first asks which way the child goes (chapter 4: “Do you know what a
+  // number with a dash in front is?”). Nothing is right or wrong there. A fork's `invite`
+  // follows one answer with a second question (“Walk the planks anyway?”). The way stays for
+  // that moment until the scene starts again.
+  get way() { return this.ways.get(this.index) ?? null; }
+  get inviting() { const { invite } = this.round?.fork ?? {}; return Boolean(invite) && this.way === invite.on; }
+  get forking() {
+    return Boolean(this.round?.fork) && this.phase === 'ask' && (!this.ways.has(this.index) || this.inviting);
+  }
+
+  take(id) {
+    if (!this.forking) return;
+    const { fork } = this.round;
+    const options = this.inviting ? fork.invite.choices : fork.choices;
+    if (options.some(option => option.id === id)) this.ways.set(this.index, id);
+  }
+
   // The child picks a guess. A talk moment answers at once; a lab moment waits for the lab.
   choose(id, state) {
-    if (this.finished || this.phase !== 'ask' || !this.choices.some(option => option.id === id)) return;
+    if (this.finished || this.phase !== 'ask' || this.forking || !this.choices.some(option => option.id === id)) return;
     this.guess = id;
     if (!this.inLab) return this.settle(this.round.answer);
     this.phase = 'test';

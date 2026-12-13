@@ -1,6 +1,7 @@
 // Chapter 4 in the browser, the way a child plays it: the opening review on four lights, the
 // moments on the clock, the route, the codebook and the CPU, “Orders in words”, the challenges,
-// the bridges and mission 4 with the Glowbox's CPU, each step guessed before it is shown.
+// the bridges and mission 4 with the Glowbox's CPU, each step guessed before it is shown;
+// at ADD −1 the child says “Not yet” and walks Tico's planks first.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
@@ -14,7 +15,7 @@ const shots = join(root, 'tests', 'artifacts', 'screens');
 const ids = Object.keys(chapter4.lessons);
 const extra = chapter4.lessons.route.extra;
 const orders = `[data-x-part="${extra.name}"]`;
-const behind = chapter4.lessons.branch.extra;
+const behind = chapter4.lessons.branch.detour;
 const planks = `[data-x-part="${behind.name}"]`;
 const review = `[data-x-part="${chapter4.review.name}"]`;
 let server;
@@ -75,7 +76,7 @@ const moments = {
   cpu: [['no', page => presses(page, ['reset', 'phase'])], ['no', page => presses(page, ['phase'])], ['2', page => presses(page, ['phase'])],
     ['5', page => presses(page, ['step'])]],
   branch: [['2', page => presses(page, ['reset', 'step', 'step'])], ['1', page => presses(page, steps(3))],
-    ['2', page => presses(page, ['reset', ...steps(4)])], ['5', page => presses(page, steps(10))], [chapter4.lessons.branch.rounds[4].answer]],
+    ['2', page => presses(page, ['reset', ...steps(4)]), page => playBehindZero(page)], ['5', page => presses(page, steps(10))], [chapter4.lessons.branch.rounds[4].answer]],
   pixels: [['101', page => presses(page, ['reset', ...steps(3)])], ['110', page => presses(page, ['operand', ...steps(3)])],
     ['no', page => presses(page, ['operand', ...steps(2)])], ['011'], ['111']],
   // “Orders in words”: how many times to carry out the next order on the copy's small machine.
@@ -96,7 +97,8 @@ async function lights(page, pattern) {
 }
 
 async function playMoments(page, id, lab, scope = '.x-practice') {
-  for (const [guess, act] of moments[id]) {
+  for (const [guess, act, first] of moments[id]) {
+    if (first) await first(page);
     await page.click(`${scope} [data-x-choice="${guess}"]`);
     if (act) await act(page, lab);
     await page.waitForSelector(`${scope} [data-x-next]`);
@@ -135,17 +137,19 @@ async function playOrders(page) {
   assert.equal(await page.locator(`${orders} .x-challenge a[href="#instructions"]`).count(), 1);
 }
 
-// “Behind zero” opens under “Skip or go back” once its challenge is done.
+// At ADD −1 Lumi and Tico find adding with a minus sign strange; the child says “Not yet”,
+// walks Tico's planks, and the count goes on above.
 async function playBehindZero(page) {
+  assert.match(await page.locator('.x-practice .x-moment').textContent(), /Somar não deixa o número maior/);
+  assert.equal(await page.locator(`${planks}:not([hidden])`).count(), 0, 'the planks wait for the answer');
+  await page.click('.x-practice [data-x-way="new"]');
   await page.waitForSelector(`${planks}:not([hidden])`);
   assert.match(await page.locator(`${planks} .x-signal`).textContent(), /O Tico está no 2/);
+  assert.match(await page.locator('.x-practice .x-moment').textContent(), /tábuas do cais/);
+  assert.equal(await page.locator('.x-practice [data-x-choice]').count(), 0, 'the count waits for the planks');
   await playMoments(page, 'behind', null, planks);
-  for (let i = 0; i < 5; i++) await page.click(`${planks} [data-x-step="back"]`);
-  assert.match(await page.locator(`${planks} .x-signal`).textContent(), /O Tico está no −3/);
-  assert.equal(await page.locator(`${planks} [data-x-step="back"]`).isDisabled(), true, 'the steps wait for the answer');
-  await page.click(`${planks} .x-challenge [data-x-challenge="5"]`);
-  assert.match(await page.locator(`${planks} .x-challenge`).textContent(), /Desafio cumprido.*quadradinhos de luz/s);
-  assert.equal(await page.locator(`${planks} .x-challenge a[href="#pixels"]`).count(), 1);
+  assert.match(await page.locator(`${planks} .x-challenge`).textContent(), /Voltemos à contagem/);
+  await page.waitForSelector('.x-practice [data-x-choice="2"]');
 }
 
 // Mission 4: the guess first, then the buttons on the Glowbox, then Show.
@@ -167,7 +171,6 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
     await page.waitForSelector('#challenge .x-done:not([hidden])');
     assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
     if (id === 'route') await playOrders(page);
-    if (id === 'branch') await playBehindZero(page);
     await page.screenshot({ path: join(shots, `chapter4-${id}-pt-BR.png`), fullPage: true });
   }
   for (const [index, [guess, moves]] of missionMoves.entries()) {
@@ -202,6 +205,30 @@ test('a codebook moment waits for Send: turning bits alone does not answer it', 
   await presses(page, ['send']);
   await page.waitForSelector('.x-practice [data-x-next]');
   assert.doesNotMatch(await page.locator('.x-practice .x-moment').textContent(), /\b(right|wrong|correct)\b/i);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('a child who knows −1 may go straight to the count, and the planks help after a miss', { skip: missing }, async () => {
+  const { page, errors, close } = await freshPage(browser);
+  await page.goto(`${server.url}?lang=pt-BR#branch`);
+  await page.waitForSelector('#lesson .x-practice');
+  for (const [guess, act] of moments.branch.slice(0, 2)) {
+    await page.click(`.x-practice [data-x-choice="${guess}"]`);
+    await act(page);
+    await page.click('.x-practice [data-x-next]');
+  }
+  await page.click('.x-practice [data-x-way="know"]');
+  assert.match(await page.locator('.x-practice .x-moment').textContent(), /mesmo assim/, 'Tico invites to the planks anyway');
+  await page.click('.x-practice [data-x-way="count"]');
+  assert.equal(await page.locator(`${planks}:not([hidden])`).count(), 0, '“Direto para a contagem” goes straight on');
+  await page.click('.x-practice [data-x-choice="4"]');
+  await presses(page, ['reset', ...steps(4)]);
+  await page.waitForSelector(`${planks}:not([hidden])`);
+  assert.match(await page.locator('.x-practice .x-moment').textContent(), /tábuas aqui embaixo ajudam/);
+  assert.equal(await page.locator('.x-practice [data-x-next]').count(), 0, 'the count waits for the planks');
+  await playMoments(page, 'behind', null, planks);
+  await page.waitForSelector('.x-practice [data-x-next]');
   assert.deepEqual(errors, []);
   await close();
 });

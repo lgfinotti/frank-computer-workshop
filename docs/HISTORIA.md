@@ -78,9 +78,12 @@ Só o que acontece entre as cenas que já existem.
   decodificação e execução (depois de ver as fases), salto (depois de o endereço voltar),
   números negativos (depois de o Tico passar do zero nas tábuas e de lembrar do termômetro
   numa noite fria), pixel (depois de a janela acender).
-- «Atrás do zero»: a contagem de «Pule ou volte» para no zero; o Tico pergunta o que acontece
-  se continuar andando para trás. As tábuas do cais (o cais é do Akita) ganham números de −5
-  a 5. A trilha é do Tico, não da máquina.
+- «Atrás do zero»: na contagem de «Pule ou volte», a Lumi vê SOMAR −1 e estranha ("Ué! Somar
+  não deixa o número maior?"); o Tico pergunta se o −1 é igual ao 1. Quem ainda não sabe o que
+  é esse número, ou quem sabe e aceita o convite do Tico, anda com ele nas tábuas do cais (o cais é do Akita), de −5 a 5, e volta à contagem ("Então SOMAR −1
+  é um passo para trás, até depois do zero"). A trilha é do Tico, não da máquina. A ponte
+  para «Desenhe com bits» é a de antes: "A contagem acabou. Como a estação mostra um
+  número?".
 - Missão de bancada 4: a Caixa-Luz pega o 4 da RAM e, fase por fase, mostra 5 na janela. A
   criança diz antes o que vai aparecer.
 - Fecho: a Caixa-Luz pensou sozinha, e a Nori quer que o número diga ao Tico quanto andar

@@ -16,7 +16,7 @@ const chapter = lessons.find(item => item.id === 'clock').chapter;
 const ids = lessons.filter(item => item.chapter === chapter).map(item => item.id);
 const words = text => text.trim().split(/\s+/).length;
 const extra = chapter4.lessons.route.extra;
-const behind = chapter4.lessons.branch.extra;
+const behind = chapter4.lessons.branch.detour;
 
 function pairs(value, path = '', found = []) {
   if (Array.isArray(value) && value.length === 2 && value.every(item => typeof item === 'string')) found.push([path, value]);
@@ -175,6 +175,8 @@ function playScene(id) {
   const seen = [];
   const labRounds = lesson.rounds.filter(item => item.when);
   while (!scene.finished) {
+    // At the fork of “Skip or go back” the child knows −1 and goes straight to the count.
+    while (scene.forking) scene.take(scene.inviting ? 'count' : 'know');
     const round = scene.round;
     if (!round.when) scene.choose(round.answer);
     else {
@@ -537,22 +539,76 @@ test('“Behind zero”: Tico walks past zero on the planks, and each answer is 
   assert.equal(zig.phase, 'test');
 });
 
-test('“Behind zero” challenge: from 2 to −3 only backwards, then 5 steps', () => {
-  const zigzag = new Challenge(behind.challenge);
-  let board = planks(2);
-  for (const step of ['back', 'forward', 'back', 'back', 'back', 'back', 'back']) zigzag.see(board.press(step, 'challenge'));
-  assert.equal(board.state().position, -3);
-  assert.equal(zigzag.reached, false, 'a step forward is another walk');
-  const challenge = new Challenge(behind.challenge);
-  assert.deepEqual(challenge.prompt[0], ['Start on 2 and walk to −3, only backwards.', 'Comece no 2 e vá até o −3, só andando para trás.']);
-  board = planks(behind.challenge.start);
-  challenge.see(board.state('moment'));
-  for (let i = 0; i < 5; i++) challenge.see(board.press('back', 'challenge'));
-  assert.equal(challenge.reached, true);
-  challenge.answer('3');
-  assert.equal(challenge.missed, true, 'counting only the planks behind zero misses the 2 before it');
-  challenge.answer(String(board.state().back));
-  assert.equal(challenge.done, true);
+test('“Skip or go back” asks about −1 just before the count needs it, in the child’s words', () => {
+  const branch = chapter4.lessons.branch;
+  const at = branch.rounds.findIndex(round => round.fork);
+  assert.equal(at, 2, 'the fork is on the moment where the count meets ADD −1');
+  assert.equal(branch.rounds.filter(round => round.fork).length, 1);
+  const round = branch.rounds[at];
+  assert.match(round.say[1], /SOMAR −1/);
+  assert.ok(!/tira 1/.test(round.say[1]), 'the moment does not tell what ADD −1 does before the child sees it');
+  assert.deepEqual(round.fork.lines.map(item => item.speaker), ['Lumi', 'Tico']);
+  assert.match(round.fork.lines[0].text[1], /Somar não deixa o número maior/, 'Lumi finds adding with a minus sign strange');
+  assert.match(round.fork.ask[1], /o que é um número com tracinho na frente, e o que acontece quando soma/,
+    'the question is what the number is and what adding it does, not whether the sign is known');
+  assert.deepEqual(round.fork.choices.map(option => option.id), ['know', 'new']);
+  assert.equal(round.fork.invite.on, 'know');
+  assert.deepEqual(round.fork.invite.lines.map(item => item.speaker), ['Tico']);
+  assert.match(round.fork.invite.lines[0].text[1], /mesmo assim/, 'a child who knows is invited to the planks anyway');
+  assert.deepEqual(round.fork.invite.choices.map(option => option.id), ['planks', 'count']);
+  assert.deepEqual(round.fork.opens, ['new', 'planks']);
+  assert.equal(branch.extra, undefined, 'the planks are no longer a part after the lesson');
+  assert.equal(behind.challenge, undefined, 'the planks are a short detour, with no challenge of their own');
+  assert.deepEqual(behind.back.map(item => item.speaker), ['Tico', 'Lumi']);
+  assert.match(behind.back[1].text[1], /contagem/, 'the planks end on the way back to the count');
+  assert.match(branch.bridge[0].text[1], /Como a estação mostra um número/, 'the bridge to the pixels is the one before the planks');
+});
+
+test('the fork asks which way first, and nothing is right or wrong there', () => {
+  const branch = chapter4.lessons.branch;
+  const lab = cpuLab('branch');
+  const scene = new Scene(branch);
+  for (let index = 0; index < 2; index++) {
+    scene.choose(expected.branch[index], lab.state());
+    for (const button of setups.branch[index]) { const now = lab.press(button); if (now) scene.see(now); }
+    scene.next();
+  }
+  assert.equal(scene.forking, true, 'the third moment opens with the question about the minus sign');
+  scene.choose('2', lab.state());
+  assert.equal(scene.phase, 'ask', 'no guess before the child says which way');
+  scene.take('maybe');
+  assert.equal(scene.forking, true, 'only the two ways count');
+  scene.take('planks');
+  assert.equal(scene.forking, true, 'the invitation comes only after “Yes, I know”');
+  scene.take('new');
+  assert.equal(scene.way, 'new');
+  assert.equal(scene.forking, false);
+  assert.equal(scene.returned.size, 0, 'saying “Not yet” brings no moment back');
+  // “Yes, I know”: Tico invites; walking the planks is a way, so is going straight on.
+  const invited = new Scene(branch);
+  invited.position = 2;
+  invited.take('know');
+  assert.equal(invited.inviting, true);
+  invited.choose('2', lab.state());
+  assert.equal(invited.phase, 'ask', 'no guess while the invitation waits');
+  invited.take('new');
+  assert.equal(invited.way, 'know', 'only the invitation’s answers count now');
+  invited.take('planks');
+  assert.equal(invited.way, 'planks');
+  assert.equal(invited.forking, false);
+  // Going straight to the count and then missing it: the moment comes back without the question.
+  const again = new Scene(branch);
+  again.position = 2;
+  again.take('know');
+  again.take('count');
+  again.choose('4', lab.state());
+  for (const button of setups.branch[2]) { const now = lab.press(button); if (now) again.see(now); }
+  assert.equal(again.result.match, false);
+  again.next();
+  while (again.index !== 2) { again.phase = 'seen'; again.next(); }
+  assert.equal(again.forking, false, 'the way stays for that moment');
+  again.restart();
+  assert.equal(again.ways.size, 0, 'starting again asks again');
 });
 
 test('the page writes numbers below zero with the minus sign, and Akita’s machine is not said to keep them', () => {

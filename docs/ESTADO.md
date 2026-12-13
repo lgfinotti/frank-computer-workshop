@@ -27,12 +27,17 @@ Atualizado em 2026-12-13.
   SUBTRAIR 1 no lugar de SOMAR -1 e 4 bits no acumulador). O Leandro escolheu não mexer no
   original (ver `DECISOES.md`): a lição-ponte «Ordens em palavras» fica dentro de «Oriente
   Tico», depois do desafio dele, e a ordem e as instruções do Akita ficam como estão.
-- A etapa «Atrás do zero» (pedido do Leandro, fora do plano) fica dentro de «Pule ou volte»,
-  depois do desafio: a contagem parou no zero, e o Tico continua andando para trás nas tábuas
-  numeradas do cais, de −5 a 5. São 5 momentos e um desafio (do 2 ao −3, só para trás: 5
-  passos). A pesquisa e o porquê de cada escolha estão em `DECISOES.md`. A máquina do Akita
-  não guarda negativos, e a etapa não diz que guarda.
-- O SOMAR -1 do Akita fica, e a fala explica: «Somar -1 tira 1».
+- A etapa «Atrás do zero» (pedido do Leandro, fora do plano) abre dentro de «Pule ou volte»,
+  na hora em que a contagem encontra o SOMAR −1 do Akita. Antes do palpite, a Lumi e o Tico
+  estranham "somar com menos", e a criança diz se já sabe o que é um número com tracinho na
+  frente e o que acontece quando soma. «Ainda não sei» abre as tábuas numeradas do cais, de −5
+  a 5 (5 momentos, sem desafio próprio), e depois a contagem segue. «Sei, sim» ganha o convite
+  do Tico para andar nas tábuas mesmo assim; quem vai direto e erra a contagem recebe as
+  tábuas como ajuda. A
+  pesquisa e o porquê de cada escolha estão em `DECISOES.md`. A máquina do Akita não guarda
+  negativos, e a etapa não diz que guarda.
+- O SOMAR −1 do Akita fica como está. A fala do momento só mostra a ordem; o que ela fez
+  aparece depois de a criança ver: «SOMAR −1 tirou 1».
 - «Ordens em palavras» tem quadro próprio da Nori: uma lista de ordens (CARREGAR, SOMAR,
   SAÍDA) que a criança cumpre uma por vez, com o acumulador e a saída à vista. No desafio, o
   botão de cumprir espera o palpite: primeiro pensar, depois rodar.

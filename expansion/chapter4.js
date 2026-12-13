@@ -346,11 +346,12 @@ const cpu = {
   ]
 };
 
-// Leandro's step on numbers below zero (docs/DECISOES.md), kept inside “Skip or go back” like
-// the fourth light in “Bits”. Tico walks along numbered planks from −5 to 5, with zero marked:
-// the number line as a path, zero as the landmark, the name only at the end. Akita's machine
-// keeps no numbers below zero (its accumulator goes from 0 to 255), so the walk is Tico's, not
-// the machine's. The board reports { program, start, position, back, forward }.
+// Leandro's step on numbers below zero (docs/DECISOES.md). It opens inside “Skip or go back”,
+// at the moment the countdown shows ADD −1: for a child who doesn't yet know what a number with
+// a dash in front is, for one who knows and walks it anyway, or as help after a missed count. Tico walks along numbered planks from −5 to
+// 5, with zero marked: the number line as a path, zero as the landmark, the name only at the
+// end. Akita's machine keeps no numbers below zero (its accumulator goes from 0 to 255), so the
+// walk is Tico's, not the machine's. The board reports { program, start, position, back, forward }.
 const behindZero = {
   name: 'behind-zero',
   board: 'path',
@@ -360,7 +361,8 @@ const behindZero = {
   answer: state => String(state.position),
   hint: ['Count the steps to zero first, then the steps behind it.', 'Conte primeiro os passos até o zero, depois os passos atrás dele.'],
   rounds: [
-    lab(['Each plank on the dock has a number. Tico stands on 2.', 'Cada tábua do cais tem um número. O Tico está no 2.'],
+    lab(['Each plank on the dock has a number. ADD −1 is one step back. Tico stands on 2.',
+      'Cada tábua do cais tem um número. SOMAR −1 é um passo para trás. O Tico está no 2.'],
       ['He takes 3 steps back. Where does he stop?', 'Ele dá 3 passos para trás. Onde ele para?'],
       ['Start on 2 and take 3 steps back.', 'Comece no 2 e dê 3 passos para trás.'],
       state => state.back === 3 && state.forward === 0,
@@ -398,27 +400,17 @@ const behindZero = {
       ['Negative numbers: less than zero. The − shows which side of zero they are on.',
         'Números negativos: menores que zero. O − mostra de que lado do zero eles ficam.'])
   ],
-  challenge: {
-    // From 2 to −3 only backwards, then how many steps: 2 to zero, and 3 more.
-    start: 2,
-    prompt: () => [['Start on 2 and walk to −3, only backwards.', 'Comece no 2 e vá até o −3, só andando para trás.'], {}],
-    reached: state => state.program === 'challenge' && state.start === 2 && state.position === -3 && state.forward === 0,
-    ask: ['How many steps back did you take?', 'Quantos passos para trás você deu?'],
-    choices: [number(3), number(5), number(1)],
-    answer: '5',
-    checks: ['Walking only backwards from 2 to −3, the child said 5 steps: 2 to zero, then 3 more.',
-      'Andando só para trás, do 2 ao −3, a criança disse 5 passos: 2 até o zero, mais 3.']
-  },
-  guide: ['Five moments on planks from −5 to 5: passing zero going back, and comparing numbers behind zero; the last one names negative numbers. Akita’s machine keeps no negatives (it goes from 0 to 255), so the walk is Tico’s.',
-    'Cinco momentos em tábuas de −5 a 5: passar do zero para trás e comparar números atrás do zero; o último dá o nome negativo. A máquina do Akita não guarda negativos (vai de 0 a 255), por isso a trilha é do Tico.'],
-  bridge: [
-    line('Tico', 'The count is done. How does the station show a number?', 'A contagem acabou. Como a estação mostra um número?'),
-    line('Lumi', 'In the window, with little squares of light!', 'Na janela, com quadradinhos de luz!')
+  guide: ['Opens at ADD −1 for a child who doesn’t yet know what a number with a dash in front is, for one who knows and walks it anyway, or after a missed count. Five moments on planks from −5 to 5: passing zero going back, and comparing numbers behind zero; the last one names negative numbers. Akita’s machine keeps no negatives (it goes from 0 to 255), so the walk is Tico’s.',
+    'Abre no SOMAR −1 para a criança que ainda não sabe o que é um número com tracinho na frente, para a que sabe e anda mesmo assim, ou depois de errar a contagem. Cinco momentos em tábuas de −5 a 5: passar do zero para trás e comparar números atrás do zero; o último dá o nome negativo. A máquina do Akita não guarda negativos (vai de 0 a 255), por isso a trilha é do Tico.'],
+  // Shown when the planks are done; the countdown goes on above.
+  back: [
+    line('Tico', 'So ADD −1 is one step back, even past zero.', 'Então SOMAR −1 é um passo para trás, até depois do zero.'),
+    line('Lumi', 'Back to the station’s count!', 'Voltemos à contagem da estação!')
   ]
 };
 
 // “Skip or go back”: 0 LOAD n, 1 IF ZERO JUMP 5, 2 OUT, 3 ADD -1, 4 JUMP 1, 5 STOP.
-// Akita's listing writes ADD -1; the copy says it takes 1 away (docs/ESTADO.md).
+// Akita's listing writes ADD -1; the copy reads it as it is, and asks the child about its sign.
 const nextAddress = state => [`Next address: ${state.pc}.`, `Próximo endereço: ${state.pc}.`];
 
 const branch = {
@@ -440,13 +432,36 @@ const branch = {
         choices: [number(1), number(5), number(0)],
         results: state => [`Next address: ${state.pc}. The machine went back.`, `Próximo endereço: ${state.pc}. A máquina voltou.`]
       }),
-    lab(['Each time round, address 3 takes 1 away from the count.', 'A cada volta, o endereço 3 tira 1 da contagem.'],
+    lab(['Each time round, the machine carries out address 3: ADD −1.', 'A cada volta, a máquina cumpre o endereço 3: SOMAR −1.'],
       ['Starting at 3, what is the count after the first time round?', 'Começando em 3, quanto vale a contagem depois da primeira volta?'],
       ['Start at 3 and step until address 3 is done once.', 'Comece em 3 e avance até cumprir o endereço 3 uma vez.'],
       state => state.last === 3 && state.second === 3 && state.acc === 2,
       {
         choices: [number(2), number(4), number(3)], read: state => String(state.acc),
-        results: state => [`The count is ${state.acc}. Adding -1 takes 1 away.`, `A contagem vale ${state.acc}. Somar -1 tira 1.`]
+        results: state => [`The count is ${state.acc}. ADD −1 took 1 away.`, `A contagem vale ${state.acc}. SOMAR −1 tirou 1.`],
+        // Before the guess, Lumi and Tico find ADD −1 strange, and the child says whether they
+        // know what a number with a dash in front is and what adding it does. “Not yet” opens
+        // Tico's planks (behindZero) first; “Yes” gets Tico's invitation to walk them anyway.
+        fork: {
+          lines: [
+            line('Lumi', 'Look at address 3: ADD −1. Huh? Doesn’t adding make a number bigger?', 'Olhe o endereço 3: SOMAR −1. Ué! Somar não deixa o número maior?'),
+            line('Tico', 'That −1 has a little dash in front. Is it the same as 1?', 'Esse −1 tem um tracinho na frente. Será que é igual ao 1?')
+          ],
+          ask: ['Do you already know what a number with a dash in front is, and what adding it does?',
+            'Você já sabe o que é um número com tracinho na frente, e o que acontece quando soma ele?'],
+          choices: [choice('know', 'Yes, I know', 'Sei, sim'), choice('new', 'Not yet', 'Ainda não sei')],
+          invite: {
+            on: 'know',
+            lines: [line('Tico', 'Nice! Want to walk the dock planks with me anyway? It’s quick, and you can check.',
+              'Legal! Quer andar comigo nas tábuas do cais mesmo assim? É rapidinho, e você confere.')],
+            choices: [choice('planks', 'Let’s walk the planks', 'Vamos às tábuas'), choice('count', 'Straight to the count', 'Direto para a contagem')]
+          },
+          opens: ['new', 'planks'],
+          wait: ['Then walk with Tico on the dock planks below. Then we come back to the count.',
+            'Então ande com o Tico nas tábuas do cais, aqui embaixo. Depois voltamos à contagem.'],
+          help: ['The planks below can help. Walk with Tico, then we try the count again.',
+            'As tábuas aqui embaixo ajudam. Ande com o Tico e depois tentamos a contagem de novo.']
+        }
       }),
     lab(['The count has reached 0. The machine reads address 1 again.', 'A contagem chegou a 0. A máquina lê o endereço 1 de novo.'],
       ['Now, what is the next address?', 'E agora, qual é o próximo endereço?'],
@@ -471,13 +486,13 @@ const branch = {
     checks: ['The countdown jumped back from address 4 and ahead from address 1 to address 5.',
       'A contagem saltou para trás no endereço 4 e para a frente, do endereço 1 ao 5.']
   },
-  guide: ['Four lab moments ask the next address before and after each jump, and what the count is after one time round; the last one names the jump.',
-    'Quatro momentos no laboratório perguntam o próximo endereço antes e depois de cada salto, e quanto vale a contagem depois de uma volta; o último dá o nome salto.'],
+  guide: ['Four lab moments ask the next address before and after each jump, and what the count is after one time round; the last one names the jump. Before the count, the child says whether they know what −1 is and what adding it does.',
+    'Quatro momentos no laboratório perguntam o próximo endereço antes e depois de cada salto, e quanto vale a contagem depois de uma volta; o último dá o nome salto. Antes da contagem, a criança diz se sabe o que é −1 e o que acontece quando soma.'],
   bridge: [
-    line('Tico', 'The count stopped at zero. What if I keep walking back?', 'A contagem parou no zero. E se eu continuar andando para trás?'),
-    line('Lumi', 'Let’s go to the numbered planks on the dock and see where you stop!', 'Vamos às tábuas numeradas do cais ver onde você para!')
+    line('Tico', 'The count is done. How does the station show a number?', 'A contagem acabou. Como a estação mostra um número?'),
+    line('Lumi', 'In the window, with little squares of light!', 'Na janela, com quadradinhos de luz!')
   ],
-  extra: behindZero
+  detour: behindZero
 };
 
 // “Draw with bits”: LOAD 2, ADD 3 or 4, OUT, STOP; the window shows OUT in eight squares.

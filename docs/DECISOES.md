@@ -2,6 +2,34 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: a etapa dos negativos vai para a hora do SOMAR −1, e a criança escolhe
+- Pergunta do Leandro: "Bom, mas está coerente com a história? Ficou natural ou forçado? E
+  caso a criança já entenda o conceito? O que faz mais sentido, sair tratando de número
+  negativo antes da necessidade dele ou esperar aparecer isso, e aí entrar na história a
+  etapa de explicação, para quem não entende como funciona?"
+- Resposta: coerente, mas forçada (vinha depois da contagem, como um "e se eu continuar?", e
+  era obrigatória para todos). A necessidade de verdade aparece na própria contagem, onde o
+  programa do Akita tem SOMAR −1.
+- Decisão: "Mude sim, mas acho que a criança pode acertar por engano. Seria interessante um
+  breve diálogo rolando uma estranheza sobre somar um número com sinal de menos, na linguagem
+  que criança e tende e pensa. E a partir daí ela escolhe se já viu esse conceito e o entende
+  ou se não."
+- Ajuste, no mesmo dia: "Conhece o sinal não, se sabe somar um número negativo, se entende o
+  que é um número negativo.... E isso tem que ser colocado de modo natural nesse diálogo, e na
+  linguagem da criança, e incentivando ela a trabalhar o conceito mesmo assim, ainda que não
+  obrigatório. E temos que pensar a possibilidade de permitir ela treinar essa e QQ outra
+  etapa passada, em QQ momento da trilha."
+- Feito: no terceiro momento de «Pule ou volte», antes do palpite, a Lumi estranha ("Ué!
+  Somar não deixa o número maior?") e o Tico pergunta se o −1 é igual ao 1. A Lumi pergunta:
+  "Você já sabe o que é um número com tracinho na frente, e o que acontece quando soma ele?"
+  (a palavra «negativo» continua só no fim das tábuas, como os outros nomes). «Ainda não sei»
+  abre as tábuas do Tico antes da contagem. «Sei, sim» ganha o convite do Tico: "Quer andar
+  comigo nas tábuas do cais mesmo assim? É rapidinho, e você confere." Quem vai direto e erra
+  a contagem recebe as tábuas como ajuda antes de o momento voltar. A fala do momento não diz
+  mais o que o SOMAR −1 faz antes de a criança ver. As tábuas ficaram sem desafio próprio (só
+  os 5 momentos), para a volta à contagem ser curta.
+- Em aberto: treinar qualquer etapa passada a qualquer hora (proposta em `ESTADO.md`).
+
 ## 2026-12-13: capítulo 4 sem mexer no original, com uma etapa de números negativos
 - "Prefiro a opção 1, mas acho que cabe uma etapa que trabalhe o conceito de números
   negativos. Faça uma boa pesquisa sobre como explicar esse conceito, pedagogicamente

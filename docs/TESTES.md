@@ -58,9 +58,12 @@ Da pasta `tests/`:
   instrução inteiro não mostra as fases; os dois saltos; os dois desenhos em ordem. A revisão
   nas quatro luzes e a missão resolvidas no `Board` do Akita, com cada palpite batendo.
   «Atrás do zero»: cada momento jogado nas tábuas, o nome «negativo» só no último, ir e voltar
-  não vale por 3 passos para trás, o desafio do 2 ao −3 (um passo para a frente no meio não
-  vale; dizer 3 erra), o sinal − nos números, e a prova de que a máquina do Akita vai de 0 a
-  255 (por isso a trilha é do Tico).
+  não vale por 3 passos para trás, o sinal − nos números, e a prova de que a máquina do Akita
+  vai de 0 a 255 (por isso a trilha é do Tico). A pergunta fica no momento do SOMAR −1 (só
+  ali) e é sobre o que é o número e o que a soma faz; a fala não conta antes o que ele faz; o
+  palpite espera a criança escolher o caminho; quem sabe recebe o convite para as tábuas
+  mesmo assim; só os caminhos oferecidos valem, nenhum é erro, e o caminho fica para aquele
+  momento até recomeçar.
 - `unit/gate.test.mjs`: confere o próprio portão. Um teste que sempre falha, pulado do jeito
   dos testes do navegador, tem que deixar o portão vermelho quando o navegador existe, e só
   ser pulado (com o motivo) quando não existe (ver `ACHADOS.md` 3).
@@ -82,10 +85,12 @@ Da pasta `tests/`:
   palpite diferente volta no fim. No tablet, nas duas línguas, nada passa da largura da tela.
 - `browser/chapter4.test.mjs`: o capítulo 4 jogado em português: revisão nas quatro luzes,
   momentos com os botões dos laboratórios do Akita, «Ordens em palavras» depois do desafio da
-  rota (o botão de rodar espera o palpite), «Atrás do zero» depois do desafio de «Pule ou
-  volte» (os passos esperam a resposta do desafio), desafios, pontes, a missão (o «Mostrar» espera o
+  rota (o botão de rodar espera o palpite), «Atrás do zero» no SOMAR −1 de «Pule ou volte»
+  (a criança diz «Ainda não», a contagem espera as tábuas e segue depois), desafios, pontes, a missão (o «Mostrar» espera o
   palpite em cada passo) e o fecho, e o que fica guardado depois de recarregar. Um momento do
-  código não fecha só mudando bits. No tablet, nas duas línguas, nada passa da largura da tela.
+  código não fecha só mudando bits. Quem diz «Sei, sim» recebe o convite e pode ir «Direto
+  para a contagem» sem as tábuas; se errar a contagem, as tábuas abrem e o «Próximo» espera por elas. No tablet, nas duas línguas, nada
+  passa da largura da tela.
 
 ## No GitHub
 `.github/workflows/portao.yml` roda `npm run unit` e `npm run browser` a cada envio e guarda
