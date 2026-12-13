@@ -123,7 +123,7 @@ async function doChallenge(page, id, lab) {
 
 // The mission's six steps on the small Glowbox.
 const missionMoves = [
-  ['power'], ['rule-both', 'a', 'b'], ['rule-either', 'a'], ['rule-dark'], ['a'], ['rule-both']
+  ['power'], ['rule-both', 'a', 'b'], ['rule-either', 'a'], ['rule-dark', 'b'], ['a'], ['rule-both']
 ];
 
 test('the whole of chapter 1 can be played in Portuguese, from the opening to the closing', { skip: missing }, async () => {

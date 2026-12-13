@@ -41,8 +41,12 @@ export const viewports = { desktop: { width: 1280, height: 900 }, tablet: { widt
 export async function browserMissing() {
   const reason = await findBrowser();
   if (reason && process.env.REQUIRE_BROWSER) throw new Error(reason);
-  return reason;
+  return skipFor(reason);
 }
+
+// The value for a test's `skip`. Never an empty string: Node takes '' as “skip” and then
+// counts a failure as skipped, which left the gate green (docs/ACHADOS.md 3).
+export const skipFor = reason => reason || false;
 
 async function findBrowser() {
   try {

@@ -33,6 +33,9 @@ Da pasta `tests/`:
   com a tabela verdadeira do circuito; uma cena jogada inteira, com um palpite diferente que
   volta uma vez no fim; os desafios; os seis passos da missão resolvidos no `Board` do Akita;
   o que fica guardado no navegador.
+- `unit/gate.test.mjs`: confere o próprio portão. Um teste que sempre falha, pulado do jeito
+  dos testes do navegador, tem que deixar o portão vermelho quando o navegador existe, e só
+  ser pulado (com o motivo) quando não existe (ver `ACHADOS.md` 3).
 - `browser/chapter1.test.mjs`: o capítulo 1 jogado como a criança joga, em português no
   computador: abertura, todos os momentos com os botões do próprio laboratório, cada desafio
   até o «Desafio cumprido», as pontes, a missão de bancada e o fecho; recarrega a página e
