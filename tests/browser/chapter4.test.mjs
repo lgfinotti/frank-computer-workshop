@@ -167,6 +167,8 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
   await page.reload();
   await page.waitForSelector('#lesson .x-practice');
   assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida/);
+  await openLesson(page, 'clock');
+  assert.match(await page.locator(review).textContent(), /Revisão feita/, 'the review stays done, like the mission');
   assert.deepEqual(errors, []);
   await close();
 });

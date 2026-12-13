@@ -230,6 +230,8 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     bits: (spec.lights ?? []).map(() => 0), machine: null, lines: null, key: null
   }));
   const { scene, challenge, bits } = part;
+  // A review has no challenge: once played it stays done, like the mission.
+  if (!challenge && store.isDone(id) && !scene.position) scene.position = scene.queue.length;
   const orders = spec.board === 'orders';
   const html = `<section class="x-panel x-extra${open ? ' x-review' : ''}" data-expansion data-x-part="${id}"${open ? '' : ' hidden'} aria-label="${say(spec.title)}">
       <p class="eyebrow">${say(spec.title)}</p>
@@ -294,6 +296,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     } else drawLights();
     showMoment(moment, scene, spec);
     if (!challenge) {
+      if (scene.finished && !store.isDone(id)) store.complete(id);
       challengeBox.innerHTML = scene.finished ? `<p class="x-done">✓ ${say(ui.reviewDone)}</p>` : '';
     } else if (challenge.done) {
       challengeBox.innerHTML = `<p class="x-done">✓ ${say(ui.done)}</p>
