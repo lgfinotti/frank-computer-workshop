@@ -43,7 +43,9 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   `extra` (`board: 'orders'`, cada momento com seu `program`), a revisão de abertura nas
   quatro luzes (`review.board: 'lights'`), um desafio cuja resposta depende do caso
   (`answer` como função) e que pede mais de um caso (`again`), a CPU na Caixa-Luz pequena
-  (`controls: [..., 'cpu']`) e passos de missão que pedem o palpite antes (`predict`).
+  (`controls: [..., 'cpu']`) e passos de missão que pedem o palpite antes (`predict`). E as
+  tábuas do Tico (`board: 'path'`, com `planks`, e um `start` por momento e no desafio), na
+  etapa «Atrás do zero».
 
 ## Testes e portão
 - O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).

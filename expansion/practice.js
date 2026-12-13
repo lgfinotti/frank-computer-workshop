@@ -227,12 +227,14 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   const id = spec.name;
   const part = remember(extras, id, () => ({
     scene: new Scene(spec), challenge: spec.challenge ? new Challenge(spec.challenge, store.isDone(id)) : null,
-    bits: (spec.lights ?? []).map(() => 0), machine: null, lines: null, key: null
+    bits: (spec.lights ?? []).map(() => 0), machine: null, lines: null, key: null,
+    start: null, position: null, back: 0, forward: 0
   }));
   const { scene, challenge, bits } = part;
   // A review has no challenge: once played it stays done, like the mission.
   if (!challenge && store.isDone(id) && !scene.position) scene.position = scene.queue.length;
   const orders = spec.board === 'orders';
+  const path = spec.board === 'path';
   const html = `<section class="x-panel x-extra${open ? ' x-review' : ''}" data-expansion data-x-part="${id}"${open ? '' : ' hidden'} aria-label="${say(spec.title)}">
       <p class="eyebrow">${say(spec.title)}</p>
       <div class="x-board" role="group" aria-label="${say(spec.title)}"></div>
@@ -255,7 +257,22 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     part.machine = new Machine([...part.lines.map(([op, value]) => instruction(op, value ?? undefined)), instruction('HALT')]);
   }
 
+  // Tico's planks: each moment starts him on its own plank, the challenge on its own.
+  function loadPlanks() {
+    const key = scene.finished ? 'challenge' : String(scene.position);
+    const start = scene.finished ? spec.challenge.start : scene.round.start;
+    if (part.key === key || (start === undefined && part.position !== null)) return;
+    part.key = key;
+    part.start = part.position = start ?? spec.rounds[0].start;
+    part.back = part.forward = 0;
+  }
+  const load = () => orders ? loadOrders() : path ? loadPlanks() : null;
+
   const state = () => {
+    if (path) {
+      const { start, position, back, forward, key } = part;
+      return { program: key === 'challenge' ? 'challenge' : 'moment', start, position, back, forward };
+    }
     if (orders) {
       const { machine, lines, key } = part;
       return { program: key === 'challenge' ? 'challenge' : 'moment', line: Math.min(machine.pc, lines.length), acc: machine.acc, out: machine.out };
@@ -276,6 +293,21 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
         <button type="button" class="button" data-x-again>${say(ui.startAgain)}</button></div>`;
   }
 
+  function drawPlanks() {
+    const [low, high] = spec.planks;
+    const { position } = part;
+    const signed = n => n < 0 ? '−' + -n : String(n);
+    const cells = Array.from({ length: high - low + 1 }, (_, index) => low + index).map(n =>
+      `<li class="x-plank${n === 0 ? ' x-zero' : ''}"${n === position ? ' aria-current="true"' : ''}>` +
+      `${n === position ? face('Tico') : ''}<span>${signed(n)}</span></li>`).join('');
+    const stop = waitsForGuess();
+    board.innerHTML = `<ol class="x-planks">${cells}</ol>
+      <p class="x-signal">${say(ui.ticoOn, { number: signed(position) })}</p>
+      <div class="x-choices"><button type="button" class="button" data-x-step="back"${position <= low || stop ? ' disabled' : ''}>${say(ui.stepBack)}</button>
+        <button type="button" class="button" data-x-step="forward"${position >= high || stop ? ' disabled' : ''}>${say(ui.stepForward)}</button>
+        <button type="button" class="button" data-x-again>${say(ui.startAgain)}</button></div>`;
+  }
+
   function drawLights() {
     const { pattern, number } = state();
     board.innerHTML = `<div class="x-choices">${spec.lights.map((weight, index) =>
@@ -289,10 +321,11 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   }
 
   function draw() {
-    if (orders) {
-      loadOrders();
+    if (orders || path) {
+      load();
       check(state());
-      drawOrders();
+      if (orders) drawOrders();
+      else drawPlanks();
     } else drawLights();
     showMoment(moment, scene, spec);
     if (!challenge) {
@@ -307,9 +340,13 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   section.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const { xLight, xChoice, xChallenge } = button.dataset;
-    const changes = xLight !== undefined || 'xRun' in button.dataset || 'xAgain' in button.dataset;
+    const { xLight, xChoice, xChallenge, xStep } = button.dataset;
+    const changes = xLight !== undefined || xStep !== undefined || 'xRun' in button.dataset || 'xAgain' in button.dataset;
     if (xLight !== undefined) bits[xLight] = 1 - bits[xLight];
+    else if (xStep !== undefined) {
+      part.position += xStep === 'back' ? -1 : 1;
+      part[xStep]++;
+    }
     else if ('xRun' in button.dataset) part.machine.stepInstruction();
     else if ('xAgain' in button.dataset) part.key = null;
     else if (xChoice) scene.choose(xChoice, state());
@@ -319,7 +356,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
       challenge.answer(xChallenge);
       if (challenge.done && !store.isDone(id)) store.complete(id);
     } else return;
-    if (orders) loadOrders();
+    load();
     if (changes) {
       const now = state();
       scene.see(now);
@@ -327,6 +364,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     }
     draw();
     const again = xLight !== undefined ? board.querySelector(`[data-x-light="${xLight}"]`)
+      : xStep !== undefined ? board.querySelector(`[data-x-step="${xStep}"]:not([disabled])`) ?? board.querySelector('[data-x-again]')
       : changes ? board.querySelector('[data-x-run]:not([disabled])') ?? board.querySelector('[data-x-again]')
         : xChallenge ? challengeBox.querySelector('.x-done, button') : moment.querySelector('button');
     (again ?? moment).focus({ preventScroll: true });

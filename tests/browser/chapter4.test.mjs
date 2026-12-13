@@ -14,6 +14,8 @@ const shots = join(root, 'tests', 'artifacts', 'screens');
 const ids = Object.keys(chapter4.lessons);
 const extra = chapter4.lessons.route.extra;
 const orders = `[data-x-part="${extra.name}"]`;
+const behind = chapter4.lessons.branch.extra;
+const planks = `[data-x-part="${behind.name}"]`;
 const review = `[data-x-part="${chapter4.review.name}"]`;
 let server;
 let browser;
@@ -79,6 +81,9 @@ const moments = {
   // “Orders in words”: how many times to carry out the next order on the copy's small machine.
   orders: [['2', 1], ['3', 2], ['3', 3], ['5', 3], [extra.rounds[4].answer, 0]].map(([guess, runs]) =>
     [guess, runs && (async page => { for (let i = 0; i < runs; i++) await page.click(`${orders} [data-x-run]`); })]),
+  // “Behind zero”: Tico's steps on the planks.
+  behind: [['-1', ['back', 'back', 'back']], ['-3', ['back', 'back']], ['forward', ['forward', 'forward']], ['-5'], ['negative']]
+    .map(([guess, walk]) => [guess, walk && (async page => { for (const step of walk) await page.click(`${planks} [data-x-step="${step}"]`); })]),
   // The opening review on four lights worth 8, 4, 2 and 1.
   review: [['1101', page => lights(page, '1101')], ['6', page => lights(page, '0110')], [chapter4.review.rounds[2].answer]]
 };
@@ -130,6 +135,19 @@ async function playOrders(page) {
   assert.equal(await page.locator(`${orders} .x-challenge a[href="#instructions"]`).count(), 1);
 }
 
+// “Behind zero” opens under “Skip or go back” once its challenge is done.
+async function playBehindZero(page) {
+  await page.waitForSelector(`${planks}:not([hidden])`);
+  assert.match(await page.locator(`${planks} .x-signal`).textContent(), /O Tico está no 2/);
+  await playMoments(page, 'behind', null, planks);
+  for (let i = 0; i < 5; i++) await page.click(`${planks} [data-x-step="back"]`);
+  assert.match(await page.locator(`${planks} .x-signal`).textContent(), /O Tico está no −3/);
+  assert.equal(await page.locator(`${planks} [data-x-step="back"]`).isDisabled(), true, 'the steps wait for the answer');
+  await page.click(`${planks} .x-challenge [data-x-challenge="5"]`);
+  assert.match(await page.locator(`${planks} .x-challenge`).textContent(), /Desafio cumprido.*quadradinhos de luz/s);
+  assert.equal(await page.locator(`${planks} .x-challenge a[href="#pixels"]`).count(), 1);
+}
+
 // Mission 4: the guess first, then the buttons on the Glowbox, then Show.
 const missionMoves = [['LOAD', ['power', 'a', 'capture', 'load-cpu']], ['Decode', ['phase']], ['4', ['phase', 'phase']],
   ['no', ['clock']], ['no', ['phase', 'phase']], ['5', ['phase']]];
@@ -149,6 +167,7 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
     await page.waitForSelector('#challenge .x-done:not([hidden])');
     assert.match(await page.locator('.x-practice .x-challenge').textContent(), /Enquanto isso, na estação/);
     if (id === 'route') await playOrders(page);
+    if (id === 'branch') await playBehindZero(page);
     await page.screenshot({ path: join(shots, `chapter4-${id}-pt-BR.png`), fullPage: true });
   }
   for (const [index, [guess, moves]] of missionMoves.entries()) {
@@ -163,7 +182,7 @@ test('the whole of chapter 4 can be played in Portuguese, from the opening to th
   assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida.*pensou sozinha/s);
   await page.screenshot({ path: join(shots, 'chapter4-mission-pt-BR.png'), fullPage: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('computer-workshop:challenges')));
-  assert.deepEqual(saved.sort(), [...ids, extra.name, 'mission-4', chapter4.review.name].sort());
+  assert.deepEqual(saved.sort(), [...ids, extra.name, behind.name, 'mission-4', chapter4.review.name].sort());
   await page.reload();
   await page.waitForSelector('#lesson .x-practice');
   assert.match(await page.locator('.x-mission').textContent(), /Missão cumprida/);

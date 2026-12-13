@@ -2,6 +2,37 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: capítulo 4 sem mexer no original, com uma etapa de números negativos
+- "Prefiro a opção 1, mas acho que cabe uma etapa que trabalhe o conceito de números
+  negativos. Faça uma boa pesquisa sobre como explicar esse conceito, pedagogicamente
+  validado, para crianças na faixa etária algo, e adicione de modo fluido na história, sem
+  ferir o lote e o espírito."
+- Feito: «Atrás do zero», dentro de «Pule ou volte», depois do desafio (como a quarta luz).
+  O que a pesquisa indicou e como entrou:
+  - Crianças de 6 a 10 anos já raciocinam sobre negativos, sobretudo pela ordem (contar para
+    trás, reta numérica) [Bofferding 2014; Bishop, Lamb, Philipp e outros, San Diego State].
+  - A reta como caminho funcionou melhor que fichas que se anulam no 5º e 6º ano
+    [Nurnberger-Haag 2015, citado na análise de 2026]. Por isso: tábuas numeradas de −5 a 5 e o
+    Tico andando.
+  - Marcar o zero como ponto de referência deixa as estimativas mais certas [Young e Booth
+    2015]. Por isso: a tábua do zero tem borda forte.
+  - Erros comuns: largar o sinal (dizer 3 em vez de −3) e achar −5 maior que −1 [ERIC
+    EJ1442205; Young e Booth 2015]. Por isso: o 3 aparece como opção ao lado do −3, e um
+    momento compara −5 e −1.
+  - Atravessar o zero em duas partes (do 2 ao zero, depois atrás do zero) e começar por
+    situações conhecidas, como o termômetro [resumo da Think Academy; planos da Nova Escola,
+    7º ano, EF07MA03]. Por isso: o desafio pede 5 passos do 2 ao −3, e o termômetro aparece
+    antes do nome.
+  - O nome «números negativos» só chega no último momento, como os outros termos.
+- A máquina do Akita não guarda negativos (o acumulador vai de 0 a 255). A etapa não diz que
+  ela guarda: a trilha é do Tico. O Guia explica isso aos adultos.
+- Fontes: [Bofferding 2014, JRME](https://nctm.org/Publications/journal-for-research-in-mathematics-education/2014/Vol45/Issue2/Negative-Integer-Understanding_-Characterizing-First-Graders_-Mental-Models),
+  [Bishop e outros](https://sci.sdsu.edu/crmse/projectz/documents/students-integer-reasoning.pdf),
+  [Young e Booth 2015](https://jnc.psychopen.eu/index.php/jnc/article/download/5677/5677.html?inline=1),
+  [análise de uma progressão do 5º ao 7º ano](https://arxiv.org/pdf/2611.02294),
+  [Think Academy](https://www.thethinkacademy.com/blog/edubriefs-can-fourth-graders-understand-negative-numbers/),
+  [Nova Escola, reta numerada](https://novaescola.org.br/planos-de-aula/fundamental/7ano/matematica/trabalhando-com-a-reta-numerada/1717).
+
 ## 2026-12-13: capítulo 4
 - "A explicação dos termos, como ram, rom, etc entram na história de modo fluido? Siga para o
   capítulo 4". Os nomes RAM, flash e ROM foram reescritos no capítulo 3 para chegar depois da

@@ -18,16 +18,20 @@ Atualizado em 2026-12-13.
   para a branch do capítulo 3): o capítulo 4 («Acorde o computador»): revisão de abertura nas
   quatro luzes, momentos de «O ritmo da máquina», «Oriente Tico», «O código da máquina»,
   «Busque, entenda, faça», «Pule ou volte» e «Desenhe com bits», a lição-ponte «Ordens em
-  palavras» dentro de «Oriente Tico», desafios, pontes, Missão de bancada 4 e fecho.
+  palavras» dentro de «Oriente Tico», a etapa «Atrás do zero» (números negativos) dentro de
+  «Pule ou volte», desafios, pontes, Missão de bancada 4 e fecho.
 - Próximo: o capítulo 5.
 
 ## Escolhas do capítulo 4 (para o Leandro conferir)
 - O plano pede três mudanças na trilha do Akita (rota antes do relógio, lição-ponte 14b,
-  SUBTRAIR 1 no lugar de SOMAR -1 e 4 bits no acumulador). Sem mexer no original, como na
-  quarta luz: a lição-ponte «Ordens em palavras» fica dentro de «Oriente Tico», depois do
-  desafio dele, e a ordem e as instruções do Akita ficam como estão. Aguarda a palavra do
-  Leandro; se ele preferir mexer no original, mudam só a ordem, a primeira lição e o texto
-  do -1.
+  SUBTRAIR 1 no lugar de SOMAR -1 e 4 bits no acumulador). O Leandro escolheu não mexer no
+  original (ver `DECISOES.md`): a lição-ponte «Ordens em palavras» fica dentro de «Oriente
+  Tico», depois do desafio dele, e a ordem e as instruções do Akita ficam como estão.
+- A etapa «Atrás do zero» (pedido do Leandro, fora do plano) fica dentro de «Pule ou volte»,
+  depois do desafio: a contagem parou no zero, e o Tico continua andando para trás nas tábuas
+  numeradas do cais, de −5 a 5. São 5 momentos e um desafio (do 2 ao −3, só para trás: 5
+  passos). A pesquisa e o porquê de cada escolha estão em `DECISOES.md`. A máquina do Akita
+  não guarda negativos, e a etapa não diz que guarda.
 - O SOMAR -1 do Akita fica, e a fala explica: «Somar -1 tira 1».
 - «Ordens em palavras» tem quadro próprio da Nori: uma lista de ordens (CARREGAR, SOMAR,
   SAÍDA) que a criança cumpre uma por vez, com o acumulador e a saída à vista. No desafio, o

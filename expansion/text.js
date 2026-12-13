@@ -44,7 +44,10 @@ export const ui = {
   guideRounds: ['Moments at the station', 'Momentos na estação'],
   guideCheck: ['What “Challenge complete” checks', 'O que o «Desafio cumprido» confere'],
   runOrder: ['Carry out the next order', 'Cumprir a próxima ordem'],
-  startAgain: ['Start from the top', 'Começar do início']
+  startAgain: ['Start from the top', 'Começar do início'],
+  stepBack: ['One step back', 'Um passo para trás'],
+  stepForward: ['One step forward', 'Um passo para a frente'],
+  ticoOn: ['Tico is on {number}.', 'O Tico está no {number}.']
 };
 
 // How each character reacts when the machine shows the result. Never “right” or “wrong”.

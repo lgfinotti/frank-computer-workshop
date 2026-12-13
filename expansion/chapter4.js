@@ -11,6 +11,9 @@ const lab = (say, ask, set, when, more = {}) => ({ say, ask, set, when, ...more 
 const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
 const number = n => choice(String(n), String(n), String(n));
 const yesNo = [choice('yes', 'Yes', 'Sim'), choice('no', 'Not yet', 'Ainda não')];
+// A number as the page writes it: below zero with the minus sign (−), as on a thermometer.
+const signed = n => n < 0 ? '−' + -n : String(n);
+const plank = n => choice(String(n), signed(n), signed(n));
 
 // Akita's order names (machine.js and i18n.js), in both languages.
 const orderName = { SET: ['LOAD', 'CARREGAR'], ADD: ['ADD', 'SOMAR'], OUT: ['OUT', 'SAÍDA'], HALT: ['STOP', 'PARE'] };
@@ -343,6 +346,77 @@ const cpu = {
   ]
 };
 
+// Leandro's step on numbers below zero (docs/DECISOES.md), kept inside “Skip or go back” like
+// the fourth light in “Bits”. Tico walks along numbered planks from −5 to 5, with zero marked:
+// the number line as a path, zero as the landmark, the name only at the end. Akita's machine
+// keeps no numbers below zero (its accumulator goes from 0 to 255), so the walk is Tico's, not
+// the machine's. The board reports { program, start, position, back, forward }.
+const behindZero = {
+  name: 'behind-zero',
+  board: 'path',
+  title: ['Behind zero', 'Atrás do zero'],
+  speaker: 'Tico',
+  planks: [-5, 5],
+  answer: state => String(state.position),
+  hint: ['Count the steps to zero first, then the steps behind it.', 'Conte primeiro os passos até o zero, depois os passos atrás dele.'],
+  rounds: [
+    lab(['Each plank on the dock has a number. Tico stands on 2.', 'Cada tábua do cais tem um número. O Tico está no 2.'],
+      ['He takes 3 steps back. Where does he stop?', 'Ele dá 3 passos para trás. Onde ele para?'],
+      ['Start on 2 and take 3 steps back.', 'Comece no 2 e dê 3 passos para trás.'],
+      state => state.back === 3 && state.forward === 0,
+      {
+        start: 2, choices: [plank(-1), plank(1), plank(0)],
+        results: state => [`He passed zero and stopped one plank after it, on ${signed(state.position)}.`,
+          `Ele passou pelo zero e parou uma tábua depois dele, no ${signed(state.position)}.`]
+      }),
+    lab(['Now Tico stands on −1.', 'Agora o Tico está no −1.'],
+      ['Two more steps back. Where does he stop?', 'Mais 2 passos para trás. Onde ele para?'],
+      ['Start on −1 and take 2 steps back.', 'Comece no −1 e dê 2 passos para trás.'],
+      state => state.back === 2 && state.forward === 0,
+      {
+        start: -1, choices: [plank(-3), plank(3), plank(1)],
+        results: state => [`He stopped on ${signed(state.position)}, three planks behind zero.`,
+          `Ele parou no ${signed(state.position)}, três tábuas atrás do zero.`]
+      }),
+    lab(['Tico stands on −4 and wants to reach −2.', 'O Tico está no −4 e quer chegar ao −2.'],
+      ['Does he walk forward or back?', 'Ele anda para a frente ou para trás?'],
+      ['Start on −4 and walk to −2.', 'Comece no −4 e ande até o −2.'],
+      state => state.position === -2 && state.back + state.forward > 0,
+      {
+        start: -4, choices: [choice('forward', 'Forward', 'Para a frente'), choice('back', 'Back', 'Para trás')],
+        read: state => state.forward > state.back ? 'forward' : 'back',
+        results: () => ['Forward. −2 comes after −4, so −4 is smaller.', 'Para a frente. O −2 vem depois do −4, então −4 é menor.']
+      }),
+    talk(['The further back Tico walks, the smaller the plank’s number.', 'Quanto mais para trás o Tico anda, menor o número da tábua.'],
+      ['Which is smaller, −5 or −1?', 'Qual é menor, −5 ou −1?'],
+      [plank(-1), plank(-5)], '-5',
+      ['−5. It is further back on the planks.', 'O −5. Ele fica mais para trás nas tábuas.']),
+    talk(['On a thermometer, on a very cold night, you can see −2 too.', 'Num termômetro, numa noite muito fria, também aparece −2.'],
+      ['What are the numbers with − behind zero called?', 'Como se chamam os números com − que ficam atrás do zero?'],
+      [choice('negative', 'Negative numbers', 'Números negativos'), choice('even', 'Even numbers', 'Números pares'),
+        choice('odd', 'Odd numbers', 'Números ímpares')], 'negative',
+      ['Negative numbers: less than zero. The − shows which side of zero they are on.',
+        'Números negativos: menores que zero. O − mostra de que lado do zero eles ficam.'])
+  ],
+  challenge: {
+    // From 2 to −3 only backwards, then how many steps: 2 to zero, and 3 more.
+    start: 2,
+    prompt: () => [['Start on 2 and walk to −3, only backwards.', 'Comece no 2 e vá até o −3, só andando para trás.'], {}],
+    reached: state => state.program === 'challenge' && state.start === 2 && state.position === -3 && state.forward === 0,
+    ask: ['How many steps back did you take?', 'Quantos passos para trás você deu?'],
+    choices: [number(3), number(5), number(1)],
+    answer: '5',
+    checks: ['Walking only backwards from 2 to −3, the child said 5 steps: 2 to zero, then 3 more.',
+      'Andando só para trás, do 2 ao −3, a criança disse 5 passos: 2 até o zero, mais 3.']
+  },
+  guide: ['Five moments on planks from −5 to 5: passing zero going back, and comparing numbers behind zero; the last one names negative numbers. Akita’s machine keeps no negatives (it goes from 0 to 255), so the walk is Tico’s.',
+    'Cinco momentos em tábuas de −5 a 5: passar do zero para trás e comparar números atrás do zero; o último dá o nome negativo. A máquina do Akita não guarda negativos (vai de 0 a 255), por isso a trilha é do Tico.'],
+  bridge: [
+    line('Tico', 'The count is done. How does the station show a number?', 'A contagem acabou. Como a estação mostra um número?'),
+    line('Lumi', 'In the window, with little squares of light!', 'Na janela, com quadradinhos de luz!')
+  ]
+};
+
 // “Skip or go back”: 0 LOAD n, 1 IF ZERO JUMP 5, 2 OUT, 3 ADD -1, 4 JUMP 1, 5 STOP.
 // Akita's listing writes ADD -1; the copy says it takes 1 away (docs/ESTADO.md).
 const nextAddress = state => [`Next address: ${state.pc}.`, `Próximo endereço: ${state.pc}.`];
@@ -400,9 +474,10 @@ const branch = {
   guide: ['Four lab moments ask the next address before and after each jump, and what the count is after one time round; the last one names the jump.',
     'Quatro momentos no laboratório perguntam o próximo endereço antes e depois de cada salto, e quanto vale a contagem depois de uma volta; o último dá o nome salto.'],
   bridge: [
-    line('Tico', 'The count is done. How does the station show a number?', 'A contagem acabou. Como a estação mostra um número?'),
-    line('Lumi', 'In the window, with little squares of light!', 'Na janela, com quadradinhos de luz!')
-  ]
+    line('Tico', 'The count stopped at zero. What if I keep walking back?', 'A contagem parou no zero. E se eu continuar andando para trás?'),
+    line('Lumi', 'Let’s go to the numbered planks on the dock and see where you stop!', 'Vamos às tábuas numeradas do cais ver onde você para!')
+  ],
+  extra: behindZero
 };
 
 // “Draw with bits”: LOAD 2, ADD 3 or 4, OUT, STOP; the window shows OUT in eight squares.

@@ -26,3 +26,9 @@
 .x-wait:empty { display: none; }
 .x-guide h4 { margin-top: 14px; font-family: var(--display); }
 .x-lock { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-weight: 650; }
+.x-planks { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none; }
+.x-plank { display: grid; grid-template-rows: 28px auto; justify-items: center; align-items: end; padding: 3px 0 5px; border: 1px solid #decee8; border-radius: 7px; background: #f3e7d4; font: 750 13px/1.2 var(--mono); }
+.x-plank > svg { width: 26px; height: 26px; }
+.x-plank > span { grid-row: 2; }
+.x-zero { border: 2px solid #5b387d; background: var(--white); }
+.x-plank[aria-current] { background: var(--mint); }

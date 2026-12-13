@@ -16,6 +16,7 @@ const chapter = lessons.find(item => item.id === 'clock').chapter;
 const ids = lessons.filter(item => item.chapter === chapter).map(item => item.id);
 const words = text => text.trim().split(/\s+/).length;
 const extra = chapter4.lessons.route.extra;
+const behind = chapter4.lessons.branch.extra;
 
 function pairs(value, path = '', found = []) {
   if (Array.isArray(value) && value.length === 2 && value.every(item => typeof item === 'string')) found.push([path, value]);
@@ -128,6 +129,21 @@ function ordersBoard(lines) {
   };
 }
 
+// The copy's planks for “Behind zero” (practice.js): each moment starts Tico on its plank.
+function planks(start) {
+  let position = start;
+  let back = 0;
+  let forward = 0;
+  return {
+    state: (program = 'moment') => ({ program, start, position, back, forward }),
+    press(id, program) {
+      if (id === 'back' && position > behind.planks[0]) { position--; back++; }
+      if (id === 'forward' && position < behind.planks[1]) { position++; forward++; }
+      return this.state(program);
+    }
+  };
+}
+
 const labOf = { clock: clockLab, route: routeLab, instructions: codebookLab, cpu: () => cpuLab('cpu'), branch: () => cpuLab('branch'), pixels: () => cpuLab('pixels') };
 const steps = n => Array(n).fill('step');
 
@@ -185,6 +201,7 @@ test('chapter 4 covers Akita’s six lessons in his order, with the plan’s num
   assert.equal(extra.rounds.length, 5, 'the bridge lesson “Orders in words” has five moments');
   const total = ids.reduce((sum, id) => sum + chapter4.lessons[id].rounds.length, 0) + extra.rounds.length;
   assert.equal(total, 32);
+  assert.equal(behind.rounds.length, 5, 'Leandro’s step “Behind zero” has five more moments');
   assert.equal(chapter4.review.rounds.length, 3);
   assert.equal(chapter4.mission.steps.length, 6);
   assert.ok(chapter4.mission.steps.every(step => step.predict), 'every mission step asks for a guess first');
@@ -213,6 +230,9 @@ function madeTexts() {
   for (const [index, round] of extra.rounds.entries()) {
     if (round.results) found.push([`extra.rounds[${index}].results`, round.results({ program: 'moment', line: 3, acc: 3, out: 3 })]);
   }
+  for (const [index, round] of behind.rounds.entries()) {
+    if (round.results) found.push([`behind.rounds[${index}].results`, round.results({ program: 'moment', start: 2, position: -1, back: 3, forward: 0 })]);
+  }
   for (const [index, round] of chapter4.review.rounds.entries()) {
     if (round.results) found.push([`review.rounds[${index}].results`, round.results({ pattern: '1101', number: 13 })]);
   }
@@ -227,7 +247,7 @@ test('every text has English and Portuguese, about 20 words at most', () => {
   const long = [];
   for (const [path, [en, pt]] of found) {
     assert.ok(en.trim() && pt.trim(), `${path} has both languages`);
-    if (!/^[\d\s+=●○]+$/.test(en)) assert.notEqual(en, pt, `${path} is translated`);
+    if (!/^[\d\s+=●○−]+$/.test(en)) assert.notEqual(en, pt, `${path} is translated`);
     if (!/\.(guide|checks)$/.test(path) && (words(en) > 20 || words(pt) > 20)) long.push(path);
   }
   assert.deepEqual(long, []);
@@ -279,6 +299,13 @@ test('the technical name comes after the moment that shows it, never before', ()
   const programNamed = extra.rounds.findIndex(round => round.explain?.flat().some(text => /program/i.test(text)));
   assert.equal(programNamed, extra.rounds.length - 1, '“program” is named in the last moment of “Orders in words”');
   assert.ok(!extra.rounds.slice(0, programNamed + 1).some(round => /program/i.test(said(round))));
+  const negative = /negativ/i;
+  const negativeNamed = behind.rounds.findIndex(round => round.explain?.flat().some(text => negative.test(text)));
+  assert.equal(negativeNamed, behind.rounds.length - 1, '“negative” is named in the last moment of “Behind zero”');
+  for (const round of behind.rounds) assert.ok(!negative.test(said(round)), 'no moment says “negative” before showing it');
+  for (const id of ids) {
+    for (const round of chapter4.lessons[id].rounds) assert.ok(!negative.test(said(round) + JSON.stringify(round.explain ?? '')), `${id} does not say “negative”`);
+  }
 });
 
 test('route moments wait for Tico to walk; turning changes the nose, not the square', () => {
@@ -476,4 +503,66 @@ test('mission 4 steps need their own phase: a whole pulse where a phase step is 
   board.stepCPU();
   assert.equal(chapter4.mission.steps[1].ok(boardView(board)), false, 'a whole instruction skips decode');
   assert.equal(chapter4.mission.steps[2].ok(boardView(board)), true);
+});
+
+test('“Behind zero”: Tico walks past zero on the planks, and each answer is where he stops', () => {
+  assert.deepEqual(behind.planks, [-5, 5], 'zero in the middle, five planks each side');
+  const scene = new Scene(behind);
+  const walks = [['back', 'back', 'back'], ['back', 'back'], ['forward', 'forward']];
+  const answers = [];
+  for (const round of behind.rounds) {
+    if (!round.when) {
+      assert.ok(round.choices.some(option => option.id === round.answer));
+      scene.choose(round.answer);
+      scene.next();
+      continue;
+    }
+    const board = planks(round.start);
+    const guess = { 0: '-1', 1: '-3', 2: 'forward' }[answers.length];
+    scene.choose(guess, board.state());
+    for (const step of walks[answers.length]) scene.see(board.press(step));
+    assert.equal(scene.phase, 'seen');
+    assert.equal(scene.result.match, true, `moment ${answers.length}: ${scene.result.actual}`);
+    answers.push(scene.result.actual);
+    scene.next();
+  }
+  assert.deepEqual(answers, ['-1', '-3', 'forward']);
+  assert.equal(scene.finished, true);
+  assert.equal(behind.rounds[3].answer, '-5', '−5 is smaller than −1');
+  // A wrong walk is not an answer: going back 2 then forward 1 is not “3 steps back”.
+  const zig = new Scene(behind);
+  const board = planks(2);
+  zig.choose('-1', board.state());
+  for (const step of ['back', 'back', 'forward', 'back']) zig.see(board.press(step));
+  assert.equal(zig.phase, 'test');
+});
+
+test('“Behind zero” challenge: from 2 to −3 only backwards, then 5 steps', () => {
+  const zigzag = new Challenge(behind.challenge);
+  let board = planks(2);
+  for (const step of ['back', 'forward', 'back', 'back', 'back', 'back', 'back']) zigzag.see(board.press(step, 'challenge'));
+  assert.equal(board.state().position, -3);
+  assert.equal(zigzag.reached, false, 'a step forward is another walk');
+  const challenge = new Challenge(behind.challenge);
+  assert.deepEqual(challenge.prompt[0], ['Start on 2 and walk to −3, only backwards.', 'Comece no 2 e vá até o −3, só andando para trás.']);
+  board = planks(behind.challenge.start);
+  challenge.see(board.state('moment'));
+  for (let i = 0; i < 5; i++) challenge.see(board.press('back', 'challenge'));
+  assert.equal(challenge.reached, true);
+  challenge.answer('3');
+  assert.equal(challenge.missed, true, 'counting only the planks behind zero misses the 2 before it');
+  challenge.answer(String(board.state().back));
+  assert.equal(challenge.done, true);
+});
+
+test('the page writes numbers below zero with the minus sign, and Akita’s machine is not said to keep them', () => {
+  for (const round of behind.rounds) {
+    for (const option of round.choices ?? []) {
+      if (/^-\d$/.test(option.id)) assert.deepEqual(option.text, ['−' + option.id.slice(1), '−' + option.id.slice(1)]);
+    }
+  }
+  assert.match(behind.guide[1], /não guarda negativos/);
+  const machine = new Machine([instruction('ADD', -1)]);
+  machine.stepInstruction();
+  assert.equal(machine.acc, 255, 'Akita’s accumulator goes from 0 to 255, so the walk is Tico’s');
 });

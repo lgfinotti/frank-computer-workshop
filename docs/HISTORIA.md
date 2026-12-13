@@ -71,12 +71,16 @@ Só o que acontece entre as cenas que já existem.
   ritmo e de ordens para seguir. Antes das lições, uma revisão nas quatro luzes da Nori.
 - Pontes: a estação ganha ritmo → Tico segue um caminho, uma ordem por vez → ordens para a
   máquina, primeiro em palavras, depois em bits → o que acontece lá dentro, devagar → contar
-  até zero sem repetir linhas → mostrar o número na janela, com quadradinhos de luz → a
+  até zero sem repetir linhas → e se o Tico continuar andando para trás do zero? → mostrar o número na janela, com quadradinhos de luz → a
   Caixa-Luz ganha relógio e CPU.
 - Nomes depois da situação: pulso (depois de tocar o sino), instrução (depois de Tico andar),
   programa (depois de cumprir uma lista), operando (depois de mandar bits), busca,
   decodificação e execução (depois de ver as fases), salto (depois de o endereço voltar),
-  pixel (depois de a janela acender).
+  números negativos (depois de o Tico passar do zero nas tábuas e de lembrar do termômetro
+  numa noite fria), pixel (depois de a janela acender).
+- «Atrás do zero»: a contagem de «Pule ou volte» para no zero; o Tico pergunta o que acontece
+  se continuar andando para trás. As tábuas do cais (o cais é do Akita) ganham números de −5
+  a 5. A trilha é do Tico, não da máquina.
 - Missão de bancada 4: a Caixa-Luz pega o 4 da RAM e, fase por fase, mostra 5 na janela. A
   criança diz antes o que vai aparecer.
 - Fecho: a Caixa-Luz pensou sozinha, e a Nori quer que o número diga ao Tico quanto andar
