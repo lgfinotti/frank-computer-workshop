@@ -2,6 +2,15 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: capítulo 4
+- "A explicação dos termos, como ram, rom, etc entram na história de modo fluido? Siga para o
+  capítulo 4". Os nomes RAM, flash e ROM foram reescritos no capítulo 3 para chegar depois da
+  cena (PR 3). Capítulo 4 numa branch nova, `claude/oficina-capitulo-4`, em cima da do
+  capítulo 3.
+- Pergunta em aberto: o capítulo 4 sem mexer no original (lição-ponte dentro de «Oriente
+  Tico», SOMAR -1 explicado) ou mexendo (ordem, SUBTRAIR 1, 4 bits). Feito sem mexer até a
+  resposta.
+
 ## 2026-12-13: capítulo 3
 - "Maravilha! Vamos ao capítulo 3, sempre seguindo o plano. Tá com ele em mãos?" Escolha:
   branch nova, `claude/oficina-capitulo-3`, em cima da do capítulo 2, com PR próprio.

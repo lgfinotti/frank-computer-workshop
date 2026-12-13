@@ -39,7 +39,11 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   quadro de luzes próprio (`extra`, a quarta luz de «Bits»). O `chapter3.js` acrescenta a
   gaveta de memória do Akita na Caixa-Luz pequena (`controls: [..., 'memory']`, com
   `start: { installed: 3, tested: 3 }`) e um momento que só fecha depois de a criança mexer
-  no laboratório (`needsTest`).
+  no laboratório (`needsTest`). O `chapter4.js` acrescenta: um quadro de ordens na parte
+  `extra` (`board: 'orders'`, cada momento com seu `program`), a revisão de abertura nas
+  quatro luzes (`review.board: 'lights'`), um desafio cuja resposta depende do caso
+  (`answer` como função) e que pede mais de um caso (`again`), a CPU na Caixa-Luz pequena
+  (`controls: [..., 'cpu']`) e passos de missão que pedem o palpite antes (`predict`).
 
 ## Testes e portão
 - O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).

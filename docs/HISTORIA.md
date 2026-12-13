@@ -66,6 +66,22 @@ Só o que acontece entre as cenas que já existem.
   mudam, vai para a flash, a energia cai e o 5 volta da flash.
 - Fecho: a energia volta, o 5 volta da memória flash, e a estação passa a lembrar.
 
-Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js`, `expansion/chapter3.js` (falas, momentos,
+## O que a expansão conta (capítulo 4)
+- Abertura: a estação já lembra números, mas não faz nada sozinha. Para isso precisa de um
+  ritmo e de ordens para seguir. Antes das lições, uma revisão nas quatro luzes da Nori.
+- Pontes: a estação ganha ritmo → Tico segue um caminho, uma ordem por vez → ordens para a
+  máquina, primeiro em palavras, depois em bits → o que acontece lá dentro, devagar → contar
+  até zero sem repetir linhas → mostrar o número na janela, com quadradinhos de luz → a
+  Caixa-Luz ganha relógio e CPU.
+- Nomes depois da situação: pulso (depois de tocar o sino), instrução (depois de Tico andar),
+  programa (depois de cumprir uma lista), operando (depois de mandar bits), busca,
+  decodificação e execução (depois de ver as fases), salto (depois de o endereço voltar),
+  pixel (depois de a janela acender).
+- Missão de bancada 4: a Caixa-Luz pega o 4 da RAM e, fase por fase, mostra 5 na janela. A
+  criança diz antes o que vai aparecer.
+- Fecho: a Caixa-Luz pensou sozinha, e a Nori quer que o número diga ao Tico quanto andar
+  (o capítulo 5).
+
+Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js`, `expansion/chapter3.js`, `expansion/chapter4.js` (falas, momentos,
 desafios, revisão, missão) e `expansion/text.js` (botões e avisos). Os testes conferem o tamanho das falas, as duas
 línguas e que só Lumi, Tico e Nori falam.

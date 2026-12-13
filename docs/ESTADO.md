@@ -14,7 +14,33 @@ Atualizado em 2026-12-13.
   para a branch do capítulo 2): o capítulo 3 («Guarde uma mensagem»): revisão de abertura,
   momentos de «A bandeira fica no alto», «Armários» e «Quando a energia cai», desafios,
   pontes, Missão de bancada 3 e fecho.
-- Próximo: os capítulos 4 e 5, um por vez.
+- Branch `claude/oficina-capitulo-4`, feita em cima da do capítulo 3 (PR próprio, que aponta
+  para a branch do capítulo 3): o capítulo 4 («Acorde o computador»): revisão de abertura nas
+  quatro luzes, momentos de «O ritmo da máquina», «Oriente Tico», «O código da máquina»,
+  «Busque, entenda, faça», «Pule ou volte» e «Desenhe com bits», a lição-ponte «Ordens em
+  palavras» dentro de «Oriente Tico», desafios, pontes, Missão de bancada 4 e fecho.
+- Próximo: o capítulo 5.
+
+## Escolhas do capítulo 4 (para o Leandro conferir)
+- O plano pede três mudanças na trilha do Akita (rota antes do relógio, lição-ponte 14b,
+  SUBTRAIR 1 no lugar de SOMAR -1 e 4 bits no acumulador). Sem mexer no original, como na
+  quarta luz: a lição-ponte «Ordens em palavras» fica dentro de «Oriente Tico», depois do
+  desafio dele, e a ordem e as instruções do Akita ficam como estão. Aguarda a palavra do
+  Leandro; se ele preferir mexer no original, mudam só a ordem, a primeira lição e o texto
+  do -1.
+- O SOMAR -1 do Akita fica, e a fala explica: «Somar -1 tira 1».
+- «Ordens em palavras» tem quadro próprio da Nori: uma lista de ordens (CARREGAR, SOMAR,
+  SAÍDA) que a criança cumpre uma por vez, com o acumulador e a saída à vista. No desafio, o
+  botão de cumprir espera o palpite: primeiro pensar, depois rodar.
+- «O código da máquina» só fecha um momento quando os bits que estão nas luzes foram enviados.
+  Mudar um bit depois não conta.
+- O desafio de «Desenhe com bits» pede dois casos, 2 + 3 e depois 2 + 4: a criança escolhe o
+  desenho da janela antes de SAÍDA.
+- A Missão de bancada 4 usa a CPU da bancada do Akita (pegar número da RAM, pulso do relógio)
+  e um botão novo, «Passo de fase», que só existe na Caixa-Luz pequena da missão
+  (`stepCPUPhase` em `expansion/rounds.js`, que faz o mesmo que o pulso do Akita, uma fase
+  por vez). Cada passo pede o palpite antes do «Mostrar».
+- A revisão de abertura usa as quatro luzes da Nori (13, 0110) e o endereço de um armário.
 
 ## Escolhas do capítulo 3 (para o Leandro conferir)
 - A Missão de bancada 3 usa a gaveta de memória da bancada do Akita (etapa 3: capturar o sinal
@@ -67,6 +93,6 @@ Atualizado em 2026-12-13.
 - Proteger a `main` (aceitar junção só com o portão verde) é ajuste do Leandro no GitHub.
 
 ## Onde fica cada coisa
-- Conteúdo novo: `expansion/` (`chapter1.js` a `chapter3.js` são os capítulos; `practice.js` desenha na página).
+- Conteúdo novo: `expansion/` (`chapter1.js` a `chapter4.js` são os capítulos; `practice.js` desenha na página).
 - Testes: `tests/` (ver `TESTES.md`).
 - Regras: `AGENTS.md` (e `CLAUDE.md`, que aponta para ele).

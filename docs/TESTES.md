@@ -48,6 +48,15 @@ Da pasta `tests/`:
   2 recomeça; sem a segunda edição não conta, e volta o desenho salvo. A revisão e a missão
   resolvidas no `Board` do Akita com a gaveta de memória; mandar 5 de novo não vale por
   trazer da flash.
+- `unit/chapter4.test.mjs`: o capítulo 4 sem navegador. Os laboratórios do Akita (relógio,
+  rota, livro de códigos e CPU) são refeitos com a própria máquina dele (`Machine`,
+  `compileTurtle`, os programas de contagem e de soma), e cada cena é jogada neles. O nome
+  técnico nunca aparece antes do momento que o mostra. A rota só fecha depois de Tico andar;
+  o código só fecha com os bits enviados. «Ordens em palavras» jogada no quadro de ordens, e o
+  desafio pede o palpite antes de rodar. Os desafios: segurar o contador desde o começo não
+  vale; a rota precisa de três passos e uma virada; SOMAR antes de CARREGAR não vale; passo de
+  instrução inteiro não mostra as fases; os dois saltos; os dois desenhos em ordem. A revisão
+  nas quatro luzes e a missão resolvidas no `Board` do Akita, com cada palpite batendo.
 - `unit/gate.test.mjs`: confere o próprio portão. Um teste que sempre falha, pulado do jeito
   dos testes do navegador, tem que deixar o portão vermelho quando o navegador existe, e só
   ser pulado (com o motivo) quando não existe (ver `ACHADOS.md` 3).
@@ -67,6 +76,11 @@ Da pasta `tests/`:
   laboratórios: revisão, momentos, desafios, pontes, a missão (a RAM mostra 5) e o fecho, e o
   que fica guardado depois de recarregar. O momento da bandeira espera soltar o botão, e um
   palpite diferente volta no fim. No tablet, nas duas línguas, nada passa da largura da tela.
+- `browser/chapter4.test.mjs`: o capítulo 4 jogado em português: revisão nas quatro luzes,
+  momentos com os botões dos laboratórios do Akita, «Ordens em palavras» depois do desafio da
+  rota (o botão de rodar espera o palpite), desafios, pontes, a missão (o «Mostrar» espera o
+  palpite em cada passo) e o fecho, e o que fica guardado depois de recarregar. Um momento do
+  código não fecha só mudando bits. No tablet, nas duas línguas, nada passa da largura da tela.
 
 ## No GitHub
 `.github/workflows/portao.yml` roda `npm run unit` e `npm run browser` a cada envio e guarda
