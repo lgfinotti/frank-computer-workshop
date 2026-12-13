@@ -147,10 +147,11 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
   liga tudo por chamadas diretas.
 
 ## `i18n.js` (2026-12-13)
-- 52 linhas novas no fim da tabela `English|Português`: as palavras da prática na página
+- 53 linhas novas no fim da tabela `English|Português`: as palavras da prática na página
   (botões, avisos, títulos, «Desafio cumprido», a trava do Guia). Nenhuma linha dele mudou.
   As três últimas (13/12, mudanças de UX): «Já sei: quero o desafio», «Pular este momento» e
-  «Encaixe a peça na sua Caixa-Luz →». Depois, «Sons da oficina» (o nome do botão de som).
+  «Encaixe a peça na sua Caixa-Luz →». Depois, «Sons da oficina» (o nome do botão de som)
+  e «Vamos lá» (o botão da última fala da abertura do capítulo 1).
 - As palavras que o Akita já tinha não se repetem: «Lamp rule», «dark» e «Forward» usam a
   tradução dele (por isso o botão «Avance» da grade do Tico virou «Avançar», a palavra dele).
 - Por quê: o Leandro pediu a parte nova dentro da lógica do Akita (13/12). Antes as palavras
@@ -158,6 +159,9 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
 
 ## `styles.css` (2026-12-13)
 - 53 linhas novas no fim, com o comentário «The practice of this copy». Nenhuma regra dele mudou.
+- Mais 11 no fim (13/12), com o comentário «A compact chapter»: o balão de uma fala por vez
+  do capítulo 1 e o brilho no que fazer agora, no amarelo do farol dele. Com menos movimento
+  pedido, o brilho fica parado (a regra dele já para as animações).
 - 7 linhas antes delas (13/12), com o comentário «The sound switch of this copy»: o botão de
   som com as cores e o canto dos botões dele.
 - Por quê: antes ficavam numa folha à parte (`expansion/expansion.css`), ligada no `index.html`.

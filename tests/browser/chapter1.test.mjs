@@ -130,6 +130,7 @@ test('after “Next”, the keyboard lands on the new guess, not on “Start the
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}#power`);
   await page.waitForSelector('#lesson .practice-moments');
+  await readOpening(page);
   const lesson = chapter1.lessons.power;
   const [round] = lesson.rounds;
   const state = caseFor('power', round);
@@ -148,9 +149,10 @@ test('the whole of chapter 1 can be played in Portuguese, from the opening to th
   await page.goto(`${server.url}?lang=pt-BR#power`);
   await page.waitForSelector('#lesson .practice-moments');
   assert.match(await page.locator('.practice-scene').textContent(), /Noite no cais/);
-  assert.equal(await page.locator('.practice-opening .practice-line').count(), 1, 'the opening starts with one line');
+  assert.equal(await page.locator('.practice-opening .practice-line').count(), 1, 'the opening says one line at a time');
+  assert.ok(await page.locator('.practice-moment').isHidden(), 'the moments wait for the opening');
   await readOpening(page);
-  assert.equal(await page.locator('.practice-opening .practice-line').count(), chapter1.opening.length);
+  assert.ok(await page.locator('.practice-scene').isHidden(), 'once read, the opening steps aside for the moments');
   for (const id of ids) {
     await openLesson(page, id);
     const lab = labDriver(page, id);
@@ -204,6 +206,7 @@ test('with the lock on, the next lesson and “Mark complete” wait for the cha
   const { page, errors, close } = await freshPage(browser);
   await page.goto(`${server.url}?lang=en#power`);
   await page.waitForSelector('#lesson .practice-moments');
+  await readOpening(page);
   await page.click('#open-guide');
   const lock = page.locator('#guide-content .practice-guide input[type="checkbox"]');
   assert.equal(await lock.isChecked(), false, 'the lock starts off');

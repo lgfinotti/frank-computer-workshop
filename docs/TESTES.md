@@ -85,7 +85,14 @@ Da pasta `tests/`:
   ou «errado») e o momento volta. A trava: ligada no Guia, a lição seguinte fica fechada e o
   «Marcar como concluída» espera o desafio. No tablet, nas duas línguas, nada passa da
   largura da tela. Sem erro no console. Depois de «Continuar», o foco do teclado vai para um
-  palpite, não para «Recomeçar os momentos» (achado 13).
+  palpite, não para «Recomeçar os momentos» (achado 13). Na lição «power», os testes leem a
+  abertura antes (`readOpening`), porque no capítulo 1 os momentos esperam por ela.
+- `browser/compact.test.mjs`: o capítulo 1 com uma fala por vez, numa tela de notebook
+  (1024x768). A abertura vem dentro do painel, uma fala de cada vez, e os momentos esperam
+  por ela; lida, ela sai e não volta ao recarregar. Só brilha o que fazer agora: o botão da
+  fala, os palpites, o laboratório na vez dele, o «Continuar». O palpite e o primeiro botão
+  do laboratório cabem juntos na tela. Pedindo menos movimento, o brilho fica parado. O
+  capítulo 2 continua com a caixa de abertura de antes.
 - `browser/adventure.test.mjs`: a aventura do farol leva às lições. Com a trava ligada, depois
   de acender o farol (parte 1) aparece «Treine o capítulo 1 nas lições», que abre a lição
   «power», e o «Próximo capítulo» espera os desafios do capítulo 1; com eles cumpridos, a

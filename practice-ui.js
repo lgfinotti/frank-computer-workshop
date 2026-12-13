@@ -93,7 +93,7 @@ export function showMoment(moment, scene, data, wait = null, skip = false) {
 }
 
 // The new moment or the challenge comes into view, gently unless the child asked for less motion.
-export const bring = element => element.scrollIntoView?.({ block: 'nearest',
+export const bring = (element, block = 'nearest') => element.scrollIntoView?.({ block,
   behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
 // Each character has three reactions for each case, taken in turn.

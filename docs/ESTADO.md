@@ -3,6 +3,10 @@
 Atualizado em 2026-12-13.
 
 ## Onde parou
+- 13/12, 18h30: branch `claude/oficina-uma-fala` (PR próprio para a `main`): o capítulo 1 diz
+  uma fala por vez, num balão logo acima do laboratório, e um brilho marca o que fazer agora
+  (ver `DECISOES.md`). Os outros capítulos não mudaram. Próximo passo: o Luiz testar; com o
+  sim do Leandro, levar para os capítulos 2 a 5.
 - 13/12, 17h50: tudo na `main` (PR 18, que inclui a trava ligada do PR 17) e publicado no
   GitHub Pages. A aventura do farol do Akita leva a cada capítulo das lições; a trava começa
   ligada. As branches `claude/oficina-farol` e `claude/oficina-trava-ligada` já estão na `main`

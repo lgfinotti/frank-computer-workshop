@@ -3,6 +3,16 @@
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
 
+## 2026-12-13: capítulo 1 com uma fala por vez
+- O Luiz (9 anos) experimentou o app, ficou perdido com tanto texto, sem saber o que tinha que
+  fazer, e se impacientou. Leandro: "O farol deve ser uma semente de uma tentativa de fazer o
+  app mais visual, empolgante e intuitivo para as crianças."
+- Proposta: no capítulo 1, cada fala aparece sozinha num balão com um botão grande; a
+  abertura, os momentos e o desafio passam no mesmo lugar, logo acima do laboratório; um
+  brilho marca a única coisa a fazer agora. Depois o Luiz testa, e só então os outros
+  capítulos. Leandro: "Pode começar".
+- O texto e a página do Akita ficam como estão; o 🔊 para ouvir a fala fica para depois.
+
 ## 2026-12-13: o farol do Akita leva às lições
 - Depois do fork, o Akita pôs a aventura do farol como abertura do site; ela não mostrava a
   nossa história. Proposta: a parte n da aventura leva ao capítulo n das lições e, com a trava
