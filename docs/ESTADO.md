@@ -21,6 +21,14 @@ Atualizado em 2026-12-13.
   palavras» dentro de «Oriente Tico», a etapa «Atrás do zero» (números negativos) dentro de
   «Pule ou volte», desafios, pontes, Missão de bancada 4 e fecho.
 - Próximo: o capítulo 5.
+- Em aberto (pedido do Leandro, 13/12): treinar qualquer etapa passada a qualquer hora.
+  Hoje a barra lateral do Akita já abre qualquer lição (com a trava desligada) e cada cena
+  tem «Repetir os momentos» no fim. Falta refazer um desafio já cumprido, reabrir uma parte
+  que a criança pulou (as tábuas, a quarta luz, «Ordens em palavras») e refazer revisão e
+  missão. Proposta A, pequena e sem tocar no Akita: em cada lição, «Treinar de novo» sempre à
+  vista, «Fazer de novo» no desafio cumprido (sem desmarcar) e um botão para abrir as partes
+  opcionais. Proposta B, maior: uma página de treino com as etapas já vistas. Sem nota, ponto
+  ou coleção, como pede o plano.
 
 ## Escolhas do capítulo 4 (para o Leandro conferir)
 - O plano pede três mudanças na trilha do Akita (rota antes do relógio, lição-ponte 14b,
