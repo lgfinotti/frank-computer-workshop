@@ -55,7 +55,7 @@ Node antigo. Por ora é só aviso; trocar de versão quando o aviso virar erro.
 
 ## Tempos medidos
 - `npm run unit`: cerca de 0,3 s com o capítulo 1 (13/12/2026, nuvem).
-- `npm run browser`: ainda não medido (a nuvem do Claude não tem navegador; ver ACHADOS 2).
+- `npm run browser`: cerca de 44 s no GitHub (13/12/2026, commit `608b3ad`); a execução inteira, com a instalação do navegador, cerca de 1,5 min.
 
 ## Ainda não feito, e por quê
 - Comparar as fotos pixel a pixel com fotos aprovadas: as letras mudam de uma máquina para
