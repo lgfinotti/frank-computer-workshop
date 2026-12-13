@@ -18,6 +18,13 @@ export const ui = {
   restartNow: ['Start the moments over', 'Recomeçar os momentos'],
   redo: ['Do it again', 'Fazer de novo'],
   openPart: ['Open “{name}”', 'Abrir «{name}»'],
+  // Chapter 5: Tico's little grid in the opening review, and the drawing screen on the workbench.
+  moveForward: ['Forward', 'Avance'],
+  moveRight: ['Turn right', 'Vire à direita'],
+  moveLeft: ['Turn left', 'Vire à esquerda'],
+  movesSoFar: ['Orders: {list}', 'Ordens: {list}'],
+  noMoves: ['No orders yet', 'Nenhuma ordem ainda'],
+  ticoDrawing: ['Tico on the drawing: column {x}, row {y}', 'Tico no desenho: coluna {x}, linha {y}'],
   challenge: ['Challenge', 'Desafio'],
   challengeAsk: ['You did it in the lab. One last question:', 'Você fez no laboratório. Só mais uma pergunta:'],
   done: ['Challenge complete', 'Desafio cumprido'],

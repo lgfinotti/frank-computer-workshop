@@ -3,7 +3,8 @@
 // workbench mission, the closing scene and the optional lock. Everything added to the page
 // carries data-expansion, so the tests can set it aside and compare the rest with the original.
 import { lessons } from '../lessons.js';
-import { Board } from '../board.js';
+import { Board, starterProgram } from '../board.js';
+import { turtleDrawing } from '../drawings.js';
 import { escapeHTML } from '../lab-ui.js';
 import { getLanguage, t } from '../i18n.js';
 import { formatInstruction, instruction, Machine } from '../machine.js';
@@ -11,11 +12,12 @@ import { chapter1 } from './chapter1.js';
 import { chapter2 } from './chapter2.js';
 import { chapter3 } from './chapter3.js';
 import { chapter4 } from './chapter4.js';
+import { chapter5 } from './chapter5.js';
 import { Challenge, Mission, Scene, boardView, stepCPUPhase } from './rounds.js';
 import { createStore } from './store.js';
 import { fill, pick, reactions, ui } from './text.js';
 
-const chapters = [chapter1, chapter2, chapter3, chapter4];
+const chapters = [chapter1, chapter2, chapter3, chapter4, chapter5];
 const speakers = { Lumi: 'Lumi the firefly', Tico: 'Tico the turtle', Nori: 'Nori the otter' };
 let browserStorage;
 try { browserStorage = window.localStorage; } catch { /* Practice still works for this visit. */ }
@@ -119,7 +121,8 @@ export function mountPractice(lesson, challengeAside, entry) {
     lesson.querySelector('.eyebrow').insertAdjacentHTML('beforebegin', `<section class="x-panel x-scene" data-expansion>
       <p class="eyebrow">${say(ui.opening)}</p>${story(chapter.opening)}</section>`);
     const opening = lesson.querySelector('.x-scene');
-    // Chapter 4's review is played on Nori's four lights; the others on the Glowbox.
+    // Chapter 4's review is played on Nori's four lights, chapter 5's on Tico's little grid;
+    // the others on the Glowbox.
     if (chapter.review?.board) mountExtra(opening, chapter.review, { where: 'append', open: true });
     else if (chapter.review) mountWorkbench(opening, chapter.review, chapter.review.name, 'append');
   }
@@ -236,7 +239,9 @@ export function mountPractice(lesson, challengeAside, entry) {
     nav.querySelector('.x-wait').textContent = pick(ui.markWaits);
   }, true);
 
-  if (chapter.mission.after === entry.id) mountWorkbench(lab, chapter.mission, 'mission-' + chapter.mission.number, 'afterend', chapter.closing);
+  if (chapter.mission.after === entry.id) {
+    mountWorkbench(lab, chapter.mission, 'mission-' + chapter.mission.number, 'afterend', chapter.closing, chapter.free);
+  }
   drawMoment();
   drawChallenge();
 }
@@ -275,7 +280,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   const part = remember(extras, id, () => ({
     scene: new Scene(spec), challenge: spec.challenge ? new Challenge(spec.challenge, store.isDone(id)) : null,
     bits: (spec.lights ?? []).map(() => 0), machine: null, lines: null, key: null,
-    start: null, position: null, back: 0, forward: 0
+    start: null, position: null, back: 0, forward: 0, tico: null
   }));
   const { scene, bits } = part;
   let { challenge } = part;
@@ -283,6 +288,7 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   if (!challenge && store.isDone(id) && !scene.position) scene.position = scene.queue.length;
   const orders = spec.board === 'orders';
   const path = spec.board === 'path';
+  const grid = spec.board === 'grid';
   const html = `<section class="x-panel x-extra${open ? ' x-review' : ''}" data-expansion data-x-part="${id}"${open ? '' : ' hidden'} aria-label="${say(spec.title)}">
       <p class="eyebrow">${say(spec.title)}</p>
       <div class="x-board" role="group" aria-label="${say(spec.title)}"></div>
@@ -314,9 +320,20 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     part.start = part.position = start ?? spec.rounds[0].start;
     part.back = part.forward = 0;
   }
-  const load = () => orders ? loadOrders() : path ? loadPlanks() : null;
+  // Tico's little grid (chapter 5's review): each moment starts him again in the middle.
+  function loadGrid() {
+    const key = String(scene.position);
+    if (part.key === key && part.tico) return;
+    part.key = key;
+    part.tico = { x: spec.grid.x, y: spec.grid.y, heading: 0, moves: [] };
+  }
+  const load = () => orders ? loadOrders() : path ? loadPlanks() : grid ? loadGrid() : null;
 
   const state = () => {
+    if (grid) {
+      const { x, y, heading, moves } = part.tico;
+      return { x, y, heading, moves: moves.join() };
+    }
     if (path) {
       const { start, position, back, forward, key } = part;
       return { program: key === 'challenge' ? 'challenge' : 'moment', start, position, back, forward };
@@ -356,6 +373,36 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
         <button type="button" class="button" data-x-again>${say(ui.startAgain)}</button></div>`;
   }
 
+  // Tico on a small grid, his nose an arrow; forward stops at the edge.
+  function drawGrid() {
+    const { x, y, heading, moves } = part.tico;
+    const { columns, rows } = spec.grid;
+    const arrow = ['→', '↓', '←', '↑'][heading];
+    const cells = Array.from({ length: columns * rows }, (_, index) => {
+      const here = index % columns === x && Math.floor(index / columns) === y;
+      return `<li class="x-cell"${here ? ' aria-current="true"' : ''}>${here ? face('Tico') + `<span class="x-nose">${arrow}</span>` : ''}</li>`;
+    }).join('');
+    const said = { forward: ui.moveForward, right: ui.moveRight, left: ui.moveLeft };
+    const full = moves.length >= 6;
+    board.innerHTML = `<ol class="x-grid" style="--columns: ${columns}">${cells}</ol>
+      <p class="x-signal">${moves.length ? say(ui.movesSoFar, { list: moves.map(move => pick(said[move])).join(', ') }) : say(ui.noMoves)}</p>
+      <div class="x-choices">${['forward', 'right', 'left'].map(move =>
+        `<button type="button" class="button" data-x-move="${move}"${full ? ' disabled' : ''}>${say(said[move])}</button>`).join('')}
+        <button type="button" class="button" data-x-again>${say(ui.startAgain)}</button></div>`;
+  }
+
+  function move(kind) {
+    const tico = part.tico;
+    tico.moves.push(kind);
+    if (kind === 'right') tico.heading = (tico.heading + 1) % 4;
+    else if (kind === 'left') tico.heading = (tico.heading + 3) % 4;
+    else {
+      const [dx, dy] = [[1, 0], [0, 1], [-1, 0], [0, -1]][tico.heading];
+      tico.x = Math.min(Math.max(tico.x + dx, 0), spec.grid.columns - 1);
+      tico.y = Math.min(Math.max(tico.y + dy, 0), spec.grid.rows - 1);
+    }
+  }
+
   function drawLights() {
     const { pattern, number } = state();
     board.innerHTML = `<div class="x-choices">${spec.lights.map((weight, index) =>
@@ -369,11 +416,12 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   }
 
   function draw() {
-    if (orders || path) {
+    if (orders || path || grid) {
       load();
       check(state());
       if (orders) drawOrders();
-      else drawPlanks();
+      else if (path) drawPlanks();
+      else drawGrid();
     } else drawLights();
     showMoment(moment, scene, spec);
     if (!challenge) {
@@ -390,9 +438,10 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   section.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const { xLight, xChoice, xChallenge, xStep } = button.dataset;
-    const changes = xLight !== undefined || xStep !== undefined || 'xRun' in button.dataset || 'xAgain' in button.dataset;
+    const { xLight, xChoice, xChallenge, xStep, xMove } = button.dataset;
+    const changes = xLight !== undefined || xStep !== undefined || xMove !== undefined || 'xRun' in button.dataset || 'xAgain' in button.dataset;
     if (xLight !== undefined) bits[xLight] = 1 - bits[xLight];
+    else if (xMove !== undefined) move(xMove);
     else if (xStep !== undefined) {
       part.position += xStep === 'back' ? -1 : 1;
       part[xStep]++;
@@ -454,11 +503,13 @@ const rules = { both: 'Both A and B', either: 'A or B, or both', dark: 'When A i
 const drawer = [['capture', 'Capture signal in RAM'], ['flash', 'Save RAM to flash'], ['restore', 'Restore flash into RAM']];
 // Akita's clock and CPU on the workbench, with his button names, and the phase step of his CPU lessons.
 const cpuButtons = [['load-cpu', 'Load number from RAM'], ['phase', 'Step phase'], ['clock', 'Tap clock once']];
+// Akita's drawing screen on the workbench (chapter 5), with his starting drawing and button names.
+const drawingButtons = [['draw-load', 'Load from CPU output'], ['draw-command', 'Step a drawing command']];
 
 // A workbench session on that Glowbox: chapter 1's mission, the opening reviews and the
 // missions of chapters 2 to 4. The spec says which controls the child gets (chapter 1 used the
 // first five). A step with a guess (chapter 4) asks it first and shows what came out after.
-function mountWorkbench(anchor, spec, id, where, closing = null) {
+function mountWorkbench(anchor, spec, id, where, closing = null, free = null) {
   const controls = spec.controls ?? ['lamp', 'power', 'a', 'b', 'rules'];
   const review = !spec.number;
   const title = review ? say(ui.review) : say(ui.mission, { number: spec.number });
@@ -478,7 +529,8 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
     if (mission.finished) {
       box.innerHTML = (review ? `<p class="x-done">✓ ${say(ui.reviewDone)}</p>`
         : `<p class="x-done">✓ ${say(ui.missionDone)}</p><p class="eyebrow">${say(ui.closing)}</p>${story(closing)}`) +
-        `<div class="x-choices"><button type="button" class="button" data-x-board="redo">${say(ui.redo)}</button></div>`;
+        `<div class="x-choices"><button type="button" class="button" data-x-board="redo">${say(ui.redo)}</button></div>` +
+        (free ? freeHTML(free) : '');
       return;
     }
     const { step } = mission;
@@ -513,6 +565,7 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
             `<button type="button" class="button" data-x-board="${action}">${t(label)}</button>`).join('')}</div>` : ''}
         ${has('rules') ? `<div class="x-choices" role="group" aria-label="${say(ui.rule)}">${Object.entries(rules).map(([key, label]) =>
           toggle('rule-' + key, t(label), view.rule === key)).join('')}</div>` : ''}
+        ${has('drawing') ? drawingHTML(board, view) : ''}
         ${has('cpu') ? `<p class="x-signal">${t('Accumulator')}: <strong>${cpu?.acc ?? '—'}</strong> · ${t('CPU output')}: <strong>${view.output ?? '—'}</strong></p>
           <p class="x-signal">${t('Next instruction')}: <strong>${cpu && !cpu.halted ? escapeHTML(formatInstruction(board.cpu.current ?? board.cpu.program[board.cpu.pc])) : '—'}</strong> ·
             ${escapeHTML(t('Next phase: {phase}', { phase: t(cpu?.phase ?? 'Fetch') }))}</p>
@@ -551,33 +604,69 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
     if (action === 'load-cpu') board.startCPU();
     if (action === 'phase') stepCPUPhase(board);
     if (action === 'clock') board.stepCPU();
+    if (action === 'draw-load') board.loadDrawing(starterProgram());
+    if (action === 'draw-command') board.stepDrawing(true);
     if (action === 'show' && mission.show(boardView(board)) && mission.finished) store.complete(id);
     if (action === 'next' && mission.next() && mission.finished) store.complete(id);
     draw();
     const again = box.querySelector(`[data-x-board="${action}"]`);
     (again ?? box).focus({ preventScroll: true });
   });
+  // The free project waits for a grown-up, who confirms it in the guide.
+  if (free) document.addEventListener('x-free', function redraw() {
+    if (!section.isConnected) document.removeEventListener('x-free', redraw);
+    else draw();
+  });
   draw();
+}
+
+// Akita's drawing screen: his starting drawing uses the number in the CPU's window.
+function drawingHTML(board, view) {
+  const { drawing } = view;
+  return `<div class="x-drawing">${board.drawing ? turtleDrawing(board.drawing, null, true) : ''}</div>
+    <p class="x-signal">${drawing ? say(ui.ticoDrawing, { x: drawing.x, y: drawing.y }) : escapeHTML(t('Waiting for a CPU output'))}</p>
+    <p class="x-signal"><code>${escapeHTML(starterProgram().replace(/\n/g, ' · '))}</code></p>
+    <div class="x-choices" role="group" aria-label="${t('Drawing screen')}">${drawingButtons.map(([action, label]) =>
+      `<button type="button" class="button" data-x-board="${action}">${t(label)}</button>`).join('')}</div>`;
+}
+
+// The plan's lesson 21b, after the closing: the child's letter on the station's map.
+function freeHTML(free) {
+  const confirmed = store.isDone(free.name);
+  return `<div class="x-free" data-x-free><p class="eyebrow">${say(free.title)}</p>${story(free.lines)}
+    <p class="${confirmed ? 'x-done' : 'x-count'}">${confirmed ? '✓ ' + say(free.confirmed) : say(free.waiting)}</p></div>`;
 }
 
 // The adult guide: the lock switch, and for chapter lessons what the moments and the check do.
 function extendGuide(content) {
   if (!content || content.querySelector('.x-guide')) return;
   const id = location.hash.slice(1);
-  const data = chapterOf(id)?.lessons[id];
+  const chapter = chapterOf(id);
+  const data = chapter?.lessons[id];
   const part = data?.extra ?? data?.detour;
+  const free = chapter?.free && chapter.mission.after === id ? chapter.free : null;
   content.insertAdjacentHTML('beforeend', `<section class="x-guide" data-expansion>
     ${data ? `<h4>${say(ui.guideRounds)}</h4><p>${say(data.guide)}</p>
       <h4>${say(ui.guideCheck)}</h4><p>${say(data.challenge.checks)}</p>` : ''}
     ${part ? `<h4>${say(part.title)}</h4><p>${say(part.guide)}</p>
       ${part.challenge ? `<p>${say(part.challenge.checks)}</p>` : ''}` : ''}
+    ${free ? `<h4>${say(free.title)}</h4><p>${say(free.guide)}</p><p class="x-release">${releaseHTML(free)}</p>` : ''}
     <h4>${say(ui.lockTitle)}</h4>
     <label class="x-lock"><input type="checkbox"${store.locked ? ' checked' : ''}> ${say(ui.lockLabel)}</label>
     <p>${say(ui.lockNote)}</p></section>`);
   content.querySelector('.x-lock input').addEventListener('change', event => {
     store.locked = event.target.checked;
   });
+  content.querySelector('.x-release')?.addEventListener('click', event => {
+    if (!event.target.closest('button[data-x-release]')) return;
+    store.complete(free.name);
+    event.currentTarget.innerHTML = releaseHTML(free);
+    document.dispatchEvent(new CustomEvent('x-free'));
+  });
 }
+
+const releaseHTML = free => store.isDone(free.name) ? `✓ ${say(free.confirmed)}`
+  : `<button type="button" class="button" data-x-release>${say(free.release)}</button>`;
 
 const guideContent = document.querySelector('#guide-content');
 if (guideContent) {

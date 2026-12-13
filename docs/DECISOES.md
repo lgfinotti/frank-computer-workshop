@@ -2,6 +2,22 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: capítulo 5
+- "Vamos ao capítulo 5". Numa branch nova, `claude/oficina-capitulo-5`, em cima da do treino
+  (PR 5), pelo plano, sem mexer na ordem nem nas lições do Akita.
+- Aplicado o que ele pediu nos capítulos anteriores: os nomes (programa, laço) chegam depois
+  da cena; quem já entende um conceito pode seguir sem ser obrigado a repetir; os botões de
+  treinar de novo valem também aqui.
+- Só o REPITA é conceito que a criança pode já conhecer de fora (a escola, outro jogo). Por
+  isso «Repita um padrão» começa com a Lumi e o Tico achando cansativo digitar a mesma ordem
+  quatro vezes, e o Tico pergunta se a criança já sabe fazer o computador repetir ordens.
+  «Ainda não» segue os momentos. «Sei, sim» ganha o convite do Tico para experimentar o REPITA
+  com eles mesmo assim, ou ir direto ao desafio do quadrado. Os outros conceitos do capítulo
+  (onde o Tico para, o que muda em cada passo de instrução) são da máquina do Akita, e só se
+  aprendem jogando.
+- Projeto livre 21b do plano: a criança desenha a primeira letra do nome e um adulto confirma
+  no Guia para adultos («Vi a letra»), sem nota nem ponto. Fica depois do fecho da missão.
+
 ## 2026-12-13: a etapa dos negativos vai para a hora do SOMAR −1, e a criança escolhe
 - Pergunta do Leandro: "Bom, mas está coerente com a história? Ficou natural ou forçado? E
   caso a criança já entenda o conceito? O que faz mais sentido, sair tratando de número

@@ -1,5 +1,6 @@
 // The logic of a scene's moments, a checked challenge and a workbench mission.
 // No page here: the tests play whole scenes with plain lab states.
+import { SIGNAL, X, Y } from '../machine.js';
 
 // One lesson's moments, one at a time. A moment the guess missed comes back once at the end.
 export class Scene {
@@ -41,7 +42,10 @@ export class Scene {
     if (!this.forking) return;
     const { fork } = this.round;
     const options = this.inviting ? fork.invite.choices : fork.choices;
-    if (options.some(option => option.id === id)) this.ways.set(this.index, id);
+    if (!options.some(option => option.id === id)) return;
+    this.ways.set(this.index, id);
+    // A way in `skip` goes straight to the challenge (chapter 5: “I already know how to repeat”).
+    if (fork.skip?.includes(id)) this.position = this.queue.length;
   }
 
   // The child picks a guess. A talk moment answers at once; a lab moment waits for the lab.
@@ -119,6 +123,13 @@ export class Challenge {
 // The three switches make Akita's three-bit signal: A is worth 4, B 2, C 1. RAM and flash
 // are the memory drawer of chapter 3 (null while empty). The CPU and its window (output) are
 // chapter 4's clock and CPU, with the phase that comes next, as Akita's labs show it.
+// Whole drawing commands finished: Akita's machine numbers each command's instructions with its group.
+// The final HALT has no group, so standing on it means every command is done.
+const commandsDone = machine => {
+  const next = machine.program[machine.pc]?.group;
+  return machine.halted || next == null ? Math.max(0, ...machine.program.map(item => item.group ?? 0)) : next - 1;
+};
+
 export const boardView = board => ({
   power: board.state.power, rule: board.state.rule,
   a: Boolean(board.state.switches[0]), b: Boolean(board.state.switches[1]), c: Boolean(board.state.switches[2]),
@@ -127,6 +138,13 @@ export const boardView = board => ({
     input: board.state.cpuInput, pc: board.cpu.pc, acc: board.cpu.acc, halted: board.cpu.halted,
     phase: board.cpu.halted ? 'Stopped' : board.cpu.phase, last: board.cpu.last?.op ?? null,
     next: board.cpu.halted ? null : (board.cpu.current ?? board.cpu.program[board.cpu.pc]).op
+  },
+  // Chapter 5's drawing screen: the number it was loaded with, Tico's square, the signal in its
+  // RAM, the last command carried out and how many squares are lit. `tested` counts the parts.
+  tested: board.state.tested,
+  drawing: board.drawing && {
+    input: board.state.drawInput, x: board.drawing.ram[X], y: board.drawing.ram[Y], signal: board.drawing.ram[SIGNAL],
+    halted: board.drawing.halted, done: commandsDone(board.drawing), lit: board.drawing.pixels.reduce((count, bit) => count + bit, 0)
   }
 });
 

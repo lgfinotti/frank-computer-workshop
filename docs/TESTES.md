@@ -97,6 +97,18 @@ Da pasta `tests/`:
   para a contagem» sem as tábuas; se errar a contagem, as tábuas abrem e o «Próximo» espera por elas. No tablet, nas duas línguas, nada
   passa da largura da tela.
 
+- `unit/chapter5.test.mjs`: o capítulo 5 sem navegador. Lições na ordem (5, 5 e 4 momentos),
+  revisão de 3, missão de 6 com palpite; textos nas duas línguas e até 20 palavras; só Lumi,
+  Tico e Nori; o mesmo programa em português ou inglês; cada lição jogada até o fim numa
+  cópia da mesa de texto do Akita; programa e laço só depois da cena; os três desafios; a
+  pergunta do REPITA («Sei, sim» pode ir direto ao desafio); a revisão no quadradinho; a
+  missão na Caixa-Luz do Akita, contando comandos inteiros de desenho; o projeto livre.
+- `browser/chapter5.test.mjs`: o capítulo 5 jogado em português, digitando os programas no
+  laboratório do Akita: revisão, momentos, desafios, pontes, a missão, o fecho e o projeto
+  livre confirmado no Guia, que fica guardado depois de recarregar. Quem já sabe repetir
+  ordens vai direto ao desafio. Um momento não fecha só digitando. Os botões de treinar de
+  novo no capítulo 5. No tablet, nas duas línguas, nada passa da largura da tela.
+
 ## No GitHub
 `.github/workflows/portao.yml` roda `npm run unit` e `npm run browser` a cada envio e guarda
 as fotos das telas como anexo da execução ("telas"). Lá, um navegador que falta faz o teste

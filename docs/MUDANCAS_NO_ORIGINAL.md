@@ -6,7 +6,7 @@ entre crases. O `README.md` nunca muda.
 
 Para ver tudo o que mudou: `git diff d5f5f20 -- app.js lab-ui.js labs.js story-labs.js`.
 
-Somando tudo: 4 arquivos, 18 linhas acrescentadas e 3 trocadas (só os `import`).
+Somando tudo: 4 arquivos, 20 linhas acrescentadas e 3 trocadas (só os `import`).
 
 ## `lab-ui.js` (2026-12-13)
 - Nova função `report(root, state)`, de uma linha, ao lado de `bind`. O laboratório avisa
@@ -37,6 +37,13 @@ Somando tudo: 4 arquivos, 18 linhas acrescentadas e 3 trocadas (só os `import`)
   (2026-12-13, capítulo 4).
 - Por quê: os momentos do capítulo 4 leem a fase, o próximo endereço, o acumulador e a saída,
   e o desafio dos saltos vê de qual endereço a máquina pulou.
+- No laboratório de texto do Tico (`turtle`, lições «Digite o caminho», «Repita um padrão» e
+  «Abra a máquina»), uma instrução de duas linhas no fim de `update()`: `report(root, { mode,
+  source, x, y, heading, acc, pc, phase, halted, last, lit })`, em que `source` é o programa
+  carregado e `lit` é quantas casas da tela estão acesas (2026-12-13, capítulo 5).
+- Por quê: até aqui esse laboratório não avisava o próprio estado. Os momentos do capítulo 5
+  leem onde o Tico parou, para onde o nariz aponta, quantas casas acenderam e o que mudou em
+  cada passo de instrução (RAM ou tela).
 
 ## `story-labs.js` (2026-12-13)
 - `import` ganhou `report`.

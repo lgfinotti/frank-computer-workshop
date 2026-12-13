@@ -20,13 +20,35 @@ Atualizado em 2026-12-13.
   «Busque, entenda, faça», «Pule ou volte» e «Desenhe com bits», a lição-ponte «Ordens em
   palavras» dentro de «Oriente Tico», a etapa «Atrás do zero» (números negativos) dentro de
   «Pule ou volte», desafios, pontes, Missão de bancada 4 e fecho.
-- Próximo: o capítulo 5.
 - Branch `claude/oficina-treino`, feita em cima da do capítulo 4 (PR próprio, que aponta
   para a branch do capítulo 4): treinar de novo qualquer etapa passada, com botões em cada
   lição (escolha do Leandro, 13/12). «Recomeçar os momentos» aparece assim que um momento
   ficou para trás; o desafio cumprido, o das partes depois da lição, a missão e a revisão da
   Caixa-Luz ganham «Fazer de novo»; «Pule ou volte» ganha «Abrir «Atrás do zero»» depois do
   desafio. Nada do que foi cumprido é desmarcado, e não há nota, ponto ou coleção.
+- Branch `claude/oficina-capitulo-5`, feita em cima da do treino (PR próprio, que aponta para
+  a branch do treino): o capítulo 5 («Desenhe o caminho de volta»): revisão de abertura no
+  quadradinho do Tico, momentos de «Digite o caminho», «Repita um padrão» e «Abra a máquina»,
+  desafios, pontes, Missão de bancada 5 (a Caixa-Luz fica completa), fecho e o projeto livre
+  21b. É o último capítulo do plano.
+
+## Escolhas do capítulo 5 (para o Leandro conferir)
+- O laboratório de texto do Akita não avisava o estado. Uma instrução de duas linhas em
+  `labs.js` resolve (ver `MUDANCAS_NO_ORIGINAL.md`).
+- Os momentos leem o programa que a criança digitou, em português ou inglês (AVANCE e
+  FORWARD valem o mesmo). Cada momento só fecha quando o programa roda; digitar não basta.
+- «Repita um padrão» pergunta antes se a criança já sabe fazer o computador repetir ordens
+  (ver `DECISOES.md`). Quem diz que sabe pode ir direto ao desafio.
+- O desafio de «Repita um padrão» pede um quadrado com REPITA e depois um maior mudando só o
+  tamanho do lado; o de «Abra a máquina» pede o AVANCE 1 uma instrução por vez até a casa
+  acender (o sétimo passo).
+- A revisão de abertura é num quadradinho de 5 por 5, com o Tico e três botões (Avance, Vire
+  à direita, Vire à esquerda): a criança diz antes para onde o nariz vai apontar.
+- A Missão de bancada 5 usa a tela de desenho da bancada do Akita (a etapa 5 dele), com o
+  desenho inicial dele (AVANCE SINAL, DIREITA 90, AVANCE 2). Cada passo pede o palpite antes.
+  No fim, a Caixa-Luz está completa.
+- O projeto livre 21b aparece depois do fecho e espera um adulto. O Guia para adultos de
+  «Abra a máquina» tem o botão «Vi a letra». Nada é corrigido nem pontuado.
 
 ## Escolhas do capítulo 4 (para o Leandro conferir)
 - O plano pede três mudanças na trilha do Akita (rota antes do relógio, lição-ponte 14b,
@@ -108,6 +130,6 @@ Atualizado em 2026-12-13.
 - Proteger a `main` (aceitar junção só com o portão verde) é ajuste do Leandro no GitHub.
 
 ## Onde fica cada coisa
-- Conteúdo novo: `expansion/` (`chapter1.js` a `chapter4.js` são os capítulos; `practice.js` desenha na página).
+- Conteúdo novo: `expansion/` (`chapter1.js` a `chapter5.js` são os capítulos; `practice.js` desenha na página).
 - Testes: `tests/` (ver `TESTES.md`).
 - Regras: `AGENTS.md` (e `CLAUDE.md`, que aponta para ele).

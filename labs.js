@@ -292,6 +292,8 @@ function turtle(root, mode, draft) {
     ui.get('run').disabled = machine.halted;
     ui.label('run', t(timer !== null ? 'Pause' : 'Run'));
     ui.status(message || machine.message);
+    report(root, { mode, source: loadedSource, x: machine.ram[0], y: machine.ram[1], heading: machine.ram[2], acc: machine.acc,
+      pc: machine.pc, phase: machine.phase, halted: machine.halted, last: machine.last?.op ?? null, lit: machine.pixels.reduce((count, bit) => count + bit, 0) });
   }
   editor.addEventListener('input', () => {
     editor.dataset.edited = '';

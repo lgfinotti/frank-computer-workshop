@@ -89,6 +89,21 @@ Só o que acontece entre as cenas que já existem.
 - Fecho: a Caixa-Luz pensou sozinha, e a Nori quer que o número diga ao Tico quanto andar
   (o capítulo 5).
 
-Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js`, `expansion/chapter3.js`, `expansion/chapter4.js` (falas, momentos,
+## O que a expansão conta (capítulo 5)
+- Abertura: o Tico está pronto para reabrir a estação, e a máquina pode desenhar o caminho de
+  volta. Antes das lições, uma revisão no quadradinho do Tico (para onde o nariz aponta) e na
+  ordem das fases.
+- Pontes: o caminho digitado → os mesmos lados se repetem ("Deve ter um jeito mais curto!")
+  → abrir a máquina e ver um passo por dentro → a Caixa-Luz ganha a tela, e o número da CPU
+  diz ao Tico quanto andar.
+- Nomes depois da situação: programa (depois de o Tico cumprir três ordens digitadas), laço
+  (depois de o REPITA desenhar o quadrado sem digitar tudo de novo).
+- Missão de bancada 5: a CPU manda 3, o desenho do Akita anda 3 casas com AVANCE SINAL, vira,
+  anda 2; depois a criança manda 4 e o primeiro AVANCE anda 5. A Caixa-Luz está completa.
+- Fecho: "Meu caminho de volta está na tela. A estação pode reabrir!" (Tico).
+- Projeto livre 21b: a criança deixa a primeira letra do nome no mapa da estação, como
+  assinatura de quem ajudou. Um adulto vê e confirma no Guia.
+
+Os textos exatos ficam em `expansion/chapter1.js`, `expansion/chapter2.js`, `expansion/chapter3.js`, `expansion/chapter4.js`, `expansion/chapter5.js` (falas, momentos,
 desafios, revisão, missão) e `expansion/text.js` (botões e avisos). Os testes conferem o tamanho das falas, as duas
 línguas e que só Lumi, Tico e Nori falam.

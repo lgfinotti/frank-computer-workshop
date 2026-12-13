@@ -32,3 +32,11 @@
 .x-plank > span { grid-row: 2; }
 .x-zero { border: 2px solid #5b387d; background: var(--white); }
 .x-plank[aria-current] { background: var(--mint); }
+/* Chapter 5: Tico's little grid in the opening review, the drawing screen on the workbench, the free project. */
+.x-grid { display: grid; grid-template-columns: repeat(var(--columns), 44px); gap: 3px; margin: 0; padding: 0; list-style: none; }
+.x-cell { position: relative; display: grid; place-items: center; height: 44px; border: 1px solid #decee8; border-radius: 7px; background: #f3e7d4; }
+.x-cell[aria-current] { background: var(--mint); }
+.x-cell > svg { width: 30px; height: 30px; }
+.x-nose { position: absolute; right: 2px; bottom: 0; font: 800 14px/1 var(--mono); color: #5b387d; }
+.x-drawing svg { display: block; width: min(100%, 240px); height: auto; }
+.x-free { margin-top: 14px; }
