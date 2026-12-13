@@ -107,6 +107,7 @@ function memory(root) {
     ui.label('input', t('Input: {bit}', { bit: input }));
     ram.forEach((_, index) => ui.toggle('address-' + index, address === index));
     ui.status(message || t('Reading address {address}. Stored bit: {bit}.', { address, bit: ram[address] }));
+    report(root, { ram: [...ram], address, input });
   }
   bind(root, id => {
     let message;
@@ -143,6 +144,7 @@ function persistence(root) {
     ui.get('save').disabled = !powered || working === null;
     ui.get('load').disabled = !powered || saved === null;
     ui.status(message);
+    report(root, { powered, working, saved });
   }
   bind(root, id => {
     if (id === 'edit') {

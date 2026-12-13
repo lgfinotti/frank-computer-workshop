@@ -128,6 +128,7 @@ export function latch(root) {
     ui.stage.querySelector('.flag-circuit').innerHTML = latchDrawing(Number(up));
     ui.get('release').disabled = !pressed;
     ui.status(message || t('The flag is {state}. Let go or choose the other signal.', { state: t(up ? 'raised' : 'lowered') }));
+    report(root, { up, pressed });
   };
   bind(root, id => {
     if (id === 'release') {

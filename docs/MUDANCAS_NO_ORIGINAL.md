@@ -6,7 +6,7 @@ entre crases. O `README.md` nunca muda.
 
 Para ver tudo o que mudou: `git diff d5f5f20 -- app.js lab-ui.js labs.js story-labs.js`.
 
-Somando tudo: 4 arquivos, 12 linhas acrescentadas e 2 trocadas (só os `import`).
+Somando tudo: 4 arquivos, 15 linhas acrescentadas e 2 trocadas (só os `import`).
 
 ## `lab-ui.js` (2026-12-13)
 - Nova função `report(root, state)`, de uma linha, ao lado de `bind`. O laboratório avisa
@@ -25,6 +25,12 @@ Somando tudo: 4 arquivos, 12 linhas acrescentadas e 2 trocadas (só os `import`)
   `report(root, { a, b, carry, sum })` (2026-12-13, capítulo 2).
 - Por quê: os momentos do capítulo 2 leem o número, o padrão, o livro aberto e as caixas e
   soltas que o laboratório mostra.
+- No laboratório `memory` («Armários»), uma linha no fim de `update()`:
+  `report(root, { ram: [...ram], address, input })` (2026-12-13, capítulo 3).
+- No laboratório `persistence` («Quando a energia cai»), uma linha no fim de `update()`:
+  `report(root, { powered, working, saved })` (2026-12-13, capítulo 3).
+- Por quê: os momentos do capítulo 3 leem o que está em cada armário, a porta escolhida, a
+  RAM de trabalho e a cópia na flash.
 
 ## `story-labs.js` (2026-12-13)
 - `import` ganhou `report`.
@@ -32,6 +38,9 @@ Somando tudo: 4 arquivos, 12 linhas acrescentadas e 2 trocadas (só os `import`)
 - No `storyGate` (portas E, OU, NÃO e NÃO + E), uma linha no fim de `update()`:
   `report(root, { a, b, outcome, tested: [...tests.keys()] })`.
 - Por quê: as lições 2 a 6 conferem os casos testados e o resultado de cada um.
+- No `latch` («A bandeira fica no alto»), uma linha no fim de `update()`:
+  `report(root, { up, pressed })` (2026-12-13, capítulo 3).
+- Por quê: os momentos e o desafio seguem subir, soltar e baixar.
 
 ## `app.js` (2026-12-13)
 - Um `import` de `mountPractice` (de `expansion/practice.js`).
