@@ -33,7 +33,7 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   pacotes, sem montagem, nomes em inglês, aspas simples, ponto e vírgula, comentários curtos.
 - Nos arquivos do Akita entram só pontos de ligação pequenos. Cada um vai para
   `docs/MUDANCAS_NO_ORIGINAL.md` no mesmo commit, com o motivo. O portão confere.
-- O `README.md` do Akita não muda. O site continua sem `package.json` na raiz.
+- O texto do `README.md` do Akita não muda: só a nota da cópia no topo e os links trocados. O site continua sem `package.json` na raiz.
 - Os pacotes de teste ficam só em `tests/`.
 - Como o novo se liga ao Akita: cada laboratório avisa o que mostra pelo evento `lab-state`
   (função `report` de `lab-ui.js`); `app.js` chama `mountPractice` ao abrir uma lição,

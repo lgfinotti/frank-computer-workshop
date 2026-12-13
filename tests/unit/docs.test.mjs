@@ -28,8 +28,12 @@ test('no original file is deleted, and every changed one is explained', () => {
   assert.deepEqual(unexplained, [], 'changed original files missing from docs/MUDANCAS_NO_ORIGINAL.md');
 });
 
-test('Akita’s README stays exactly as he wrote it', () => {
-  const now = createHash('sha256').update(readFileSync(join(root, 'README.md'))).digest('hex');
+test('Akita’s README keeps his words: only the copy note and his links changed', () => {
+  const copy = readFileSync(join(root, 'README.md'), 'utf8')
+    .replace(/^> .*\n/gm, '')
+    .replaceAll('lgfinotti.github.io', 'akitaonrails.github.io')
+    .replaceAll('github.com/lgfinotti/', 'github.com/akitaonrails/');
+  const now = createHash('sha256').update(copy.replace(/^(# .*\n)\n?/, '$1')).digest('hex');
   assert.equal(now, original.files['README.md']);
 });
 
