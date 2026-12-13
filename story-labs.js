@@ -1,5 +1,5 @@
 import { t, words } from './i18n.js';
-import { action, bind, panel, section, tile, tiles } from './lab-ui.js';
+import { action, bind, panel, report, section, tile, tiles } from './lab-ui.js';
 import { dockScene, flagDrawing, gateDrawing, latchDrawing, relayDrawing, switchRulesDrawing, turtleDrawing } from './drawings.js';
 import { compileTurtle, instruction, Machine, X, Y } from './machine.js';
 
@@ -13,6 +13,7 @@ export function relay(root) {
     ui.toggle('battery', power);
     ui.status(t(signal ? power ? 'Switch moved. The bell rings!' : 'Switch moved. The bell has no battery.'
       : 'The control signal is off. The bell switch is open.'));
+    report(root, { signal, power });
   };
   bind(root, id => {
     if (id === 'signal') signal = !signal;
@@ -98,6 +99,7 @@ export function storyGate(root, kind) {
     peek.querySelector('.inside-gate').innerHTML = switchView + composed +
       gateDrawing(mode.symbol, firstInput, Number(b), result);
     ui.status(outcome === null ? t('Make a prediction, then test your case.') : outcomeText(outcome) + ' ' + count);
+    report(root, { a, b, outcome, tested: [...tests.keys()] });
   }
 
   bind(root, id => {

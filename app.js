@@ -3,6 +3,7 @@ import { labs } from './labs.js';
 import { getLanguage, setLanguage, t } from './i18n.js';
 import { Board } from './board.js';
 import { mountWorkbench, parts } from './workbench.js';
+import { mountPractice } from './expansion/practice.js';
 
 const trail = document.querySelector('#trail');
 const lesson = document.querySelector('#lesson');
@@ -171,6 +172,7 @@ function renderLesson(entry) {
     <p>${item.challenge}</p>
     <details><summary>${t('Show a hint')}</summary><p>${item.hint}</p></details>
     <a class="bench-lab-return" href="#build">${t(part.name)} →</a>`;
+  mountPractice(lesson, challenge, entry);
   cleanup = lab.mount(lesson.querySelector('.lab'), drafts.get(item.id));
   const mark = lesson.querySelector('#mark-complete');
   const updateMark = () => {

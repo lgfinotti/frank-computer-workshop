@@ -1,7 +1,7 @@
 import { adderDrawing, circuitDrawing, processorDrawing, turtleDrawing } from './drawings.js';
 import { Machine, arithmeticProgram, countdownProgram, compileTurtle, formatInstruction } from './machine.js';
 
-import { escapeHTML, section, tiles, tile, action, panel, bind } from './lab-ui.js';
+import { escapeHTML, section, tiles, tile, action, panel, bind, report } from './lab-ui.js';
 import { t, words } from './i18n.js';
 import { relay, storyGate, latch, clock, routeLab, instructionLab } from './story-labs.js';
 
@@ -15,6 +15,7 @@ function power(root) {
     ui.label('battery', t(connected ? 'Disconnect battery' : 'Connect battery'));
     ui.status(t(closed && connected ? 'The loop is complete. The bulb is lit!'
       : connected ? 'Switch open. The bulb is dark.' : 'Battery disconnected. The bulb is dark.'));
+    report(root, { closed, connected, lit: closed && connected });
   }
   bind(root, id => {
     if (id === 'switch') closed = !closed;
