@@ -29,7 +29,9 @@ const saved = page => page.evaluate(name => JSON.parse(localStorage.getItem(name
 async function openWith(page, done, hash) {
   await page.goto(`${server.url}?lang=pt-BR`);
   await page.evaluate(([name, list]) => localStorage.setItem(name, JSON.stringify(list)), [key, done]);
+  // Only the hash changes, so the page has to load again to read the saved list.
   await page.goto(`${server.url}?lang=pt-BR#${hash}`);
+  await page.reload();
   await page.waitForSelector('#lesson .x-practice');
 }
 
