@@ -1,0 +1,4123 @@
+{
+ "lesson order": [
+  [
+   "power",
+   "lights",
+   "Lumi"
+  ],
+  [
+   "relay",
+   "lights",
+   "Nori"
+  ],
+  [
+   "gates",
+   "lights",
+   "Lumi"
+  ],
+  [
+   "either",
+   "lights",
+   "Tico"
+  ],
+  [
+   "invert",
+   "lights",
+   "Lumi"
+  ],
+  [
+   "rules",
+   "lights",
+   "Nori"
+  ],
+  [
+   "bits",
+   "signals",
+   "Lumi"
+  ],
+  [
+   "codes",
+   "signals",
+   "Tico"
+  ],
+  [
+   "adder",
+   "signals",
+   "Lumi"
+  ],
+  [
+   "latch",
+   "memory",
+   "Nori"
+  ],
+  [
+   "memory",
+   "memory",
+   "Lumi"
+  ],
+  [
+   "storage",
+   "memory",
+   "Tico"
+  ],
+  [
+   "clock",
+   "machine",
+   "Lumi"
+  ],
+  [
+   "route",
+   "machine",
+   "Tico"
+  ],
+  [
+   "instructions",
+   "machine",
+   "Nori"
+  ],
+  [
+   "cpu",
+   "machine",
+   "Tico"
+  ],
+  [
+   "branch",
+   "machine",
+   "Lumi"
+  ],
+  [
+   "pixels",
+   "machine",
+   "Tico"
+  ],
+  [
+   "turtle",
+   "trail",
+   "Tico"
+  ],
+  [
+   "repeat",
+   "trail",
+   "Lumi"
+  ],
+  [
+   "capstone",
+   "trail",
+   "Nori"
+  ]
+ ],
+ "lesson texts": [
+  [
+   {
+    "name": "The dark station",
+    "title": "Light the station lamp",
+    "intro": "Lumi the firefly spots a dark signal station. Tico needs its lamp to find the dock. Can you close the path from the battery, through the bulb, and back?",
+    "challenge": "Make the bulb shine. Then take away the battery and see what happens.",
+    "hint": "The bulb needs a battery and an unbroken loop. Try closing the switch first.",
+    "prep": "Use the lab or an AA battery holder, a matching low-voltage bulb, wires, and a switch. Use only battery power.",
+    "teach": "Trace the complete loop together. The moving dots represent conventional current. The battery supplies energy that the bulb turns partly into light.",
+    "check": "Ask the child to point to two places where opening the loop would turn the light off.",
+    "quote": "Aha, a gap! Think the light is waiting for us on the other side?",
+    "chapterName": "Light the station",
+    "source": [
+     "PhET circuit builder",
+     "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc"
+    ]
+   },
+   {
+    "name": "A estação escura",
+    "title": "Acenda a lâmpada da estação",
+    "intro": "Lumi, a vaga-lume, avistou uma estação de sinais apagada. Tico precisa da luz para achar o cais. Você consegue fechar o caminho da bateria até a lâmpada e de volta à bateria?",
+    "challenge": "Acenda a lâmpada. Depois desconecte a bateria e veja o que acontece.",
+    "hint": "A lâmpada precisa de uma bateria e de um caminho sem interrupções. Experimente fechar o interruptor primeiro.",
+    "prep": "Use o laboratório ou um suporte para pilhas AA, uma lâmpada compatível de baixa tensão, fios e um interruptor. Use apenas pilhas.",
+    "teach": "Percorram juntos o circuito fechado. Os pontinhos em movimento representam a corrente convencional. A bateria fornece energia, e a lâmpada transforma parte dela em luz.",
+    "check": "Peça à criança que aponte dois lugares onde abrir o circuito apagaria a luz.",
+    "quote": "Opa, achei uma abertura! Será que a luz está só esperando a gente fechar o caminho?",
+    "chapterName": "Acenda a estação",
+    "source": [
+     "Simulador de circuitos PhET",
+     "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "A button far away",
+    "title": "Ring the bell from the dock",
+    "intro": "Tico has to stay at the dock. His little button can send a signal to the station, where a separate battery powers the bell. See what moves when he presses it.",
+    "challenge": "Send a signal with the bell’s battery disconnected. Did the switch move? Did the bell ring?",
+    "hint": "Look at the moving arm. The signal can move it even if the bell has no power.",
+    "prep": "Look at the two circuits separately. Ask the child to follow the control wire first, then the bell wires.",
+    "teach": "The relay is a switch moved by an electromagnet. Its coil and its switched circuit can have separate supplies. In chips, transistors usually play the role of electrically controlled switches.",
+    "check": "Ask which battery supplies the bell’s energy and which button starts the chain.",
+    "quote": "Tico, press it again. I want to watch that little arm jump!",
+    "chapterName": "Light the station",
+    "source": [
+     "Petzold’s relays and gates",
+     "https://www.codehiddenlanguage.com/Chapter08/"
+    ]
+   },
+   {
+    "name": "Um botão distante",
+    "title": "Toque a campainha lá do cais",
+    "intro": "Tico precisa ficar no cais. O botão dele manda um sinal à estação, onde outra bateria alimenta a campainha. Veja o que se move quando ele aperta o botão.",
+    "challenge": "Mande um sinal com a bateria da campainha desconectada. A chave se moveu? A campainha tocou?",
+    "hint": "Observe o braço móvel. O sinal consegue movê-lo mesmo quando falta energia para a campainha.",
+    "prep": "Olhem para os dois circuitos separadamente. Peça à criança que siga primeiro o fio de controle e depois os fios da campainha.",
+    "teach": "O relé é um interruptor movido por um eletroímã. A bobina e o circuito acionado podem ter fontes de energia separadas. Nos chips, transistores normalmente fazem o papel de interruptores controlados por sinais elétricos.",
+    "check": "Pergunte qual bateria fornece energia à campainha e qual botão dá início à sequência.",
+    "quote": "Tico, aperta de novo. Quero ver aquele bracinho saltar!",
+    "chapterName": "Acenda a estação",
+    "source": [
+     "Relés e portas lógicas, de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter08/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Both crew keys",
+    "title": "Two keys open the gate",
+    "intro": "Lumi and Tico have a key each. They agreed to open the dock gate only when both are there. Try the rule with one key, then with two.",
+    "challenge": "Test all four ways the keys can be turned. Find the only one that opens the gate.",
+    "hint": "With one key turned, the other switch still leaves a gap in the path.",
+    "prep": "Use two paper keys. Take one each. Before pressing Test, ask whether someone standing at the gate could get through.",
+    "teach": "Reveal AND after testing the everyday rule. The matching circuit has two switches in series. The gate symbol summarizes what the circuit does with two inputs and one output.",
+    "check": "Give the child a case they have not just tried, such as only Tico’s key, and ask for a spoken prediction.",
+    "quote": "I’ll go first. Want to bet my key is enough?",
+    "chapterName": "Light the station",
+    "source": [
+     "Petzold’s switches and gates",
+     "https://www.codehiddenlanguage.com/Chapter06/"
+    ]
+   },
+   {
+    "name": "As duas chaves",
+    "title": "Duas chaves abrem o portão",
+    "intro": "Lumi e Tico têm uma chave cada. Combinaram abrir o portão do cais só quando os dois estiverem lá. Teste a regra primeiro com uma chave, depois com duas.",
+    "challenge": "Teste as quatro combinações de chaves. Descubra qual é a única que abre o portão.",
+    "hint": "Com uma chave virada, o outro interruptor ainda deixa uma abertura no circuito.",
+    "prep": "Façam duas chaves de papel. Cada pessoa fica com uma. Antes de tocar em Testar, pergunte se alguém conseguiria passar pelo portão.",
+    "teach": "Apresente a porta E depois do teste da regra do cotidiano. O circuito equivalente tem dois interruptores em série. O símbolo resume o que o circuito faz com duas entradas e uma saída.",
+    "check": "Dê à criança um caso que ela ainda não acabou de testar, como só a chave do Tico, e peça uma previsão em voz alta.",
+    "quote": "Eu vou primeiro. Quer apostar que só a minha chave já dá?",
+    "chapterName": "Acenda a estação",
+    "source": [
+     "Interruptores e portas lógicas, de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter06/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Either bell button",
+    "title": "Give the bell two ways to ring",
+    "intro": "There’s a bell button on each side of the dock. A visitor should get an answer from either side. What if two visitors press at once?",
+    "challenge": "Try one visitor, then two. Does the bell still ring when both press?",
+    "hint": "Either button works by itself. Two pressed buttons also work.",
+    "prep": "Put a paper button on each side of the room. Have one person represent the bell.",
+    "teach": "OR includes the case where both inputs are on. In the physical model, switches in parallel make two possible current paths.",
+    "check": "Ask the learner how they would explain why both buttons still ring the bell.",
+    "quote": "I’ll wait on this side. Will the same bell hear you over there?",
+    "chapterName": "Light the station",
+    "source": [
+     "Petzold’s switches and gates",
+     "https://www.codehiddenlanguage.com/Chapter06/"
+    ]
+   },
+   {
+    "name": "Um botão de cada lado",
+    "title": "Toque a campainha de dois jeitos",
+    "intro": "Há um botão de cada lado do cais. Quem chegar pode tocar de qualquer lado. E se duas pessoas apertarem os botões ao mesmo tempo?",
+    "challenge": "Teste com um visitante, depois com dois. A campainha toca se apertarem juntos?",
+    "hint": "Cada botão funciona sozinho. Os dois apertados também funcionam.",
+    "prep": "Coloquem um botão de papel de cada lado do cômodo. Uma pessoa faz o papel da campainha.",
+    "teach": "A porta OU inclui o caso em que as duas entradas estão ligadas. No circuito físico, interruptores em paralelo criam dois caminhos possíveis para a corrente.",
+    "check": "Peça à criança que explique por que apertar os dois botões também funciona.",
+    "quote": "Eu espero deste lado. Será que a mesma campainha vai ouvir você daí?",
+    "chapterName": "Acenda a estação",
+    "source": [
+     "Interruptores e portas lógicas, de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter06/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "A night light",
+    "title": "Turn on the night light",
+    "intro": "The station has a sensor that says “it’s bright.” Lumi wants a lamp that lights up when it’s dark. Cover the sensor like a cloud covering the sun.",
+    "challenge": "Test the light with the sensor covered and uncovered. When does the lamp shine?",
+    "hint": "The lamp should do the opposite of the sensor signal.",
+    "prep": "Try the same prediction with a covered and uncovered flashlight, keeping the sensor and lamp separate as two roles.",
+    "teach": "The control signal means “bright.” NOT produces the opposite bit. A real powered inverter can output high when its input is low. A lit output still needs a power supply.",
+    "check": "Ask what the sensor and lamp each show if the sun comes out.",
+    "quote": "I’m great at glowing in the dark. Can this lamp learn my trick?",
+    "chapterName": "Light the station",
+    "source": [
+     "Petzold’s relays and gates",
+     "https://www.codehiddenlanguage.com/Chapter08/"
+    ]
+   },
+   {
+    "name": "Uma luz para a noite",
+    "title": "Acenda a luz noturna",
+    "intro": "A estação tem um sensor que diz «está claro». Lumi quer uma lâmpada que acenda quando escurecer. Cubra o sensor, como uma nuvem cobrindo o sol.",
+    "challenge": "Teste com o sensor coberto e descoberto. Quando a lâmpada acende?",
+    "hint": "A lâmpada deve fazer o contrário do que o sinal do sensor indica.",
+    "prep": "Façam a mesma previsão com uma lanterna coberta e descoberta. Tratem o sensor e a lâmpada como dois papéis separados.",
+    "teach": "O sinal de controle quer dizer «está claro». A porta NÃO inverte o bit. Um inversor alimentado pode ter saída alta com entrada baixa. A saída ligada ainda precisa de energia.",
+    "check": "Pergunte o que o sensor e a lâmpada mostram quando o sol aparece.",
+    "quote": "Eu adoro brilhar no escuro. Será que a lâmpada aprende meu truque?",
+    "chapterName": "Acenda a estação",
+    "source": [
+     "Relés e portas lógicas, de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter08/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Two rules together",
+    "title": "Light the path only for visitors",
+    "intro": "The night light now has company: a dock button. Tico wants the path lit when it is dark and someone presses the button.",
+    "challenge": "Test darkness with nobody there, then with a visitor. Find the only case that lights the path.",
+    "hint": "First ask “is it dark?” Then check whether that answer and the button signal are both yes.",
+    "prep": "Have one child answer “is it dark?” and pass a yes/no card to another child. The second child combines it with the visitor card.",
+    "teach": "This is a composed rule: the output of NOT feeds AND, alongside the visitor signal. Follow the intermediate wire before interpreting the final output.",
+    "check": "Ask the child to explain why darkness by itself is insufficient and where the intermediate answer goes.",
+    "quote": "I’ll check for darkness. You check for visitors. Let’s pass the answers along.",
+    "chapterName": "Light the station",
+    "source": [
+     "Petzold’s switches and gates",
+     "https://www.codehiddenlanguage.com/Chapter06/"
+    ]
+   },
+   {
+    "name": "Duas regras juntas",
+    "title": "Ilumine o caminho para visitas",
+    "intro": "A luz noturna agora tem companhia: um botão no cais. Tico quer iluminar o caminho quando estiver escuro e alguém apertar o botão.",
+    "challenge": "Teste no escuro sem ninguém, depois com uma visita. Encontre o único caso que ilumina o caminho.",
+    "hint": "Primeiro pergunte «está escuro?». Depois veja se essa resposta e o sinal do botão são ambos «sim».",
+    "prep": "Uma criança responde «está escuro?» e passa um cartão de sim ou não à outra, que combina a resposta com o cartão de visitante.",
+    "teach": "A saída da porta NÃO alimenta uma entrada da porta E. O botão do visitante alimenta a outra. Sigam o fio intermediário antes de interpretar o resultado final.",
+    "check": "Peça à criança que explique por que só escurecer não basta e para onde vai a resposta intermediária.",
+    "quote": "Eu confiro se escureceu. Você confere se tem visita. Depois juntamos as respostas.",
+    "chapterName": "Acenda a estação",
+    "source": [
+     "Interruptores e portas lógicas, de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter06/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Count in lights",
+    "title": "Send a number to Tico",
+    "intro": "Tico is too far away to hear Lumi. Their three lights have values 4, 2, and 1. He adds the values of the lights that are on.",
+    "challenge": "Send five. Then turn on just one more light to send seven.",
+    "hint": "Five is 4 + 1. Which light is still off?",
+    "prep": "Make cards with 4, 2, and 1 dots. Turn a card face down to hide its dots.",
+    "teach": "A bit has two possible values. The place of each bit determines its contribution when the pattern is read as a binary number.",
+    "check": "Ask the child to send six and explain why the light worth 1 stays off.",
+    "quote": "I bet I can flash five without using five lamps!",
+    "chapterName": "Send a signal",
+    "source": [
+     "CS Unplugged binary cards",
+     "https://www.csunplugged.org/en/topics/binary-numbers/"
+    ]
+   },
+   {
+    "name": "Conte com luzes",
+    "title": "Envie um número para Tico",
+    "intro": "Tico está longe demais para ouvir Lumi. As três luzes valem 4, 2 e 1. Ele soma o valor das luzes acesas.",
+    "challenge": "Envie cinco. Depois acenda só mais uma luz para enviar sete.",
+    "hint": "Cinco é 4 + 1. Qual luz ainda está apagada?",
+    "prep": "Façam cartões com 4, 2 e 1 pontos. Virem um cartão para baixo para esconder seus pontos.",
+    "teach": "Um bit tem dois valores possíveis. A posição do bit determina quanto ele vale quando o padrão é lido como número binário.",
+    "check": "Peça à criança para enviar seis e explicar por que a luz que vale 1 fica apagada.",
+    "quote": "Aposto que consigo piscar o cinco sem usar cinco lâmpadas!",
+    "chapterName": "Envie um sinal",
+    "source": [
+     "Cartões binários do CS Unplugged",
+     "https://www.csunplugged.org/en/topics/binary-numbers/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "A secret codebook",
+    "title": "Read the same lights two ways",
+    "intro": "Tico expects a number. Lumi thinks the same lights mean “come to the dock.” They need to agree on what the pattern means before sending it.",
+    "challenge": "Make 101. Read it as a number, then as a station message. Did any light change?",
+    "hint": "The lights stayed the same. Switching the codebook changed how you read them.",
+    "prep": "Invent a paper codebook with only a few three-bit station messages. Ask which person needs a copy.",
+    "teach": "Bits do not tell the receiver how to interpret them. In later lessons the same bit patterns can represent an instruction, a number, or a pixel.",
+    "check": "Ask the child to create another codebook entry, then take turns sending and receiving it.",
+    "quote": "You meant “come to the dock”? I counted five!",
+    "chapterName": "Send a signal",
+    "source": [
+     "CS Unplugged binary cards",
+     "https://www.csunplugged.org/en/topics/binary-numbers/"
+    ]
+   },
+   {
+    "name": "Um livro de códigos",
+    "title": "Leia as mesmas luzes de dois jeitos",
+    "intro": "Tico está esperando um número. Lumi acha que as mesmas luzes querem dizer «venha ao cais». Eles precisam combinar o significado do padrão antes de enviá-lo.",
+    "challenge": "Monte 101. Leia o padrão como número e depois como mensagem da estação. Alguma luz mudou?",
+    "hint": "As luzes ficaram iguais. Trocar o livro de códigos mudou a leitura.",
+    "prep": "Inventem um livro de códigos de papel com poucas mensagens de três bits. Pergunte quem precisa de uma cópia.",
+    "teach": "Os bits por si só não indicam como devem ser lidos. Nas próximas lições, o mesmo padrão pode representar uma instrução, um número ou um pixel.",
+    "check": "Peça à criança que invente mais um código. Revezem-se enviando e recebendo a mensagem.",
+    "quote": "Você quis dizer «venha ao cais»? Eu contei cinco!",
+    "chapterName": "Envie um sinal",
+    "source": [
+     "Cartões binários do CS Unplugged",
+     "https://www.csunplugged.org/en/topics/binary-numbers/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Count the parcels",
+    "title": "Trade two ones for a two",
+    "intro": "Lumi and Tico each bring either zero or one parcel. When they have two, the station packs them in a crate. Count loose parcels and crates separately.",
+    "challenge": "Give each character one parcel. Why is there one crate and no loose parcel?",
+    "hint": "The carry counts crates of two. The sum counts loose parcels.",
+    "prep": "Use two counters and an empty cup. Put both counters in the cup to make one crate.",
+    "teach": "The AND gate makes the carry when both inputs are 1. XOR makes the low bit when exactly one is 1. A full adder also accepts a carry from the previous column.",
+    "check": "Have the child explain the two columns using parcels before reading the binary 10.",
+    "quote": "Two parcels on the floor! Quick, find me a crate.",
+    "chapterName": "Send a signal",
+    "source": [
+     "Petzold’s interactive adders",
+     "https://www.codehiddenlanguage.com/Chapter14/"
+    ]
+   },
+   {
+    "name": "Conte as encomendas",
+    "title": "Troque duas unidades por um par",
+    "intro": "Lumi e Tico trazem zero ou uma encomenda cada. Quando juntam duas, a estação põe as duas numa caixa. Conte separadamente as encomendas soltas e as caixas.",
+    "challenge": "Dê uma encomenda a cada personagem. Por que sobra uma caixa e nenhuma encomenda solta?",
+    "hint": "O vai-um conta caixas com duas encomendas. A soma conta as encomendas soltas.",
+    "prep": "Use duas fichas e um copo vazio. Ponham as duas fichas no copo para formar uma caixa.",
+    "teach": "A porta E produz o vai-um quando as entradas valem 1. A porta OU exclusivo, ou XOR, produz o bit das unidades quando só uma entrada vale 1. O somador completo também recebe o vai-um da coluna anterior.",
+    "check": "Peça à criança que explique as duas colunas usando as encomendas antes de ler o número binário 10.",
+    "quote": "Duas encomendas no chão! Rápido, arranje uma caixa pra mim.",
+    "chapterName": "Envie um sinal",
+    "source": [
+     "Somadores interativos de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter14/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "The flag stays up",
+    "title": "Keep a flag up after letting go",
+    "intro": "Tico wants a flag that stays up after he lets go of the button. He also needs a way to take it down when the delivery is done.",
+    "challenge": "Raise the flag, then release the button. Which control takes it down?",
+    "hint": "The flag remembers the last raise or lower signal while it has power.",
+    "prep": "Act out the first part with a paper flag. Tell the learner to keep holding the flag after the “raise” signal ends until they hear “lower.”",
+    "teach": "Real latch circuitry can hold state through feedback. The output of one inverter feeds the other. The raise and lower controls model additional circuitry that sets that state.",
+    "check": "Ask the child to compare letting go with asking the latch to store a different bit.",
+    "quote": "I need both paws free. Can the flag stay up without me?",
+    "chapterName": "Keep a message",
+    "source": [
+     "Petzold’s feedback circuits",
+     "https://www.codehiddenlanguage.com/Chapter17/"
+    ]
+   },
+   {
+    "name": "A bandeira fica no alto",
+    "title": "Deixe a bandeira erguida ao soltar",
+    "intro": "Tico quer que a bandeira fique no alto mesmo depois que ele solte o botão. Também precisa baixá-la quando a entrega acabar.",
+    "challenge": "Erga a bandeira e solte o botão. Qual controle faz a bandeira baixar?",
+    "hint": "A bandeira guarda o último comando de subir ou baixar enquanto tem energia.",
+    "prep": "Encenem a atividade com uma bandeira de papel. A criança mantém a bandeira no alto depois de ouvir «subir», até ouvir «baixar».",
+    "teach": "Um latch pode manter seu estado por realimentação. A saída de um inversor alimenta o outro. Os controles de subir e baixar representam circuitos extras que definem o estado.",
+    "check": "Peça à criança que compare soltar o botão com pedir ao latch para guardar outro bit.",
+    "quote": "Preciso das duas patas livres. A bandeira fica no alto sem mim?",
+    "chapterName": "Guarde uma mensagem",
+    "source": [
+     "Circuitos de realimentação de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter17/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Number the lockers",
+    "title": "Put a bit in the right locker",
+    "intro": "One flag holds one bit. Lumi has four lockers, each with its own bit and door number. Pick a door before writing.",
+    "challenge": "Put a 1 in locker 2. Check locker 1, then go back. What stayed in locker 2?",
+    "hint": "The address is the door number. The bit inside can be 0 or 1.",
+    "prep": "Use four numbered envelopes with one paper bit in each. Ask the child to select an address before every read or write.",
+    "teach": "The lab models selected writes into an array. Changing the input or selecting a different address does not overwrite any cell.",
+    "check": "Ask why locker 2 can store 1 even though its address is 2.",
+    "quote": "Uh-oh. Did I leave it behind door two or door three?",
+    "chapterName": "Keep a message",
+    "source": [
+     "Petzold’s interactive RAM",
+     "https://www.codehiddenlanguage.com/Chapter19/"
+    ]
+   },
+   {
+    "name": "Numere os armários",
+    "title": "Guarde um bit no armário certo",
+    "intro": "Uma bandeira guarda um bit. Lumi tem quatro armários, cada um com seu bit e um número na porta. Escolha uma porta antes de gravar.",
+    "challenge": "Grave 1 no armário 2. Veja o armário 1 e volte. O que ficou no armário 2?",
+    "hint": "O endereço é o número da porta. Dentro dela pode estar o bit 0 ou 1.",
+    "prep": "Usem quatro envelopes numerados, com um bit de papel em cada. Peça à criança que escolha o endereço antes de ler ou gravar.",
+    "teach": "O laboratório representa gravações em posições selecionadas de uma memória. Alterar a entrada ou selecionar outro endereço não sobrescreve nenhuma posição.",
+    "check": "Pergunte por que o armário 2 pode guardar 1 mesmo tendo endereço 2.",
+    "quote": "Ih! Será que deixei atrás da porta dois ou da três?",
+    "chapterName": "Guarde uma mensagem",
+    "source": [
+     "Memória RAM interativa de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter19/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "When the lights go out",
+    "title": "Save the station drawing",
+    "intro": "A storm is coming. Tico has a drawing on his workbench and a flash copy in the drawer. The station also has startup instructions in ROM.",
+    "challenge": "Edit, save, and edit again. Turn off the power. Switch back on and load the saved copy.",
+    "hint": "The workbench is RAM. The drawer is flash. The second edit only reached the workbench.",
+    "prep": "Use a sheet for RAM, a second sheet for saved flash, and a printed startup card for ROM.",
+    "teach": "Main RAM typically uses DRAM, which stores charge that needs refreshing. ROM here is fixed and survives power loss. Flash is persistent and rewritable. Modern firmware can live in flash.",
+    "check": "Ask the learner to name what survived and whether each surviving thing can be changed.",
+    "quote": "I want to try a new shape. First I’ll put this one somewhere safe.",
+    "chapterName": "Keep a message",
+    "source": [
+     "Petzold’s interactive RAM",
+     "https://www.codehiddenlanguage.com/Chapter19/"
+    ]
+   },
+   {
+    "name": "Quando a energia cai",
+    "title": "Salve o desenho da estação",
+    "intro": "Uma tempestade está chegando. Tico tem um desenho na bancada e pode guardar uma cópia na memória flash. A estação também tem instruções de partida na ROM.",
+    "challenge": "Edite, salve e edite de novo. Desligue a energia. Religue e carregue a cópia salva.",
+    "hint": "A bancada é a RAM. A gaveta é a memória flash. A segunda edição ficou só na bancada.",
+    "prep": "Use uma folha para a RAM, outra para a cópia salva na memória flash e um cartão impresso com as instruções da ROM.",
+    "teach": "A memória principal normalmente usa DRAM, que guarda carga elétrica e precisa ser atualizada periodicamente. A ROM desta lição é fixa e retém os dados sem energia. A memória flash também retém dados e pode ser regravada. Firmware moderno pode ficar em flash.",
+    "check": "Peça à criança que diga o que sobreviveu e se cada item que ficou pode ser alterado.",
+    "quote": "Quero tentar uma forma nova. Primeiro vou guardar esta num lugar seguro.",
+    "chapterName": "Guarde uma mensagem",
+    "source": [
+     "Memória RAM interativa de Petzold",
+     "https://www.codehiddenlanguage.com/Chapter19/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "A beat for the machine",
+    "title": "Move one tick at a time",
+    "intro": "Lumi taps a bell to keep the station crew in time. Each tap tells the counter when to take its next step. A hold button gives the crew time to check a number.",
+    "challenge": "Tap twice. Turn on Hold and tap again. Does the tick happen? Does the counter change?",
+    "hint": "The tick is the signal to check. Hold tells the counter to keep its current value.",
+    "prep": "Clap slowly and let the child flip a card on each clap. Use a second person to signal “hold” before a clap.",
+    "teach": "In this model an active clock edge updates clocked state if the counter is enabled. The clock coordinates when work happens. The counter’s circuitry determines what changes.",
+    "check": "Ask what changes when a tick arrives during Hold and when the next enabled tick arrives.",
+    "quote": "One tap, one step. Ready? I’ll try not to get ahead of the beat.",
+    "chapterName": "Wake the computer",
+    "source": [
+     "Ben Eater’s breadboard computer",
+     "https://eater.net/8bit"
+    ]
+   },
+   {
+    "name": "O ritmo da máquina",
+    "title": "Avance ao ritmo do relógio",
+    "intro": "Lumi toca um sino para coordenar a equipe da estação. Cada toque diz ao contador quando dar o próximo passo. Um botão de pausa dá tempo de conferir o número.",
+    "challenge": "Dê dois pulsos. Ative Segurar e dê outro pulso. O pulso aconteceu? O contador mudou?",
+    "hint": "O pulso diz quando conferir. Segurar manda o contador manter o valor atual.",
+    "prep": "Bata palmas devagar e deixe a criança virar um cartão a cada palma. Outra pessoa pode sinalizar «segure» antes de uma palma.",
+    "teach": "Neste modelo, uma borda ativa do relógio atualiza o estado se o contador estiver habilitado. O relógio coordena quando agir. O circuito do contador determina o que muda.",
+    "check": "Pergunte o que acontece quando chega um pulso durante a pausa e quando chega o primeiro pulso com o contador liberado.",
+    "quote": "Uma batida, um passo. Pronto? Vou tentar não me adiantar.",
+    "chapterName": "Acorde o computador",
+    "source": [
+     "Computador em protoboard de Ben Eater",
+     "https://eater.net/8bit"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Give Tico directions",
+    "title": "Plan a delivery before moving",
+    "intro": "Tico has to bring a parcel to the marked square. He follows one direction at a time. Write a little route using the buttons, then walk through it with him.",
+    "challenge": "Get Tico to the parcel marker using three moves and one turn. Watch his nose when he turns.",
+    "hint": "From the starting square, move forward twice, turn right, then move forward once.",
+    "prep": "Put a toy on a grid. One person plans the route and the other moves the toy exactly as directed. Keep the planned route visible.",
+    "teach": "This activity separates planning from execution. Forward moves relative to the turtle’s heading. A turn changes the heading while the position stays the same.",
+    "check": "Ask the child to predict which square comes next, then swap roles.",
+    "quote": "Show me the whole route first. When you say forward, I go where my nose points.",
+    "chapterName": "Wake the computer",
+    "source": [
+     "CS Unplugged Kidbots",
+     "https://www.csunplugged.org/en/topics/kidbots/"
+    ]
+   },
+   {
+    "name": "Oriente Tico",
+    "title": "Planeje a entrega antes de sair",
+    "intro": "Tico precisa levar uma encomenda até o quadrado marcado. Ele segue uma instrução de cada vez. Monte um caminho com os botões e percorra com ele.",
+    "challenge": "Leve Tico até a marca usando três avanços e uma curva. Repare para onde o nariz dele aponta depois da curva.",
+    "hint": "Da saída, avance duas vezes, vire à direita e avance mais uma vez.",
+    "prep": "Ponham um brinquedo sobre uma grade. Uma pessoa planeja o caminho e a outra move o brinquedo exatamente como foi pedido. Deixem o plano à vista.",
+    "teach": "A atividade separa planejamento e execução. Avançar depende da direção do personagem. Virar muda a direção, mantendo a posição.",
+    "check": "Peça à criança que preveja a próxima casa. Depois troquem os papéis.",
+    "quote": "Mostre o caminho inteiro primeiro. Quando você disser «avance», vou pra onde meu nariz aponta.",
+    "chapterName": "Acorde o computador",
+    "source": [
+     "Atividade Kidbots do CS Unplugged",
+     "https://www.csunplugged.org/en/topics/kidbots/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "A machine’s codebook",
+    "title": "Send an instruction in bits",
+    "intro": "The station machine accepts an instruction as two bits followed by two more bits. The first pair says what to do. The second pair can tell it which number to use.",
+    "challenge": "Make a machine word that loads 2. Then make one that adds 1. What changed in the accumulator?",
+    "hint": "Use 00 for LOAD and 01 for ADD. Put 10 at the end for the number 2.",
+    "prep": "Make a four-card word with a gap after the first two cards. Read the instruction and its number separately.",
+    "teach": "This four-bit teaching format splits opcode and operand. OUT and STOP ignore the second pair. The lab decodes the word and runs it on the same machine class as the CPU lessons.",
+    "check": "Show the bits 01 10 and ask the learner to say “add two” and predict its effect from a known accumulator value.",
+    "quote": "Four bits fit through this slot. Which ones tell the machine what to do?",
+    "chapterName": "Wake the computer",
+    "source": [
+     "CS Unplugged binary cards",
+     "https://www.csunplugged.org/en/topics/binary-numbers/"
+    ]
+   },
+   {
+    "name": "O código da máquina",
+    "title": "Envie uma instrução em bits",
+    "intro": "A máquina da estação recebe uma instrução em dois bits seguidos de mais dois bits. O primeiro par diz o que fazer. O segundo pode dizer qual número usar.",
+    "challenge": "Monte uma instrução que carregue 2. Depois monte outra que some 1. O que mudou no acumulador?",
+    "hint": "Use 00 para CARREGAR e 01 para SOMAR. Coloque 10 no final para o número 2.",
+    "prep": "Montem uma palavra de quatro cartões com um espaço depois do segundo. Leiam separadamente a instrução e o número.",
+    "teach": "O formato didático de quatro bits separa operação e operando. SAÍDA e PARE ignoram o segundo par. O laboratório decodifica a palavra e a roda na mesma classe de máquina das lições de CPU.",
+    "check": "Mostre 01 10 e peça à criança que diga «some dois» e preveja o efeito a partir de um valor conhecido no acumulador.",
+    "quote": "Quatro bits cabem nesta entrada. Quais dizem à máquina o que fazer?",
+    "chapterName": "Acorde o computador",
+    "source": [
+     "Cartões binários do CS Unplugged",
+     "https://www.csunplugged.org/en/topics/binary-numbers/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Fetch, read, do",
+    "title": "Follow the CPU through a program",
+    "intro": "Tico has a numbered list of orders. The program counter points to the next one. The machine fetches the order, works out what it means, and carries it out.",
+    "challenge": "Step through the first instruction one phase at a time. In which phase does the accumulator change?",
+    "hint": "Fetching brings the instruction in. Decoding reads it. Executing is when LOAD puts 2 in the accumulator.",
+    "prep": "Lay out numbered instructions. Have the child move a token for the program counter and keep the accumulator on a separate card.",
+    "teach": "The three phases model fetch, decode, execute. This CPU advances the program counter during fetch. LOAD, ADD, STORE, and OUT have distinct effects you can trace.",
+    "check": "Ask after ADD where the result lives and what still has to happen for it to appear in RAM and at the output.",
+    "quote": "Hold on. I’ve picked up the order, but I haven’t done it yet.",
+    "chapterName": "Wake the computer",
+    "source": [
+     "Ben Eater’s breadboard computer",
+     "https://eater.net/8bit"
+    ]
+   },
+   {
+    "name": "Busque, entenda, faça",
+    "title": "Acompanhe a CPU durante um programa",
+    "intro": "Tico tem uma lista numerada de ordens. O contador de programa aponta para a próxima. A máquina busca a ordem, descobre o que ela quer dizer e a executa.",
+    "challenge": "Percorra a primeira instrução fase por fase. Em qual fase o acumulador muda?",
+    "hint": "A busca traz a instrução. A decodificação a interpreta. Na execução, CARREGAR põe 2 no acumulador.",
+    "prep": "Espalhe instruções numeradas. A criança move uma ficha para o contador de programa e registra o acumulador em outro cartão.",
+    "teach": "As três fases representam busca, decodificação e execução. Neste modelo, o contador de programa avança na busca. CARREGAR, SOMAR, GRAVAR e SAÍDA têm efeitos diferentes que podem ser acompanhados.",
+    "check": "Depois de SOMAR, pergunte onde está o resultado e o que ainda falta para aparecer na RAM e na saída.",
+    "quote": "Calma. Já peguei a ordem, mas ainda não fiz o que ela pede.",
+    "chapterName": "Acorde o computador",
+    "source": [
+     "Computador em protoboard de Ben Eater",
+     "https://eater.net/8bit"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Skip or go back",
+    "title": "Let the CPU choose its next line",
+    "intro": "The station sends a short countdown. It keeps going back to the same instruction until the counter reaches zero. Watch the next address to find the loop.",
+    "challenge": "Set the countdown to three and step it. Find one jump backward and one jump forward.",
+    "hint": "The backward jump always goes to 1. The forward jump to STOP happens only when the accumulator is zero.",
+    "prep": "Number cards for the countdown program. Use a token for the next address and counters for the accumulator.",
+    "teach": "The unconditional jump assigns the program counter. The conditional jump assigns it only when the accumulator is zero. The countdown decrements before returning to the test.",
+    "check": "Ask what happens with a starting value of zero. The code should skip straight to STOP on its first test.",
+    "quote": "I’m watching for the moment we can skip ahead. Is it zero yet?",
+    "chapterName": "Wake the computer",
+    "source": [
+     "Ben Eater’s breadboard computer",
+     "https://eater.net/8bit"
+    ]
+   },
+   {
+    "name": "Pule ou volte",
+    "title": "Deixe a CPU escolher a próxima linha",
+    "intro": "A estação envia uma contagem regressiva. A máquina volta à mesma instrução até o contador chegar a zero. Observe o próximo endereço para achar a repetição.",
+    "challenge": "Comece a contagem em três e avance passo a passo. Encontre um salto para trás e um salto para a frente.",
+    "hint": "O salto para trás sempre vai para 1. O salto para PARE só acontece quando o acumulador vale zero.",
+    "prep": "Numere cartões com o programa da contagem. Use uma ficha para indicar o próximo endereço e contadores para marcar o acumulador.",
+    "teach": "O salto incondicional altera o contador de programa. O salto condicional faz isso só se o acumulador valer zero. A contagem diminui antes de voltar ao teste.",
+    "check": "Pergunte o que acontece se a contagem começar em zero. No primeiro teste, o programa deve saltar direto para PARE.",
+    "quote": "Estou de olho no momento de pular pra frente. Já chegou a zero?",
+    "chapterName": "Acorde o computador",
+    "source": [
+     "Computador em protoboard de Ben Eater",
+     "https://eater.net/8bit"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Draw with bits",
+    "title": "Send the CPU result to a screen",
+    "intro": "Tico wants the window to show the station signal. In this display, a 1 lights a square and a 0 leaves it dark. See when the signal appears on the display.",
+    "challenge": "Try 2 + 3, then 2 + 4. Which three pixels on the right do you predict for each?",
+    "hint": "Five is 101 and six is 110. The display updates at OUT, after ADD.",
+    "prep": "Lay out eight cards as pixels. Let the child predict the pattern before stepping the output instruction.",
+    "teach": "The small screen reads an output register. Larger images can be held in display memory. Ordinary programs write values via hardware interfaces rather than switching individual LEDs by hand.",
+    "check": "Ask which instruction changes the accumulator and which one changes the display.",
+    "quote": "I have five in the machine. Why is the window still dark?",
+    "chapterName": "Wake the computer",
+    "source": [
+     "Nand to Tetris screen example",
+     "https://www.nand2tetris.org/project04"
+    ]
+   },
+   {
+    "name": "Desenhe com bits",
+    "title": "Envie o resultado da CPU à tela",
+    "intro": "Tico quer mostrar o sinal da estação na janela. Nesta tela, o bit 1 acende um quadrado e o bit 0 o deixa apagado. Veja em que momento o sinal aparece.",
+    "challenge": "Teste 2 + 3 e depois 2 + 4. Que padrão você espera ver nos três pixels da direita em cada caso?",
+    "hint": "Cinco é 101 e seis é 110. A tela muda no comando SAÍDA, depois de SOMAR.",
+    "prep": "Coloque oito cartões em linha para representar os pixels. Peça à criança para prever o padrão antes de executar a instrução de saída.",
+    "teach": "A telinha lê um registrador de saída. Imagens maiores podem ser guardadas na memória de vídeo. Programas escrevem valores por interfaces de hardware em vez de acender LEDs manualmente.",
+    "check": "Pergunte qual instrução muda o acumulador e qual muda a tela.",
+    "quote": "O cinco já está na máquina. Por que a janela ainda está escura?",
+    "chapterName": "Acorde o computador",
+    "source": [
+     "Exemplo de tela do Nand to Tetris",
+     "https://www.nand2tetris.org/project04"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Type the route",
+    "title": "Write Tico’s first text program",
+    "intro": "Remember the route you planned for Tico? Type the directions this time. The machine turns your words into instructions, and the display keeps a trail.",
+    "challenge": "Change the first distance from 2 to 3. Load your program, run it, and compare the trails.",
+    "hint": "Load the new text before stepping. A turn changes where Tico looks, but leaves him on his square.",
+    "prep": "Act out the starter program on paper first. Invite the child to change only one number before trying something new.",
+    "teach": "The Logo-like language translates text into the tiny CPU’s instructions. Forward plots every entered cell. The grid wraps at its edges.",
+    "check": "Ask the child to compare Step command to one move on a paper route.",
+    "quote": "I know this route! I’ll follow it exactly as you type it.",
+    "chapterName": "Draw the way home",
+    "source": [
+     "CS Unplugged Kidbots",
+     "https://www.csunplugged.org/en/topics/kidbots/"
+    ]
+   },
+   {
+    "name": "Digite o caminho",
+    "title": "Escreva o primeiro programa de Tico",
+    "intro": "Lembra do caminho que você planejou para Tico? Agora digite as ordens. A máquina transforma suas palavras em instruções, e a tela guarda o rastro.",
+    "challenge": "Troque a primeira distância de 2 para 3. Carregue o programa, rode e compare os rastros.",
+    "hint": "Carregue o texto novo antes de avançar. Uma curva muda para onde Tico olha, mas ele fica na mesma casa.",
+    "prep": "Encenem primeiro o programa inicial no papel. Convide a criança a mudar apenas um número antes de tentar outra coisa.",
+    "teach": "A linguagem inspirada em Logo traduz o texto para instruções da CPU didática. Avançar marca cada casa visitada. A grade continua do lado oposto nas bordas.",
+    "check": "Peça à criança que compare o botão Passo de comando a um movimento no caminho de papel.",
+    "quote": "Conheço esse caminho! Vou seguir exatamente o que você digitar.",
+    "chapterName": "Desenhe o caminho de volta",
+    "source": [
+     "Atividade Kidbots do CS Unplugged",
+     "https://www.csunplugged.org/en/topics/kidbots/"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Repeat a pattern",
+    "title": "Draw a square with one rule",
+    "intro": "Lumi sees the same two commands on all four sides of her map. Tell Tico to repeat those commands so you can change every side at once.",
+    "challenge": "Make a square, then change the distance inside REPEAT. Does it change all four sides?",
+    "hint": "Each side is one forward move and one right turn. Four turns of 90° bring Tico back to his starting direction.",
+    "prep": "Walk the first side on a grid. Ask the child what two commands would have to happen again on every side.",
+    "teach": "This language expands a bounded REPEAT while loading the program. The earlier countdown repeats by checking and jumping during execution. Both express repetition at different levels.",
+    "check": "Ask the learner what changing the repeat count to three leaves unfinished.",
+    "quote": "I’ve written the same turn four times. There has to be a quicker way!",
+    "chapterName": "Draw the way home",
+    "source": [
+     "PRIMM teaching routine",
+     "https://doi.org/10.1080/08993408.2019.1608781"
+    ]
+   },
+   {
+    "name": "Repita um padrão",
+    "title": "Desenhe um quadrado com uma regra",
+    "intro": "Lumi vê os mesmos dois comandos nos quatro lados do mapa. Peça a Tico para repeti-los. Assim, uma mudança pode alterar todos os lados de uma vez.",
+    "challenge": "Faça um quadrado e depois mude a distância dentro de REPITA. Os quatro lados mudaram?",
+    "hint": "Cada lado tem um avanço e uma curva à direita. Quatro curvas de 90° devolvem Tico à direção inicial.",
+    "prep": "Percorram o primeiro lado da grade. Pergunte quais dois comandos precisam acontecer de novo em cada lado.",
+    "teach": "Esta linguagem expande REPITA quando carrega o programa. Já a contagem regressiva anterior repete por meio de um teste e de saltos durante a execução. São dois níveis diferentes de representar repetição.",
+    "check": "Pergunte o que fica por terminar se o número de repetições cair para três.",
+    "quote": "Escrevi a mesma curva quatro vezes. Tem que ter um jeito mais rápido!",
+    "chapterName": "Desenhe o caminho de volta",
+    "source": [
+     "Método de ensino PRIMM",
+     "https://doi.org/10.1080/08993408.2019.1608781"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Open the machine",
+    "title": "Follow one move to the screen",
+    "intro": "Tico is ready to reopen the station. Design a trail home, then pick one move and follow it from words to CPU instructions, memory, and pixels.",
+    "challenge": "Load FORWARD 1. Step one CPU instruction at a time. When does Tico’s stored position change? When does the display add a pixel?",
+    "hint": "STORE changes the position in RAM. PLOT changes the display. They happen at different steps.",
+    "prep": "Start with one move. Compare Step command and Step instruction from the same starting state.",
+    "teach": "The same CPU model runs the earlier arithmetic and countdown lessons. Its directional additions and pixel instruction keep the teaching example small.",
+    "check": "Ask the child to describe one step from each layer, then design and debug a trail of their own.",
+    "quote": "Pause right there. Did the number move, or did the pixel light up?",
+    "chapterName": "Draw the way home",
+    "source": [
+     "PRIMM teaching routine",
+     "https://doi.org/10.1080/08993408.2019.1608781"
+    ]
+   },
+   {
+    "name": "Abra a máquina",
+    "title": "Siga um movimento até a tela",
+    "intro": "Tico está pronto para reabrir a estação. Desenhe um caminho de volta, escolha um movimento e siga-o das palavras até as instruções da CPU, a memória e os pixels.",
+    "challenge": "Carregue AVANCE 1. Execute uma instrução da CPU por vez. Quando muda a posição guardada do Tico? Quando a tela ganha um pixel?",
+    "hint": "GRAVAR muda a posição na RAM. MARCAR muda a tela. Isso acontece em passos diferentes.",
+    "prep": "Comecem com um movimento. A partir do mesmo estado inicial, comparem Passo de comando e Passo de instrução.",
+    "teach": "O mesmo modelo de CPU roda as lições anteriores de aritmética e contagem. As adições de direção e a instrução de pixel deixam o exemplo didático menor.",
+    "check": "Peça à criança que descreva um passo de cada camada e depois invente e teste seu próprio caminho.",
+    "quote": "Pare bem aí. O número mudou ou o pixel acendeu?",
+    "chapterName": "Desenhe o caminho de volta",
+    "source": [
+     "Método de ensino PRIMM",
+     "https://doi.org/10.1080/08993408.2019.1608781"
+    ]
+   }
+  ]
+ ],
+ "lab titles": {
+  "power": [
+   "Circuit playground",
+   false
+  ],
+  "relay": [
+   "Relay bell",
+   false
+  ],
+  "gates": [
+   "Dock gate",
+   true
+  ],
+  "either": [
+   "Dock bell",
+   true
+  ],
+  "invert": [
+   "Night light",
+   true
+  ],
+  "rules": [
+   "Path light",
+   true
+  ],
+  "bits": [
+   "Binary light board",
+   false
+  ],
+  "codes": [
+   "Signal codebook",
+   false
+  ],
+  "adder": [
+   "Parcel counter",
+   true
+  ],
+  "latch": [
+   "Flag controller",
+   true
+  ],
+  "memory": [
+   "Memory lockers",
+   false
+  ],
+  "storage": [
+   "Power-cycle test bench",
+   false
+  ],
+  "clock": [
+   "Counter clock",
+   false
+  ],
+  "route": [
+   "Delivery route",
+   true
+  ],
+  "instructions": [
+   "Instruction decoder",
+   true
+  ],
+  "cpu": [
+   "Single-step computer",
+   true
+  ],
+  "branch": [
+   "Countdown loop",
+   true
+  ],
+  "pixels": [
+   "Pixel output machine",
+   true
+  ],
+  "turtle": [
+   "Text programming desk",
+   true
+  ],
+  "repeat": [
+   "Text programming desk",
+   true
+  ],
+  "capstone": [
+   "Turtle and CPU inspector",
+   true
+  ]
+ },
+ "workbench parts": [
+  {
+   "name": "Battery & lamp",
+   "mission": "Catch the first spark",
+   "character": "lumi",
+   "task": "Fit the battery and lamp. Turn on the power, then close the lamp switch to see the loop working.",
+   "gain": "Light a lamp with a powered loop.",
+   "quote": "Our lamp can shine! What else could decide when to light it?",
+   "labs": [
+    "power"
+   ]
+  },
+  {
+   "name": "Switch board",
+   "mission": "Teach the Glowbox a spell",
+   "character": "tico",
+   "task": "Fit the switch board where the lamp switch used to decide. Try a rule and find one input that turns the lamp on and one that keeps it off.",
+   "gain": "Make the same lamp obey a rule and send a three-bit signal.",
+   "quote": "I can make the lamp obey a rule. Can we keep a copy of the signal before I touch another switch?",
+   "labs": [
+    "relay",
+    "gates",
+    "either",
+    "invert",
+    "rules",
+    "bits",
+    "codes"
+   ]
+  },
+  {
+   "name": "Memory drawer",
+   "mission": "Bottle a signal",
+   "character": "nori",
+   "task": "Fit the memory drawer. Capture the current signal, then change the switches. Watch the number in RAM stay put.",
+   "gain": "Hold a signal in RAM while the switches change. Try saving it to flash before cutting the power.",
+   "quote": "The number stayed put when the switches moved. Now we can give that number to the CPU.",
+   "labs": [
+    "latch",
+    "memory",
+    "storage"
+   ]
+  },
+  {
+   "name": "Clock & CPU",
+   "mission": "Wake the clockwork",
+   "character": "nori",
+   "task": "Fit the CPU. Load the number from RAM and tap the clock until the CPU reads it, adds one, and sends it to the display.",
+   "gain": "Use instructions to change a number held in RAM.",
+   "quote": "The CPU changed the number. I want to use the result to tell Tico how far to walk.",
+   "labs": [
+    "adder",
+    "clock",
+    "instructions",
+    "cpu",
+    "branch",
+    "pixels"
+   ]
+  },
+  {
+   "name": "Drawing screen",
+   "mission": "Draw a trail of starlight",
+   "character": "tico",
+   "task": "Fit the drawing screen. Load the program and step the first command. The number your CPU sent tells Tico how far to go.",
+   "gain": "Use the CPU’s number to draw a trail. Change the switches, capture a new number, run the CPU, and draw again.",
+   "quote": "This is the machine we built! What changes in the drawing if you start with a different signal?",
+   "labs": [
+    "route",
+    "turtle",
+    "repeat",
+    "capstone"
+   ]
+  }
+ ],
+ "turtle en: FORWARD 2\nRIGHT 90\nFORWARD 1": {
+  "instructions": 26,
+  "ram": [
+   6,
+   5,
+   1,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57,
+   58,
+   71
+  ]
+ },
+ "turtle en: REPEAT 4 [\n  FORWARD 4\n  RIGHT 90\n]": {
+  "instructions": 129,
+  "ram": [
+   4,
+   4,
+   0,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57,
+   58,
+   59,
+   60,
+   69,
+   73,
+   82,
+   86,
+   95,
+   99,
+   108,
+   109,
+   110,
+   111,
+   112
+  ]
+ },
+ "turtle en: forward 3 ; comment\nleft 90\nfd 2": {
+  "instructions": 40,
+  "ram": [
+   7,
+   2,
+   3,
+   3,
+   0
+  ],
+  "lit": [
+   33,
+   46,
+   56,
+   57,
+   58,
+   59
+  ]
+ },
+ "turtle en: FD SIGNAL": {
+  "instructions": 15,
+  "ram": [
+   7,
+   4,
+   0,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57,
+   58,
+   59
+  ]
+ },
+ "turtle en: REPEAT 2 [ REPEAT 2 [ FORWARD 1 RIGHT 90 ] ]": {
+  "instructions": 45,
+  "ram": [
+   4,
+   4,
+   0,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57,
+   69,
+   70
+  ]
+ },
+ "turtle en: RT 270\nFORWARD 30": {
+  "instructions": 215,
+  "ram": [
+   4,
+   0,
+   3,
+   3,
+   0
+  ],
+  "lit": [
+   4,
+   17,
+   30,
+   43,
+   56,
+   69,
+   82,
+   95,
+   108,
+   121,
+   134,
+   147,
+   160
+  ]
+ },
+ "starter program en": [
+  "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+  {
+   "forward": "FORWARD",
+   "right": "RIGHT",
+   "left": "LEFT",
+   "repeat": "REPEAT",
+   "signal": "SIGNAL"
+  }
+ ],
+ "turtle pt-BR: AVANCE 2\nDIREITA 90\nAVANCE 1": {
+  "instructions": 26,
+  "ram": [
+   6,
+   5,
+   1,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57,
+   58,
+   71
+  ]
+ },
+ "turtle pt-BR: REPITA 4 [\n  AVANCE 4\n  DIREITA 90\n]": {
+  "instructions": 129,
+  "ram": [
+   4,
+   4,
+   0,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57,
+   58,
+   59,
+   60,
+   69,
+   73,
+   82,
+   86,
+   95,
+   99,
+   108,
+   109,
+   110,
+   111,
+   112
+  ]
+ },
+ "turtle pt-BR: avance 1\nesquerda 180\navance 1": {
+  "instructions": 19,
+  "ram": [
+   4,
+   4,
+   2,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57
+  ]
+ },
+ "turtle pt-BR: AVANCE SINAL": {
+  "instructions": 15,
+  "ram": [
+   7,
+   4,
+   0,
+   3,
+   0
+  ],
+  "lit": [
+   56,
+   57,
+   58,
+   59
+  ]
+ },
+ "starter program pt-BR": [
+  "AVANCE SINAL\nDIREITA 90\nAVANCE 2",
+  {
+   "forward": "AVANCE",
+   "right": "DIREITA",
+   "left": "ESQUERDA",
+   "repeat": "REPITA",
+   "signal": "SINAL"
+  }
+ ],
+ "turtle errors en": [
+  "Type a command, such as FORWARD 1.",
+  "Line 1 needs a whole number from 0 to 30.",
+  "Line 1 needs a whole number from 0 to 30.",
+  "Line 1 needs a turn in multiples of 90 degrees.",
+  "Unknown command on line 1. Try FORWARD, RIGHT, LEFT, REPEAT, SIGNAL.",
+  "Add [ after the repeat count on line 1.",
+  "Add ] to finish the repeat command.",
+  "Use at most six nested repeat commands.",
+  "This program is too long after repeating. Try fewer steps or repeats.",
+  "Keep the program under 4,000 characters."
+ ],
+ "turtle errors pt-BR": [
+  "Digite um comando, como AVANCE 1.",
+  "A linha 1 precisa de um número inteiro de 0 a 30.",
+  "A linha 1 precisa de um número inteiro de 0 a 30.",
+  "A linha 1 precisa de uma curva em múltiplos de 90 graus.",
+  "Comando desconhecido na linha 1. Tente AVANCE, DIREITA, ESQUERDA, REPITA, SINAL.",
+  "Coloque [ depois da quantidade de repetições na linha 1.",
+  "Coloque ] para terminar o comando de repetição.",
+  "Use no máximo seis comandos de repetição um dentro do outro.",
+  "O programa ficou comprido demais após repetir. Tente menos passos ou repetições.",
+  "Use menos de 4.000 caracteres no programa."
+ ],
+ "sum 2+3 en": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Fetched LOAD 2 from program memory."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decoded LOAD 2. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   0,
+   "Loaded 2 into the accumulator."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   0,
+   "Fetched ADD 3 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   0,
+   "Decoded ADD 3. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   5,
+   0,
+   "Accumulator now holds 5."
+  ],
+  [
+   "Decode",
+   3,
+   5,
+   0,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   5,
+   0,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   5,
+   5,
+   "Copied 5 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   5,
+   5,
+   "Fetched STOP from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   5,
+   5,
+   "Decoded STOP. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   5,
+   5,
+   "Program finished."
+  ]
+ ],
+ "sum 2+4 stored en": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Fetched LOAD 2 from program memory."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decoded LOAD 2. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   0,
+   "Loaded 2 into the accumulator."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   0,
+   "Fetched ADD 4 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   0,
+   "Decoded ADD 4. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   6,
+   0,
+   "Accumulator now holds 6."
+  ],
+  [
+   "Decode",
+   3,
+   6,
+   0,
+   "Fetched STORE [0] from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   6,
+   0,
+   "Decoded STORE [0]. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   6,
+   0,
+   "Copied 6 into RAM[0]."
+  ],
+  [
+   "Decode",
+   4,
+   6,
+   0,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   6,
+   0,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   6,
+   6,
+   "Copied 6 into the output register."
+  ],
+  [
+   "Decode",
+   5,
+   6,
+   6,
+   "Fetched STOP from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   6,
+   6,
+   "Decoded STOP. Ready to execute."
+  ],
+  [
+   "Fetch",
+   5,
+   6,
+   6,
+   "Program finished."
+  ]
+ ],
+ "countdown 0 en": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Fetched LOAD 0 from program memory."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decoded LOAD 0. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   0,
+   0,
+   "Loaded 0 into the accumulator."
+  ],
+  [
+   "Decode",
+   2,
+   0,
+   0,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   0,
+   0,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   5,
+   0,
+   0,
+   "Jumped to address 5."
+  ],
+  [
+   "Decode",
+   6,
+   0,
+   0,
+   "Fetched STOP from program memory."
+  ],
+  [
+   "Execute",
+   6,
+   0,
+   0,
+   "Decoded STOP. Ready to execute."
+  ],
+  [
+   "Fetch",
+   6,
+   0,
+   0,
+   "Program finished."
+  ]
+ ],
+ "countdown 3 en": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Fetched LOAD 3 from program memory."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decoded LOAD 3. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   3,
+   0,
+   "Loaded 3 into the accumulator."
+  ],
+  [
+   "Decode",
+   2,
+   3,
+   0,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   3,
+   0,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   3,
+   0,
+   "The accumulator is not zero. Continue to the next address."
+  ],
+  [
+   "Decode",
+   3,
+   3,
+   0,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   3,
+   0,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   3,
+   3,
+   "Copied 3 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   3,
+   3,
+   "Fetched ADD -1 from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   3,
+   3,
+   "Decoded ADD -1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   2,
+   3,
+   "Accumulator now holds 2."
+  ],
+  [
+   "Decode",
+   5,
+   2,
+   3,
+   "Fetched JUMP 1 from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   2,
+   3,
+   "Decoded JUMP 1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   3,
+   "Jumped to address 1."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   3,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   3,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   2,
+   3,
+   "The accumulator is not zero. Continue to the next address."
+  ],
+  [
+   "Decode",
+   3,
+   2,
+   3,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   2,
+   3,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   2,
+   2,
+   "Copied 2 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   2,
+   2,
+   "Fetched ADD -1 from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   2,
+   2,
+   "Decoded ADD -1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   1,
+   2,
+   "Accumulator now holds 1."
+  ],
+  [
+   "Decode",
+   5,
+   1,
+   2,
+   "Fetched JUMP 1 from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   1,
+   2,
+   "Decoded JUMP 1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   1,
+   2,
+   "Jumped to address 1."
+  ],
+  [
+   "Decode",
+   2,
+   1,
+   2,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   1,
+   2,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   1,
+   2,
+   "The accumulator is not zero. Continue to the next address."
+  ],
+  [
+   "Decode",
+   3,
+   1,
+   2,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   1,
+   2,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   1,
+   1,
+   "Copied 1 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   1,
+   1,
+   "Fetched ADD -1 from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   1,
+   1,
+   "Decoded ADD -1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   0,
+   1,
+   "Accumulator now holds 0."
+  ],
+  [
+   "Decode",
+   5,
+   0,
+   1,
+   "Fetched JUMP 1 from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   0,
+   1,
+   "Decoded JUMP 1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   0,
+   1,
+   "Jumped to address 1."
+  ],
+  [
+   "Decode",
+   2,
+   0,
+   1,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   0,
+   1,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   5,
+   0,
+   1,
+   "Jumped to address 5."
+  ],
+  [
+   "Decode",
+   6,
+   0,
+   1,
+   "Fetched STOP from program memory."
+  ],
+  [
+   "Execute",
+   6,
+   0,
+   1,
+   "Decoded STOP. Ready to execute."
+  ],
+  [
+   "Fetch",
+   6,
+   0,
+   1,
+   "Program finished."
+  ]
+ ],
+ "countdown 4 en": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Fetched LOAD 4 from program memory."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decoded LOAD 4. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   4,
+   0,
+   "Loaded 4 into the accumulator."
+  ],
+  [
+   "Decode",
+   2,
+   4,
+   0,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   4,
+   0,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   4,
+   0,
+   "The accumulator is not zero. Continue to the next address."
+  ],
+  [
+   "Decode",
+   3,
+   4,
+   0,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   4,
+   0,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   4,
+   4,
+   "Copied 4 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   4,
+   4,
+   "Fetched ADD -1 from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   4,
+   4,
+   "Decoded ADD -1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   3,
+   4,
+   "Accumulator now holds 3."
+  ],
+  [
+   "Decode",
+   5,
+   3,
+   4,
+   "Fetched JUMP 1 from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   3,
+   4,
+   "Decoded JUMP 1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   3,
+   4,
+   "Jumped to address 1."
+  ],
+  [
+   "Decode",
+   2,
+   3,
+   4,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   3,
+   4,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   3,
+   4,
+   "The accumulator is not zero. Continue to the next address."
+  ],
+  [
+   "Decode",
+   3,
+   3,
+   4,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   3,
+   4,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   3,
+   3,
+   "Copied 3 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   3,
+   3,
+   "Fetched ADD -1 from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   3,
+   3,
+   "Decoded ADD -1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   2,
+   3,
+   "Accumulator now holds 2."
+  ],
+  [
+   "Decode",
+   5,
+   2,
+   3,
+   "Fetched JUMP 1 from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   2,
+   3,
+   "Decoded JUMP 1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   3,
+   "Jumped to address 1."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   3,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   3,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   2,
+   3,
+   "The accumulator is not zero. Continue to the next address."
+  ],
+  [
+   "Decode",
+   3,
+   2,
+   3,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   2,
+   3,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   2,
+   2,
+   "Copied 2 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   2,
+   2,
+   "Fetched ADD -1 from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   2,
+   2,
+   "Decoded ADD -1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   1,
+   2,
+   "Accumulator now holds 1."
+  ],
+  [
+   "Decode",
+   5,
+   1,
+   2,
+   "Fetched JUMP 1 from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   1,
+   2,
+   "Decoded JUMP 1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   1,
+   2,
+   "Jumped to address 1."
+  ],
+  [
+   "Decode",
+   2,
+   1,
+   2,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   1,
+   2,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   2,
+   1,
+   2,
+   "The accumulator is not zero. Continue to the next address."
+  ],
+  [
+   "Decode",
+   3,
+   1,
+   2,
+   "Fetched OUT from program memory."
+  ],
+  [
+   "Execute",
+   3,
+   1,
+   2,
+   "Decoded OUT. Ready to execute."
+  ],
+  [
+   "Fetch",
+   3,
+   1,
+   1,
+   "Copied 1 into the output register."
+  ],
+  [
+   "Decode",
+   4,
+   1,
+   1,
+   "Fetched ADD -1 from program memory."
+  ],
+  [
+   "Execute",
+   4,
+   1,
+   1,
+   "Decoded ADD -1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   4,
+   0,
+   1,
+   "Accumulator now holds 0."
+  ],
+  [
+   "Decode",
+   5,
+   0,
+   1,
+   "Fetched JUMP 1 from program memory."
+  ],
+  [
+   "Execute",
+   5,
+   0,
+   1,
+   "Decoded JUMP 1. Ready to execute."
+  ],
+  [
+   "Fetch",
+   1,
+   0,
+   1,
+   "Jumped to address 1."
+  ],
+  [
+   "Decode",
+   2,
+   0,
+   1,
+   "Fetched IF ZERO, JUMP 5 from program memory."
+  ],
+  [
+   "Execute",
+   2,
+   0,
+   1,
+   "Decoded IF ZERO, JUMP 5. Ready to execute."
+  ],
+  [
+   "Fetch",
+   5,
+   0,
+   1,
+   "Jumped to address 5."
+  ],
+  [
+   "Decode",
+   6,
+   0,
+   1,
+   "Fetched STOP from program memory."
+  ],
+  [
+   "Execute",
+   6,
+   0,
+   1,
+   "Decoded STOP. Ready to execute."
+  ],
+  [
+   "Fetch",
+   6,
+   0,
+   1,
+   "Program finished."
+  ]
+ ],
+ "instruction names en": [
+  "LOAD 5",
+  "ADD 5",
+  "READ [2]",
+  "STORE [2]",
+  "OUT 5",
+  "PLOT 5",
+  "WRAP 5",
+  "STOP 5",
+  "JUMP 5",
+  "IF ZERO, JUMP 5",
+  "ADD DX"
+ ],
+ "sum 2+3 pt-BR": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Buscou CARREGAR 2 na memória de programa."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decodificou CARREGAR 2. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   0,
+   "Carregou 2 no acumulador."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   0,
+   "Buscou SOMAR 3 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   0,
+   "Decodificou SOMAR 3. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   5,
+   0,
+   "O acumulador agora guarda 5."
+  ],
+  [
+   "Decode",
+   3,
+   5,
+   0,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   5,
+   0,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   5,
+   5,
+   "Copiou 5 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   5,
+   5,
+   "Buscou PARE na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   5,
+   5,
+   "Decodificou PARE. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   5,
+   5,
+   "O programa terminou."
+  ]
+ ],
+ "sum 2+4 stored pt-BR": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Buscou CARREGAR 2 na memória de programa."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decodificou CARREGAR 2. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   0,
+   "Carregou 2 no acumulador."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   0,
+   "Buscou SOMAR 4 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   0,
+   "Decodificou SOMAR 4. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   6,
+   0,
+   "O acumulador agora guarda 6."
+  ],
+  [
+   "Decode",
+   3,
+   6,
+   0,
+   "Buscou GRAVAR [0] na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   6,
+   0,
+   "Decodificou GRAVAR [0]. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   6,
+   0,
+   "Copiou 6 para RAM[0]."
+  ],
+  [
+   "Decode",
+   4,
+   6,
+   0,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   6,
+   0,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   6,
+   6,
+   "Copiou 6 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   5,
+   6,
+   6,
+   "Buscou PARE na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   6,
+   6,
+   "Decodificou PARE. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   5,
+   6,
+   6,
+   "O programa terminou."
+  ]
+ ],
+ "countdown 0 pt-BR": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Buscou CARREGAR 0 na memória de programa."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decodificou CARREGAR 0. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   0,
+   0,
+   "Carregou 0 no acumulador."
+  ],
+  [
+   "Decode",
+   2,
+   0,
+   0,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   0,
+   0,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   5,
+   0,
+   0,
+   "Saltou para o endereço 5."
+  ],
+  [
+   "Decode",
+   6,
+   0,
+   0,
+   "Buscou PARE na memória de programa."
+  ],
+  [
+   "Execute",
+   6,
+   0,
+   0,
+   "Decodificou PARE. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   6,
+   0,
+   0,
+   "O programa terminou."
+  ]
+ ],
+ "countdown 3 pt-BR": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Buscou CARREGAR 3 na memória de programa."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decodificou CARREGAR 3. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   3,
+   0,
+   "Carregou 3 no acumulador."
+  ],
+  [
+   "Decode",
+   2,
+   3,
+   0,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   3,
+   0,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   3,
+   0,
+   "O acumulador não vale zero. Siga para o próximo endereço."
+  ],
+  [
+   "Decode",
+   3,
+   3,
+   0,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   3,
+   0,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   3,
+   3,
+   "Copiou 3 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   3,
+   3,
+   "Buscou SOMAR -1 na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   3,
+   3,
+   "Decodificou SOMAR -1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   2,
+   3,
+   "O acumulador agora guarda 2."
+  ],
+  [
+   "Decode",
+   5,
+   2,
+   3,
+   "Buscou SALTE 1 na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   2,
+   3,
+   "Decodificou SALTE 1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   3,
+   "Saltou para o endereço 1."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   3,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   3,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   2,
+   3,
+   "O acumulador não vale zero. Siga para o próximo endereço."
+  ],
+  [
+   "Decode",
+   3,
+   2,
+   3,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   2,
+   3,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   2,
+   2,
+   "Copiou 2 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   2,
+   2,
+   "Buscou SOMAR -1 na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   2,
+   2,
+   "Decodificou SOMAR -1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   1,
+   2,
+   "O acumulador agora guarda 1."
+  ],
+  [
+   "Decode",
+   5,
+   1,
+   2,
+   "Buscou SALTE 1 na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   1,
+   2,
+   "Decodificou SALTE 1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   1,
+   2,
+   "Saltou para o endereço 1."
+  ],
+  [
+   "Decode",
+   2,
+   1,
+   2,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   1,
+   2,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   1,
+   2,
+   "O acumulador não vale zero. Siga para o próximo endereço."
+  ],
+  [
+   "Decode",
+   3,
+   1,
+   2,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   1,
+   2,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   1,
+   1,
+   "Copiou 1 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   1,
+   1,
+   "Buscou SOMAR -1 na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   1,
+   1,
+   "Decodificou SOMAR -1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   0,
+   1,
+   "O acumulador agora guarda 0."
+  ],
+  [
+   "Decode",
+   5,
+   0,
+   1,
+   "Buscou SALTE 1 na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   0,
+   1,
+   "Decodificou SALTE 1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   0,
+   1,
+   "Saltou para o endereço 1."
+  ],
+  [
+   "Decode",
+   2,
+   0,
+   1,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   0,
+   1,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   5,
+   0,
+   1,
+   "Saltou para o endereço 5."
+  ],
+  [
+   "Decode",
+   6,
+   0,
+   1,
+   "Buscou PARE na memória de programa."
+  ],
+  [
+   "Execute",
+   6,
+   0,
+   1,
+   "Decodificou PARE. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   6,
+   0,
+   1,
+   "O programa terminou."
+  ]
+ ],
+ "countdown 4 pt-BR": [
+  [
+   "Decode",
+   1,
+   0,
+   0,
+   "Buscou CARREGAR 4 na memória de programa."
+  ],
+  [
+   "Execute",
+   1,
+   0,
+   0,
+   "Decodificou CARREGAR 4. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   4,
+   0,
+   "Carregou 4 no acumulador."
+  ],
+  [
+   "Decode",
+   2,
+   4,
+   0,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   4,
+   0,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   4,
+   0,
+   "O acumulador não vale zero. Siga para o próximo endereço."
+  ],
+  [
+   "Decode",
+   3,
+   4,
+   0,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   4,
+   0,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   4,
+   4,
+   "Copiou 4 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   4,
+   4,
+   "Buscou SOMAR -1 na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   4,
+   4,
+   "Decodificou SOMAR -1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   3,
+   4,
+   "O acumulador agora guarda 3."
+  ],
+  [
+   "Decode",
+   5,
+   3,
+   4,
+   "Buscou SALTE 1 na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   3,
+   4,
+   "Decodificou SALTE 1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   3,
+   4,
+   "Saltou para o endereço 1."
+  ],
+  [
+   "Decode",
+   2,
+   3,
+   4,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   3,
+   4,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   3,
+   4,
+   "O acumulador não vale zero. Siga para o próximo endereço."
+  ],
+  [
+   "Decode",
+   3,
+   3,
+   4,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   3,
+   4,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   3,
+   3,
+   "Copiou 3 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   3,
+   3,
+   "Buscou SOMAR -1 na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   3,
+   3,
+   "Decodificou SOMAR -1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   2,
+   3,
+   "O acumulador agora guarda 2."
+  ],
+  [
+   "Decode",
+   5,
+   2,
+   3,
+   "Buscou SALTE 1 na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   2,
+   3,
+   "Decodificou SALTE 1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   2,
+   3,
+   "Saltou para o endereço 1."
+  ],
+  [
+   "Decode",
+   2,
+   2,
+   3,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   2,
+   3,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   2,
+   3,
+   "O acumulador não vale zero. Siga para o próximo endereço."
+  ],
+  [
+   "Decode",
+   3,
+   2,
+   3,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   2,
+   3,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   2,
+   2,
+   "Copiou 2 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   2,
+   2,
+   "Buscou SOMAR -1 na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   2,
+   2,
+   "Decodificou SOMAR -1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   1,
+   2,
+   "O acumulador agora guarda 1."
+  ],
+  [
+   "Decode",
+   5,
+   1,
+   2,
+   "Buscou SALTE 1 na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   1,
+   2,
+   "Decodificou SALTE 1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   1,
+   2,
+   "Saltou para o endereço 1."
+  ],
+  [
+   "Decode",
+   2,
+   1,
+   2,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   1,
+   2,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   2,
+   1,
+   2,
+   "O acumulador não vale zero. Siga para o próximo endereço."
+  ],
+  [
+   "Decode",
+   3,
+   1,
+   2,
+   "Buscou SAÍDA na memória de programa."
+  ],
+  [
+   "Execute",
+   3,
+   1,
+   2,
+   "Decodificou SAÍDA. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   3,
+   1,
+   1,
+   "Copiou 1 para o registrador de saída."
+  ],
+  [
+   "Decode",
+   4,
+   1,
+   1,
+   "Buscou SOMAR -1 na memória de programa."
+  ],
+  [
+   "Execute",
+   4,
+   1,
+   1,
+   "Decodificou SOMAR -1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   4,
+   0,
+   1,
+   "O acumulador agora guarda 0."
+  ],
+  [
+   "Decode",
+   5,
+   0,
+   1,
+   "Buscou SALTE 1 na memória de programa."
+  ],
+  [
+   "Execute",
+   5,
+   0,
+   1,
+   "Decodificou SALTE 1. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   1,
+   0,
+   1,
+   "Saltou para o endereço 1."
+  ],
+  [
+   "Decode",
+   2,
+   0,
+   1,
+   "Buscou SE ZERO, SALTE 5 na memória de programa."
+  ],
+  [
+   "Execute",
+   2,
+   0,
+   1,
+   "Decodificou SE ZERO, SALTE 5. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   5,
+   0,
+   1,
+   "Saltou para o endereço 5."
+  ],
+  [
+   "Decode",
+   6,
+   0,
+   1,
+   "Buscou PARE na memória de programa."
+  ],
+  [
+   "Execute",
+   6,
+   0,
+   1,
+   "Decodificou PARE. Pronto para executar."
+  ],
+  [
+   "Fetch",
+   6,
+   0,
+   1,
+   "O programa terminou."
+  ]
+ ],
+ "instruction names pt-BR": [
+  "CARREGAR 5",
+  "SOMAR 5",
+  "LER [2]",
+  "GRAVAR [2]",
+  "SAÍDA 5",
+  "MARCAR 5",
+  "AJUSTAR 5",
+  "PARE 5",
+  "SALTE 5",
+  "SE ZERO, SALTE 5",
+  "SOMAR DX"
+ ],
+ "board build": [
+  [
+   "fit lamp",
+   {
+    "installed": 1,
+    "tested": 0,
+    "power": false,
+    "lampSwitch": false,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 0,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": false,
+    "signal": 0,
+    "stage": 1,
+    "connected": 1
+   }
+  ],
+  [
+   "fit switches too early",
+   {
+    "installed": 1,
+    "tested": 0,
+    "power": false,
+    "lampSwitch": false,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 0,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": false,
+    "signal": 0,
+    "stage": 1,
+    "connected": 1
+   }
+  ],
+  [
+   "power on",
+   {
+    "installed": 1,
+    "tested": 0,
+    "power": true,
+    "lampSwitch": false,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 0,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": false,
+    "signal": 0,
+    "stage": 1,
+    "connected": 1
+   }
+  ],
+  [
+   "close lamp switch",
+   {
+    "installed": 1,
+    "tested": 1,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 0,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 0,
+    "stage": 2,
+    "connected": 1
+   }
+  ],
+  [
+   "fit switches",
+   {
+    "installed": 2,
+    "tested": 1,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 1,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": false,
+    "signal": 0,
+    "stage": 2,
+    "connected": 2
+   }
+  ],
+  [
+   "switch A",
+   {
+    "installed": 2,
+    "tested": 1,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 1,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": false,
+    "signal": 4,
+    "stage": 2,
+    "connected": 2
+   }
+  ],
+  [
+   "switch B",
+   {
+    "installed": 2,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 3,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 6,
+    "stage": 3,
+    "connected": 2
+   }
+  ],
+  [
+   "switch A off",
+   {
+    "installed": 2,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "both",
+    "observed": 3,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": false,
+    "signal": 2,
+    "stage": 3,
+    "connected": 2
+   }
+  ],
+  [
+   "rule OR",
+   {
+    "installed": 2,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "either",
+    "observed": 3,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 3,
+    "connected": 2
+   }
+  ],
+  [
+   "rule dark",
+   {
+    "installed": 2,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 3,
+    "connected": 2
+   }
+  ],
+  [
+   "fit memory",
+   {
+    "installed": 3,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 3,
+    "connected": 3
+   }
+  ],
+  [
+   "switch C",
+   {
+    "installed": 3,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": null,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 3,
+    "stage": 3,
+    "connected": 3
+   }
+  ],
+  [
+   "capture",
+   {
+    "installed": 3,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": null,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 3,
+    "stage": 3,
+    "connected": 3
+   }
+  ],
+  [
+   "flash",
+   {
+    "installed": 3,
+    "tested": 2,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 3,
+    "stage": 3,
+    "connected": 3
+   }
+  ],
+  [
+   "switch C off",
+   {
+    "installed": 3,
+    "tested": 3,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 4,
+    "connected": 3
+   }
+  ],
+  [
+   "fit CPU",
+   {
+    "installed": 4,
+    "tested": 3,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 4,
+    "connected": 4
+   }
+  ],
+  [
+   "load CPU",
+   {
+    "installed": 4,
+    "tested": 3,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": null,
+    "cpuInput": 3,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 4,
+    "connected": 4
+   }
+  ],
+  [
+   "clock 1",
+   {
+    "installed": 4,
+    "tested": 3,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": null,
+    "cpuInput": 3,
+    "cpuSteps": 1,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 4,
+    "connected": 4
+   }
+  ],
+  [
+   "clock 2",
+   {
+    "installed": 4,
+    "tested": 3,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": null,
+    "cpuInput": 3,
+    "cpuSteps": 2,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 4,
+    "connected": 4
+   }
+  ],
+  [
+   "clock 3",
+   {
+    "installed": 4,
+    "tested": 4,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 3,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 4
+   }
+  ],
+  [
+   "clock 4",
+   {
+    "installed": 4,
+    "tested": 4,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 4,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 4
+   }
+  ],
+  [
+   "fit screen",
+   {
+    "installed": 5,
+    "tested": 4,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 4,
+    "draft": null,
+    "drawProgram": null,
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 5
+   }
+  ],
+  [
+   "load drawing",
+   {
+    "installed": 5,
+    "tested": 4,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 4,
+    "draft": null,
+    "drawProgram": "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+    "drawInput": 4,
+    "drawSteps": 0,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 5
+   }
+  ],
+  [
+   "step command",
+   {
+    "installed": 5,
+    "tested": 5,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 4,
+    "draft": null,
+    "drawProgram": "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+    "drawInput": 4,
+    "drawSteps": 51,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 5
+   }
+  ],
+  [
+   "step command",
+   {
+    "installed": 5,
+    "tested": 5,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 4,
+    "draft": null,
+    "drawProgram": "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+    "drawInput": 4,
+    "drawSteps": 55,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 5
+   }
+  ],
+  [
+   "unplug",
+   {
+    "installed": 5,
+    "tested": 5,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 4,
+    "draft": null,
+    "drawProgram": "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+    "drawInput": 4,
+    "drawSteps": 55,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 4
+   }
+  ],
+  [
+   "reconnect",
+   {
+    "installed": 5,
+    "tested": 5,
+    "power": true,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": 3,
+    "flash": 3,
+    "output": 4,
+    "cpuInput": 3,
+    "cpuSteps": 4,
+    "draft": null,
+    "drawProgram": "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+    "drawInput": 4,
+    "drawSteps": 55,
+    "lamp": true,
+    "signal": 2,
+    "stage": 5,
+    "connected": 5
+   }
+  ],
+  [
+   "power off",
+   {
+    "installed": 5,
+    "tested": 5,
+    "power": false,
+    "lampSwitch": true,
+    "switches": [
+     0,
+     1,
+     0
+    ],
+    "rule": "dark",
+    "observed": 3,
+    "ram": null,
+    "flash": 3,
+    "output": null,
+    "cpuInput": null,
+    "cpuSteps": 0,
+    "draft": null,
+    "drawProgram": "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+    "drawInput": null,
+    "drawSteps": 0,
+    "lamp": false,
+    "signal": 2,
+    "stage": 5,
+    "connected": 5
+   }
+  ]
+ ],
+ "board reload": {
+  "installed": 5,
+  "tested": 5,
+  "power": false,
+  "lampSwitch": true,
+  "switches": [
+   0,
+   1,
+   0
+  ],
+  "rule": "dark",
+  "observed": 3,
+  "ram": null,
+  "flash": 3,
+  "output": null,
+  "cpuInput": null,
+  "cpuSteps": 0,
+  "draft": null,
+  "drawProgram": "FORWARD SIGNAL\nRIGHT 90\nFORWARD 2",
+  "drawInput": null,
+  "drawSteps": 0,
+  "lamp": false,
+  "signal": 2,
+  "stage": 5,
+  "connected": 5
+ },
+ "board sanitizing": [
+  {
+   "installed": 0,
+   "tested": 0,
+   "power": false,
+   "lampSwitch": false,
+   "switches": [
+    0,
+    1,
+    0
+   ],
+   "rule": "both",
+   "observed": 0,
+   "ram": null,
+   "flash": null,
+   "output": null,
+   "cpuInput": null,
+   "cpuSteps": 0,
+   "draft": null,
+   "drawProgram": null,
+   "drawInput": null,
+   "drawSteps": 0,
+   "lamp": false,
+   "signal": 2,
+   "stage": 1,
+   "connected": 0
+  },
+  {
+   "installed": 0,
+   "tested": 0,
+   "power": false,
+   "lampSwitch": false,
+   "switches": [
+    0,
+    0,
+    0
+   ],
+   "rule": "both",
+   "observed": 0,
+   "ram": null,
+   "flash": null,
+   "output": null,
+   "cpuInput": null,
+   "cpuSteps": 0,
+   "draft": null,
+   "drawProgram": null,
+   "drawInput": null,
+   "drawSteps": 0,
+   "lamp": false,
+   "signal": 0,
+   "stage": 1,
+   "connected": 0
+  },
+  {
+   "installed": 3,
+   "tested": 3,
+   "power": true,
+   "lampSwitch": false,
+   "switches": [
+    0,
+    0,
+    0
+   ],
+   "rule": "both",
+   "observed": 0,
+   "ram": null,
+   "flash": 2,
+   "output": null,
+   "cpuInput": 1,
+   "cpuSteps": 2,
+   "draft": null,
+   "drawProgram": null,
+   "drawInput": null,
+   "drawSteps": 0,
+   "lamp": false,
+   "signal": 0,
+   "stage": 4,
+   "connected": 3
+  }
+ ],
+ "texts without a separate Portuguese version": [
+  "Bit {number}"
+ ],
+ "screen text count": 260
+}

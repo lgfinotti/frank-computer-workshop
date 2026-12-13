@@ -1,0 +1,23 @@
+{
+ "commit": "d5f5f20b44afd8a88d78cf8d7cd926d606fb51eb",
+ "note": "SHA-256 of each file in Akita's original commit. A file whose hash changes must be listed in docs/MUDANCAS_NO_ORIGINAL.md.",
+ "files": {
+  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "README.md": "cf59a68188c29c0730d0e0b31a43e8bdb5be5efa8a74372190ca8019885513ca",
+  "app.js": "204b4898ea624bbf138bae76e72fc39a8a571cc9427537ecd6e18181bde73099",
+  "assets/chip.svg": "c97e5524a5f63ae2c2f05efd9044a13436cd9ed7af208a7d892e78de314bea5b",
+  "assets/crew.svg": "68bf9aeecb456bfd80f38069b77210b53e5e750d6fd6b294ee5888f2e969aa5d",
+  "assets/workbench.svg": "c06f94d4d266b1936bd305357c006371b4bf62a64d407d6320cfa6f5b1f09849",
+  "board.js": "ca7b889f18d72124327c8f98310fc697076083b33dd59a44f2d7c433fb54100a",
+  "drawings.js": "0b114f6d7dd98a6a0fad1f2d1b2ce16813c2996e782be76846df5e1c9d4879e7",
+  "i18n.js": "a2a9ac93960fc42ac2f06cd9d0584f9a957b1101422c90b54a72fbe178986258",
+  "index.html": "9b409a07933cbd703b36e07ea399545f0d7508d0922765849b9aba2709d31d98",
+  "lab-ui.js": "e95a8c23b709fa009454afc0f9c90427b39eaea9bc9b2538d6ff3b5501c72a26",
+  "labs.js": "7199c458d972c83f996c4787272a4c71c9b9d3ad7edfa54a0b0041ac02128a65",
+  "lessons.js": "e70218dc08b4f84a8dc43cb6c1f421259ff2da2f916472ed4fb2c971208d4ce1",
+  "machine.js": "0bd95cf78c8c7fedeaf82cb2a51e549eaded561efd4b7a61a162d091395cb68e",
+  "story-labs.js": "4fe116d9be0d81f2b44a15cebe117e958130d27c2a86677ffdb23d7c9ed603c4",
+  "styles.css": "7debae805c518ceb9844249bb3c162c5c903082686f5d852c34c9b7946c11176",
+  "workbench.js": "c550984c67d55a914739b9042f55693021c13f54f0d40090ae046211a244895a"
+ }
+}
