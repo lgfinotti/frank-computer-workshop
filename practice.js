@@ -233,7 +233,7 @@ export function extendGuide(content, id) {
     ${free ? `<h4>${say(free.title)}</h4><p>${say(free.guide)}</p><p class="practice-release">${releaseHTML(free)}</p>` : ''}
     <h4>${tell('Lock mode')}</h4>
     <label class="practice-lock"><input type="checkbox"${store.locked ? ' checked' : ''}> ${tell('Open each lesson only after the previous challenge is complete')}</label>
-    <p>${tell('Off by default. When on, “Mark complete” also waits for the challenge. Lessons without a checked challenge stay open.')}</p></section>`);
+    <p>${tell('On by default. While on, “Mark complete” also waits for the challenge. Lessons without a checked challenge stay open.')}</p></section>`);
   content.querySelector('.practice-lock input').addEventListener('change', event => {
     store.locked = event.target.checked;
   });

@@ -2,6 +2,11 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+
+## 2026-12-13: a trava começa ligada
+- "Acho que deve ligar desde o começo." A trava das lições agora começa ligada; o adulto
+  desliga no Guia para adultos. Antes o plano dizia "Desligada, que é o padrão".
+
 ## 2026-12-13: a cópia acompanha o Akita (commit `d4f6671`)
 - O pedido (16:18): "Faça". O Akita publicou dois commits depois do `d5f5f20`
   (`af0fc4f`, a aventura do farol, e `d4f6671`, ajuste dos controles). Foram juntados na cópia;

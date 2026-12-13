@@ -69,8 +69,13 @@ export async function openBrowser() {
 }
 
 // A fresh page that records every console error and page crash.
-export async function freshPage(browser, viewport = viewports.desktop) {
+// The lesson lock starts on for a new visitor; these tests walk the lessons freely, as an adult
+// with the lock off would, unless `lock: 'on'` asks for a first visit as it really is.
+export async function freshPage(browser, viewport = viewports.desktop, { lock = 'off' } = {}) {
   const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+  if (lock === 'off') await context.addInitScript(() => {
+    if (localStorage.getItem('computer-workshop:lock') === null) localStorage.setItem('computer-workshop:lock', 'off');
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
