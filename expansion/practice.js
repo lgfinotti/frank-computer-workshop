@@ -7,11 +7,12 @@ import { Board } from '../board.js';
 import { escapeHTML } from '../lab-ui.js';
 import { getLanguage, t } from '../i18n.js';
 import { chapter1 } from './chapter1.js';
+import { chapter2 } from './chapter2.js';
 import { Challenge, Mission, Scene, boardView } from './rounds.js';
 import { createStore } from './store.js';
 import { fill, pick, reactions, ui } from './text.js';
 
-const chapters = [chapter1];
+const chapters = [chapter1, chapter2];
 const speakers = { Lumi: 'Lumi the firefly', Tico: 'Tico the turtle', Nori: 'Nori the otter' };
 let browserStorage;
 try { browserStorage = window.localStorage; } catch { /* Practice still works for this visit. */ }
@@ -75,6 +76,7 @@ export function mountPractice(lesson, challengeAside, entry) {
   if (entry.id === chapter.first) {
     lesson.querySelector('.eyebrow').insertAdjacentHTML('beforebegin', `<section class="x-panel x-scene" data-expansion>
       <p class="eyebrow">${say(ui.opening)}</p>${story(chapter.opening)}</section>`);
+    if (chapter.review) mountWorkbench(lesson.querySelector('.x-scene'), chapter.review, chapter.review.name, 'append');
   }
 
   const scene = remember(scenes, entry.id, () => new Scene(data));
@@ -112,7 +114,8 @@ export function mountPractice(lesson, challengeAside, entry) {
         `<p class="x-guess">${guessed}</p><p class="x-task">${say(round.set)} ${say(ui.testIt)}</p>`;
     } else {
       const { actual, match, again } = scene.result;
-      const shown = scene.inLab ? say(data.results[actual]) : say(round.explain);
+      const shown = !scene.inLab ? say(round.explain)
+        : say(round.results ? round.results(scene.seen) : data.results[actual]);
       const extra = !match && scene.inLab ? ' ' + say(data.hint) : '';
       moment.innerHTML = count + `<p class="x-guess">${guessed}</p>` +
         speech(speaker, say(reactions[speaker][match ? 'match' : 'differ']) + ' ' + shown + extra) +
@@ -131,6 +134,12 @@ export function mountPractice(lesson, challengeAside, entry) {
           ? `<a class="button" href="#${next.id}">${say(ui.nextLesson)} →</a>` : '');
       return;
     }
+    if (!challenge.reached && challenge.prompt) {
+      const [text, values] = challenge.prompt;
+      challengeBox.innerHTML = `<p class="eyebrow">${say(ui.challenge)}</p>` +
+        `<div data-x-target="${challenge.target ?? ''}">${speech(data.speaker, '<strong>' + say(text, values) + '</strong>')}</div>`;
+      return;
+    }
     if (!challenge.reached || !data.challenge.ask) {
       challengeBox.innerHTML = '';
       return;
@@ -146,11 +155,12 @@ export function mountPractice(lesson, challengeAside, entry) {
 
   lab.addEventListener('lab-state', event => {
     state = event.detail;
-    const before = [scene.phase, challenge.reached, challenge.done].join();
+    const look = () => [scene.phase, challenge.reached, challenge.done, challenge.target].join();
+    const before = look();
     scene.see(state);
     challenge.see(state);
     finishChallenge();
-    if (before !== [scene.phase, challenge.reached, challenge.done].join()) {
+    if (before !== look()) {
       drawMoment();
       drawChallenge();
     }
@@ -184,47 +194,59 @@ export function mountPractice(lesson, challengeAside, entry) {
     nav.querySelector('.x-wait').textContent = pick(ui.markWaits);
   }, true);
 
-  if (chapter.mission.after === entry.id) mountMission(lab, chapter);
+  if (chapter.mission.after === entry.id) mountWorkbench(lab, chapter.mission, 'mission-' + chapter.mission.number, 'afterend', chapter.closing);
   drawMoment();
   drawChallenge();
 }
 
-// A small Glowbox with the parts the chapter fitted, using Akita's Board for the lamp.
-function missionBoard() {
-  let saved = JSON.stringify({ installed: 2, tested: 2, power: false, rule: 'both', switches: [0, 0, 0] });
+// A small Glowbox with the parts the chapter fitted, using Akita's Board for the lamp and
+// for the three-bit signal of its switches.
+function missionBoard(start = {}) {
+  let saved = JSON.stringify({ installed: 2, tested: 2, power: false, rule: 'both', switches: [0, 0, 0], ...start });
   return new Board({ getItem: () => saved, setItem: (_, value) => { saved = value; } });
 }
 
-function mountMission(lab, chapter) {
-  const spec = chapter.mission;
-  const id = 'mission-' + spec.number;
-  const { board, mission } = remember(missions, id, () => ({ board: missionBoard(), mission: new Mission(spec, store.isDone(id)) }));
-  lab.insertAdjacentHTML('afterend', `<section class="x-panel x-mission" data-expansion aria-label="${say(ui.mission, { number: spec.number })}">
-      <p class="eyebrow">${say(ui.mission, { number: spec.number })}</p>
+const rules = { both: 'Both A and B', either: 'A or B, or both', dark: 'When A is off' };
+
+// A workbench session on that Glowbox: chapter 1's mission, chapter 2's opening review and
+// mission. The spec says which controls the child gets (chapter 1 used the first five).
+function mountWorkbench(anchor, spec, id, where, closing = null) {
+  const controls = spec.controls ?? ['lamp', 'power', 'a', 'b', 'rules'];
+  const review = !spec.number;
+  const title = review ? say(ui.review) : say(ui.mission, { number: spec.number });
+  const { board, mission } = remember(missions, id, () => ({ board: missionBoard(spec.start), mission: new Mission(spec, store.isDone(id)) }));
+  const html = `<section class="x-panel x-mission${review ? ' x-review' : ''}" data-expansion aria-label="${title}">
+      <p class="eyebrow">${title}</p>
       ${story(spec.intro)}
       <div class="x-step" tabindex="-1" aria-live="polite"></div>
-    </section>`);
-  const section = lab.parentElement.querySelector('.x-mission');
+    </section>`;
+  if (where === 'append') anchor.insertAdjacentHTML('beforeend', html);
+  else anchor.insertAdjacentHTML('afterend', html);
+  const section = review ? anchor.querySelector('.x-review') : anchor.parentElement.querySelector('.x-mission:not(.x-review)');
   const box = section.querySelector('.x-step');
-  const rules = { both: 'Both A and B', either: 'A or B, or both', dark: 'When A is off' };
 
   function draw() {
     if (mission.finished) {
-      box.innerHTML = `<p class="x-done">✓ ${say(ui.missionDone)}</p><p class="eyebrow">${say(ui.closing)}</p>${story(chapter.closing)}`;
+      box.innerHTML = review ? `<p class="x-done">✓ ${say(ui.reviewDone)}</p>`
+        : `<p class="x-done">✓ ${say(ui.missionDone)}</p><p class="eyebrow">${say(ui.closing)}</p>${story(closing)}`;
       return;
     }
     const { step } = mission;
     const view = boardView(board);
     const toggle = (action, label, on) =>
       `<button type="button" class="button${on ? ' control-on' : ''}" data-x-board="${action}" aria-pressed="${on}">${label}</button>`;
-    box.innerHTML = `<p class="x-count">${say(ui.missionMoment, { now: mission.position + 1, total: spec.steps.length })}</p>` +
+    const has = name => controls.includes(name);
+    const pattern = [view.a, view.b, view.c].map(Number).join('');
+    box.innerHTML = `<p class="x-count">${say(review ? ui.reviewMoment : ui.missionMoment, { now: mission.position + 1, total: spec.steps.length })}</p>` +
       speech(step.speaker, say(step.say) + ' <strong>' + say(step.task) + '</strong>' + (mission.missed ? ' ' + say(step.hint) : '')) + `
       <div class="x-board">
-        <p class="x-lamp${view.lamp ? ' x-lamp-on' : ''}"><span class="lamp-gem${view.lamp ? ' glowing' : ''}" aria-hidden="true">✦</span>
-          ${say(ui.lamp)}: <strong>${say(view.lamp ? ui.lampOn : ui.lampOff)}</strong></p>
-        <div class="x-choices">${toggle('power', say(ui.power), view.power)}${toggle('a', 'A', view.a)}${toggle('b', 'B', view.b)}</div>
-        <div class="x-choices" role="group" aria-label="${say(ui.rule)}">${Object.entries(rules).map(([key, label]) =>
-          toggle('rule-' + key, t(label), view.rule === key)).join('')}</div>
+        ${has('lamp') ? `<p class="x-lamp${view.lamp ? ' x-lamp-on' : ''}"><span class="lamp-gem${view.lamp ? ' glowing' : ''}" aria-hidden="true">✦</span>
+          ${say(ui.lamp)}: <strong>${say(view.lamp ? ui.lampOn : ui.lampOff)}</strong></p>` : ''}
+        ${has('signal') ? `<p class="x-signal">${say(ui.signal)}: <strong>${pattern} = ${view.signal}</strong></p>` : ''}
+        <div class="x-choices">${has('power') ? toggle('power', say(ui.power), view.power) : ''}${['a', 'b', 'c'].filter(has).map(key =>
+          toggle(key, key.toUpperCase(), view[key])).join('')}</div>
+        ${has('rules') ? `<div class="x-choices" role="group" aria-label="${say(ui.rule)}">${Object.entries(rules).map(([key, label]) =>
+          toggle('rule-' + key, t(label), view.rule === key)).join('')}</div>` : ''}
         <button type="button" class="button button-primary" data-x-board="show">${say(ui.show)}</button>
       </div>`;
   }
@@ -233,8 +255,8 @@ function mountMission(lab, chapter) {
     const action = event.target.closest('button[data-x-board]')?.dataset.xBoard;
     if (!action) return;
     if (action === 'power') board.flipPower();
-    if (action === 'a') board.flipBit(0);
-    if (action === 'b') board.flipBit(1);
+    const bit = ['a', 'b', 'c'].indexOf(action);
+    if (bit >= 0) board.flipBit(bit);
     if (action.startsWith('rule-')) board.setRule(action.slice(5));
     if (action === 'show' && mission.show(boardView(board)) && mission.finished) store.complete(id);
     draw();

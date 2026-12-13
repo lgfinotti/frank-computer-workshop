@@ -1,0 +1,280 @@
+// Chapter 2, “Send a signal”: the moments inside each scene, the checked challenges, the
+// opening with its three reminders of chapter 1, the story between the lessons and the
+// workbench mission. Same shapes as chapter1.js; the lore rules are in docs/HISTORIA.md.
+
+const choice = (id, en, pt) => ({ id, text: [en, pt] });
+const line = (speaker, en, pt) => ({ speaker, text: [en, pt] });
+
+// A lab moment may read the lab its own way (`read`) and say what it saw (`results`).
+const lab = (say, ask, set, when, more = {}) => ({ say, ask, set, when, ...more });
+const talk = (say, ask, choices, answer, explain) => ({ say, ask, choices, answer, explain });
+
+// Akita's station codebook (labs.js), by the pattern of lights.
+const codebook = { '000': 'wait', '011': 'lantern', '101': 'dock', '111': 'clear' };
+const messages = {
+  wait: choice('wait', 'Wait at the station', 'Espere na estação'),
+  lantern: choice('lantern', 'Bring a lantern', 'Traga uma lanterna'),
+  dock: choice('dock', 'Meet at the dock', 'Venha ao cais'),
+  clear: choice('clear', 'Dock is clear', 'O cais está livre')
+};
+const number = n => choice(String(n), String(n), String(n));
+const sumOf = state => [`The lit lights add up to ${state.number}.`, `As luzes acesas somam ${state.number}.`];
+
+const bits = {
+  speaker: 'Lumi',
+  hint: ['Add the values of the lights that are on: 4, 2 and 1.', 'Some o valor das luzes acesas: 4, 2 e 1.'],
+  rounds: [
+    lab(['Far away, Tico sees the 4 light and the 2 light on.', 'Lá longe, Tico vê acesas a luz do 4 e a luz do 2.'],
+      ['What number does he read?', 'Que número ele lê?'],
+      ['Light the 4 and the 2, and look at the number.', 'Acenda a luz do 4 e a do 2 e veja o número.'],
+      state => state.pattern === '110',
+      { choices: [number(6), number(3), number(5)], read: state => String(state.number), results: sumOf }),
+    lab(['Tico needs 3 lanterns for the night deliveries.', 'Tico precisa de 3 lanternas para as entregas da noite.'],
+      ['Which lights do you turn on for 3?', 'Quais luzes você acende para o 3?'],
+      ['Turn on the lights that add up to 3.', 'Acenda as luzes que somam 3.'],
+      state => state.number === 3,
+      {
+        choices: [choice('011', 'The 2 and the 1', 'A do 2 e a do 1'), choice('101', 'The 4 and the 1', 'A do 4 e a do 1'),
+          choice('100', 'Only the 4', 'Só a do 4')],
+        read: state => state.pattern,
+        results: () => ['3 is 2 + 1: the 2 light and the 1 light.', 'O 3 é 2 + 1: a luz do 2 e a luz do 1.']
+      }),
+    lab(['Now Tico sees only the 1 light on.', 'Agora Tico vê só a luz do 1 acesa.'],
+      ['What number does he read?', 'Que número ele lê?'],
+      ['Leave only the 1 light on.', 'Deixe acesa só a luz do 1.'],
+      state => state.pattern === '001',
+      { choices: [number(1), number(4), number(0)], read: state => String(state.number), results: sumOf }),
+    lab(['A visitor sent 7 parcels to the dock.', 'Uma visita mandou 7 encomendas para o cais.'],
+      ['How many lights do you turn on for 7?', 'Quantas luzes você acende para o 7?'],
+      ['Turn on the lights that add up to 7.', 'Acenda as luzes que somam 7.'],
+      state => state.number === 7,
+      {
+        choices: [choice('1', 'One', 'Uma'), choice('2', 'Two', 'Duas'), choice('3', 'All three', 'As três')],
+        read: state => String([...state.pattern].filter(bit => bit === '1').length),
+        results: () => ['7 is 4 + 2 + 1: every light is on.', 'O 7 é 4 + 2 + 1: todas as luzes acesas.']
+      }),
+    talk(['Three lights, and each one is on or off.', 'São três luzes, e cada uma está acesa ou apagada.'],
+      ['What is the biggest number three lights can send?', 'Qual é o maior número que três luzes conseguem mandar?'],
+      [number(7), number(8), number(3)], '7',
+      ['All on: 4 + 2 + 1 = 7. Each light is a bit; its place gives its value.',
+        'Tudo aceso: 4 + 2 + 1 = 7. Cada luz é um bit; o lugar diz o valor.'])
+  ],
+  challenge: {
+    // Five, then seven with one more light, then three numbers Tico asks for.
+    setup(memory, random) {
+      const pool = [0, 1, 2, 3, 4, 6];
+      memory.asked = [];
+      while (memory.asked.length < 3) memory.asked.push(...pool.splice(Math.floor(random() * pool.length), 1));
+      memory.step = 0;
+    },
+    reached(state, memory) {
+      if (memory.step === 0 && state.number === 7 && memory.last === 5) memory.step = 1;
+      else if (memory.step >= 1 && state.number === memory.asked[memory.step - 1]) memory.step++;
+      memory.last = state.number;
+      return memory.step > memory.asked.length;
+    },
+    prompt: memory => memory.step === 0
+      ? [['Send 5. Then turn on just one more light to send 7.', 'Mande 5. Depois acenda só mais uma luz para mandar 7.'], {}]
+      : [['Tico asks for {number}. Send it with the lights.', 'Tico pede {number}. Mande com as luzes.'], { number: memory.asked[memory.step - 1] }],
+    target: memory => memory.step === 0 ? null : memory.asked[memory.step - 1],
+    checks: ['The lights showed 5, then 7 with one more light, then the three numbers Tico asked for (picked at random).',
+      'As luzes mostraram 5, depois 7 com uma luz a mais, e então os três números que Tico pediu (sorteados).']
+  },
+  guide: ['Four lab moments read and build numbers from 0 to 7; the last one names the bit.',
+    'Quatro momentos no laboratório leem e montam números de 0 a 7; o último dá o nome de bit.'],
+  bridge: [
+    line('Lumi', 'Tico, I lit 101 to say “meet at the dock”!', 'Tico, acendi 101 para dizer «venha ao cais»!'),
+    line('Tico', 'I counted five and brought five lanterns…', 'Eu contei cinco e trouxe cinco lanternas…')
+  ]
+};
+
+const codes = {
+  speaker: 'Tico',
+  hint: ['Same lights, different book. Look at which reading button is on.', 'Mesmas luzes, outro livro. Veja qual botão de leitura está ligado.'],
+  rounds: [
+    lab(['Lumi lit 101. I read it with the number book.', 'A Lumi acendeu 101. Eu leio com o livro dos números.'],
+      ['What do I understand?', 'O que eu entendo?'],
+      ['Make 101 and choose “Number”.', 'Monte 101 e escolha «Número».'],
+      state => state.pattern === '101' && !state.asMessage,
+      {
+        choices: [number(5), messages.dock, number(101)],
+        read: state => state.asMessage ? codebook[state.pattern] ?? 'none' : String(state.number),
+        results: () => ['With the number book, 101 is 5.', 'No livro dos números, 101 é 5.']
+      }),
+    lab(['Now I open the station book. Nobody touches the lights.', 'Agora abro o livro da estação. Ninguém mexe nas luzes.'],
+      ['What does 101 mean now?', 'O que 101 quer dizer agora?'],
+      ['Keep 101 and choose “Station message”.', 'Deixe 101 e escolha «Mensagem da estação».'],
+      state => state.pattern === '101' && state.asMessage,
+      {
+        choices: [messages.dock, messages.lantern, number(5)],
+        read: state => codebook[state.pattern] ?? 'none',
+        results: () => ['In the station book, 101 says “meet at the dock”.', 'No livro da estação, 101 diz «venha ao cais».']
+      }),
+    lab(['Lumi changed the lights to 011. The station book is still open.', 'A Lumi trocou as luzes para 011. O livro da estação continua aberto.'],
+      ['Which message arrives?', 'Que recado chega?'],
+      ['Make 011 and read it as a station message.', 'Monte 011 e leia como mensagem da estação.'],
+      state => state.pattern === '011' && state.asMessage,
+      {
+        choices: [messages.lantern, messages.dock, messages.clear],
+        read: state => codebook[state.pattern] ?? 'none',
+        results: () => ['011 says “bring a lantern” in the station book.', 'No livro da estação, 011 diz «traga uma lanterna».']
+      }),
+    talk(['Let’s add a page to our book: 100 means “a visitor arrived”.', 'Vamos pôr uma página no nosso livro: 100 quer dizer «chegou visita».'],
+      ['Which pattern do I send to say a visitor arrived?', 'Que padrão eu mando para avisar que chegou visita?'],
+      [choice('100', '100', '100'), choice('001', '001', '001'), choice('110', '110', '110')], '100',
+      ['100. A code works only when both sides have the same book.', '100. Um código só funciona quando os dois lados têm o mesmo livro.'])
+  ],
+  challenge: {
+    // 101 read in both books, with no light changed in between.
+    reached(state, memory) {
+      if (state.pattern !== '101') memory.readings = new Set();
+      else (memory.readings ??= new Set()).add(state.asMessage ? 'message' : 'number');
+      return memory.readings.size === 2;
+    },
+    ask: ['You read 101 in both books. What changed?', 'Você leu 101 nos dois livros. O que mudou?'],
+    choices: [choice('reading', 'Only the reading', 'Só a leitura'), choice('lights', 'The lights', 'As luzes'),
+      choice('both', 'The lights and the reading', 'As luzes e a leitura')],
+    answer: 'reading',
+    checks: ['101 was read as a number and as a message with no light changed, and the child chose “only the reading”.',
+      '101 foi lido como número e como mensagem sem mudar luz nenhuma, e a criança escolheu «só a leitura».']
+  },
+  guide: ['The same 101 in two books, a message from the station book, then a page the child completes.',
+    'O mesmo 101 em dois livros, um recado do livro da estação e uma página que a criança completa.'],
+  bridge: [
+    line('Nori', 'The book is agreed! Now parcels arrive from both sides of the dock.', 'Livro combinado! Agora chegam encomendas pelos dois lados do cais.'),
+    line('Lumi', 'When two come together, let’s pack them in a crate.', 'Quando chegarem duas juntas, a gente põe numa caixa.')
+  ]
+};
+
+const parcels = [
+  choice('none', 'Nothing: no crate, no loose parcel', 'Nada: nenhuma caixa, nenhuma solta'),
+  choice('loose', 'One loose parcel', 'Uma encomenda solta'),
+  choice('crate', 'One crate, no loose parcel', 'Uma caixa e nenhuma solta')
+];
+const counted = (a, b) => state => state.a === a && state.b === b;
+
+const adder = {
+  speaker: 'Lumi',
+  choices: parcels,
+  answer: state => state.carry ? 'crate' : state.sum ? 'loose' : 'none',
+  results: {
+    none: ['No parcels: the crates and the loose ones stay at 0.', 'Sem encomendas: caixas e soltas ficam em 0.'],
+    loose: ['One parcel alone stays loose.', 'Uma encomenda sozinha fica solta.'],
+    crate: ['Two parcels went into one crate. None is loose.', 'Duas encomendas foram para uma caixa. Nenhuma ficou solta.']
+  },
+  hint: ['Two parcels always go into a crate. Only one alone stays loose.', 'Duas encomendas sempre vão para a caixa. Só uma sozinha fica solta.'],
+  rounds: [
+    lab(['I bring one parcel. Tico brings none today.', 'Eu trago uma encomenda. O Tico não traz nenhuma hoje.'],
+      ['What do we count?', 'O que a gente conta?'],
+      ['Give Lumi one parcel and Tico none.', 'Dê uma encomenda à Lumi e nenhuma ao Tico.'], counted(1, 0)),
+    lab(['Now only Tico brings one.', 'Agora só o Tico traz uma.'],
+      ['What do we count?', 'O que a gente conta?'],
+      ['Give Tico one parcel and Lumi none.', 'Dê uma encomenda ao Tico e nenhuma à Lumi.'], counted(0, 1)),
+    lab(['We both bring one parcel.', 'Nós dois trazemos uma encomenda.'],
+      ['What do we count?', 'O que a gente conta?'],
+      ['Give one parcel to each.', 'Dê uma encomenda para cada um.'], counted(1, 1)),
+    lab(['A quiet day: nobody brought anything.', 'Dia calmo: ninguém trouxe nada.'],
+      ['What do we count?', 'O que a gente conta?'],
+      ['Take every parcel away.', 'Tire todas as encomendas.'], counted(0, 0)),
+    talk(['At the station we write crates on the left and loose parcels on the right.',
+      'Na estação a gente escreve as caixas à esquerda e as soltas à direita.'],
+    ['One crate and no loose parcel: how do we write it?', 'Uma caixa e nenhuma solta: como se escreve?'],
+    [choice('10', '10', '10'), choice('01', '01', '01'), choice('2', '2', '2')], '10',
+    ['Crate on the left, loose on the right: 10. Engineers call them carry and sum.',
+      'Caixa à esquerda, solta à direita: 10. Os engenheiros chamam de vai-um e soma.'])
+  ],
+  challenge: {
+    reached(state, memory) {
+      (memory.cases ??= new Set()).add(`${state.a}${state.b}`);
+      return memory.cases.size === 4;
+    },
+    ask: ['You tried all four cases. Why does 1 + 1 come out as 10?', 'Você fez os quatro casos. Por que 1 + 1 dá 10?'],
+    choices: [choice('crate', 'Two loose parcels became one crate, and none is left loose', 'Duas soltas viraram uma caixa, e não sobrou solta'),
+      choice('ten', 'Because 1 + 1 is ten', 'Porque 1 + 1 é dez'),
+      choice('lost', 'A parcel got lost on the way', 'Uma encomenda se perdeu no caminho')],
+    answer: 'crate',
+    checks: ['All four cases were tried on the lab, and the child chose “two loose parcels became one crate”.',
+      'Os quatro casos foram feitos no laboratório, e a criança escolheu «duas soltas viraram uma caixa».']
+  },
+  guide: ['The four cases with parcels first; the last moment writes 10 and only then names carry and sum.',
+    'Os quatro casos com encomendas primeiro; o último momento escreve 10 e só então dá os nomes vai-um e soma.'],
+  bridge: [
+    line('Nori', 'Tico is far away and needs numbers and messages. Let’s send them on the Glowbox.',
+      'O Tico está longe e precisa de números e recados. Vamos mandar pela Caixa-Luz.')
+  ]
+};
+
+// The Glowbox's three switches make a three-bit signal (Akita's workbench): A is worth 4, B 2, C 1.
+const step = (speaker, say, task, hint, ok) => ({ speaker, say, task, hint, ok });
+
+const review = {
+  name: 'review-2',
+  controls: ['power', 'a', 'b', 'rules', 'lamp'],
+  start: { power: true },
+  intro: [line('Nori', 'Before the signals, let’s check the Glowbox still knows its rules.', 'Antes dos sinais, vamos ver se a Caixa-Luz ainda lembra as regras.')],
+  steps: [
+    step('Nori', ['The dock gate: it opens only with both keys.', 'O portão do cais: abre só com as duas chaves.'],
+      ['Pick that rule and make the lamp shine.', 'Escolha essa regra e faça a lâmpada acender.'],
+      ['Both keys, or nothing. Which rule says “both”?', 'As duas chaves, ou nada. Qual regra diz «as duas»?'],
+      ({ power, rule, lamp }) => power && rule === 'both' && lamp),
+    step('Tico', ['My bell rings from either side.', 'A minha campainha toca de qualquer lado.'],
+      ['Pick the rule where one is enough, and ring it with A only.', 'Escolha a regra em que um basta e toque só com o A.'],
+      ['Turn B off. Which rule rings with just one?', 'Desligue o B. Qual regra toca com um só?'],
+      ({ power, rule, a, b, lamp }) => power && rule === 'either' && a && !b && lamp),
+    step('Lumi', ['Night light: A means “it’s bright”.', 'Luz noturna: o A quer dizer «está claro».'],
+      ['Pick the night rule and make the lamp shine.', 'Escolha a regra da noite e faça a lâmpada acender.'],
+      ['Shine when there is no light: A must be off.', 'Brilhar quando não tem luz: o A precisa estar desligado.'],
+      ({ power, rule, a, lamp }) => power && rule === 'dark' && !a && lamp)
+  ]
+};
+
+const mission = {
+  number: 2,
+  after: 'adder',
+  controls: ['power', 'a', 'b', 'c', 'signal'],
+  intro: [line('Lumi', 'On the Glowbox, switch A is worth 4, B is worth 2 and C is worth 1.',
+    'Na Caixa-Luz, a chave A vale 4, a B vale 2 e a C vale 1.')],
+  steps: [
+    step('Lumi', ['Tico is far away. First, the Glowbox needs power.', 'O Tico está longe. Primeiro, a Caixa-Luz precisa de energia.'],
+      ['Turn the power on.', 'Ligue a energia.'],
+      ['The power button comes first. Without power, no signal goes out.', 'O botão de energia vem primeiro. Sem energia, nenhum sinal sai.'],
+      ({ power }) => power),
+    step('Lumi', ['Tico asked how many parcels are waiting: five.', 'O Tico perguntou quantas encomendas esperam: cinco.'],
+      ['Send 5 with the three switches.', 'Mande 5 com as três chaves.'],
+      ['Five is 4 + 1: A and C.', 'Cinco é 4 + 1: A e C.'],
+      ({ power, signal }) => power && signal === 5),
+    step('Tico', ['I need 6 lanterns out here.', 'Preciso de 6 lanternas aqui.'],
+      ['Send 6.', 'Mande 6.'],
+      ['Six is 4 + 2. Which switch stays off?', 'Seis é 4 + 2. Qual chave fica desligada?'],
+      ({ power, signal }) => power && signal === 6),
+    step('Nori', ['Tico reads with the station book now.', 'Agora o Tico lê com o livro da estação.'],
+      ['Send the message “the dock is clear”.', 'Mande o recado «o cais está livre».'],
+      ['In the station book, “the dock is clear” is 111.', 'No livro da estação, «o cais está livre» é 111.'],
+      ({ power, signal }) => power && signal === 7),
+    step('Lumi', ['I have 2 parcels, and a visitor brings 1 more.', 'Eu tenho 2 encomendas, e uma visita traz mais 1.'],
+      ['Send the total as a number.', 'Mande o total como número.'],
+      ['2 + 1 = 3. Three is 2 + 1: B and C.', '2 + 1 = 3. Três é 2 + 1: B e C.'],
+      ({ power, signal }) => power && signal === 3),
+    step('Tico', ['Last one: Lumi and I each bring 1 parcel.', 'Última: a Lumi e eu trazemos 1 encomenda cada.'],
+      ['Send the total the station way: crates, then loose parcels.', 'Mande o total do jeito da estação: caixas, depois soltas.'],
+      ['One crate, no loose parcel: 10. On three switches, that’s 010.', 'Uma caixa, nenhuma solta: 10. Em três chaves, fica 010.'],
+      ({ power, signal }) => power && signal === 2)
+  ]
+};
+
+export const chapter2 = {
+  number: 2,
+  first: 'bits',
+  opening: [
+    line('Tico', 'I’m off on deliveries, far from the station.', 'Vou sair para fazer entregas, longe da estação.'),
+    line('Lumi', 'Tico! Tico! …He can’t hear me anymore.', 'Tico! Tico! …Ele não me ouve mais.'),
+    line('Lumi', 'I know: he can still see lights from far away!', 'Já sei: luz ele consegue ver de longe!')
+  ],
+  review,
+  lessons: { bits, codes, adder },
+  mission,
+  closing: [
+    line('Tico', 'Every number and message arrived just right!', 'Chegou tudo certinho: números e recados!'),
+    line('Nori', 'Now the Glowbox’s three switches send signals, not only light the lamp.', 'Agora as três chaves da Caixa-Luz mandam sinais, não só acendem a lâmpada.')
+  ]
+};

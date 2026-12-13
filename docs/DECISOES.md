@@ -2,6 +2,11 @@
 
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
+## 2026-12-13: capítulo 2 antes de juntar o capítulo 1
+- "Juntar ao main faço depois. Queria agora avançar para o capítulo 2, na mesma branch ou em
+  nova, vc decide." Escolha: branch nova, `claude/oficina-capitulo-2`, em cima da do
+  capítulo 1, com PR próprio.
+
 ## 2026-12-13: começar
 - "Ok! Pode começar". Ordem combinada: testes do original e portão primeiro, depois os
   arquivos de documentação, depois o capítulo 1 como piloto, numa branch com PR.

@@ -3,6 +3,7 @@
 .x-panel > .eyebrow { margin-bottom: 6px; }
 .x-scene { margin-top: 12px; background: #f4eafa; }
 .x-mission { margin-top: 15px; background: #fff1c9; border-color: #e5d097; }
+.x-review { margin: 12px 0 0; }
 .x-locked { display: grid; gap: 10px; justify-items: start; background: #fff0be; border-color: #e7d39a; font-weight: 650; }
 .x-line { display: flex; align-items: flex-start; gap: 9px; margin-top: 8px; }
 .x-line > svg { flex: none; width: 40px; height: 40px; }
@@ -20,6 +21,7 @@
 .x-done[hidden] { display: none; }
 .x-board { margin-top: 10px; padding: 11px; border: 1px solid #decee8; border-radius: 13px; background: #fffdf8; }
 .x-lamp { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.x-signal { font: 700 14px/1.4 var(--mono); }
 .x-wait { flex-basis: 100%; color: #734b20; font-size: 13px; font-weight: 650; }
 .x-wait:empty { display: none; }
 .x-guide h4 { margin-top: 14px; font-family: var(--display); }

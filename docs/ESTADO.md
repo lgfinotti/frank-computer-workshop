@@ -6,7 +6,23 @@ Atualizado em 2026-12-13.
 - Branch `claude/oficina-capitulo-1`: testes do original, portão no GitHub, documentação e o
   capítulo 1 inteiro (momentos na cena, «Desafio cumprido», pontes, abertura, Missão de
   bancada 1, fecho e trava opcional no Guia). Vai para a `main` por PR; juntar é do Leandro.
-- Próximo, depois que o Leandro olhar o capítulo 1 com o Luiz: os outros capítulos, um por vez.
+- Branch `claude/oficina-capitulo-2`, feita em cima da do capítulo 1 (PR próprio, que aponta
+  para a branch do capítulo 1 enquanto ela não estiver na `main`): o capítulo 2 («Envie um
+  sinal»): revisão de abertura, momentos de «Bits», «Códigos» e «Encomendas», desafios,
+  pontes, Missão de bancada 2 e fecho.
+- Próximo: os capítulos 3 a 5, um por vez.
+
+## Escolhas do capítulo 2 (para o Leandro conferir)
+- A lição-ponte «Uma quarta luz» (7b do plano) ainda não existe. Ela seria uma lição nova, e
+  uma lição nova muda o que os testes do original conferem (21 lições, a trilha). Isso só com
+  decisão do Leandro. As pontes foram escritas para ela caber depois, entre «Bits» e «Códigos».
+- No desafio de «Bits», depois do 5 e do 7, a página sorteia três números de 0 a 7 (sem o 5
+  e o 7) e pede um de cada vez, na voz da Lumi.
+- A revisão de abertura é na Caixa-Luz pequena, com as três regras do capítulo 1. Fica
+  guardada como feita, como a missão.
+- Na Missão de bancada 2, a Caixa-Luz mostra «Sinal: 101 = 5», do jeito da bancada do Akita.
+- No somador, a criança vê primeiro as caixas e as soltas; os nomes vai-um e soma só chegam
+  no último momento.
 
 ## Escolhas do capítulo 1 (para o Leandro conferir)
 - Os textos novos ficam em pares [inglês, português] dentro de `expansion/`, como no

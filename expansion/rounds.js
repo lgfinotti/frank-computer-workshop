@@ -15,6 +15,7 @@ export class Scene {
     this.phase = 'ask';
     this.guess = null;
     this.result = null;
+    this.seen = null;
   }
 
   get index() { return this.queue[this.position]; }
@@ -22,6 +23,8 @@ export class Scene {
   get finished() { return this.position >= this.queue.length; }
   get inLab() { return Boolean(this.round?.when); }
   get choices() { return this.round.choices ?? this.lesson.choices; }
+  // A lab moment may read the lab its own way (chapter 2 reads numbers, patterns and messages).
+  read(state) { return (this.round.read ?? this.lesson.answer)(state); }
 
   // The child picks a guess. A talk moment answers at once; a lab moment waits for the lab.
   choose(id, state) {
@@ -30,15 +33,15 @@ export class Scene {
     if (!this.inLab) return this.settle(this.round.answer);
     this.phase = 'test';
     // Labs without a test button already show the case if it is set up.
-    if (!this.lesson.needsTest && state && this.round.when(state)) this.settle(this.lesson.answer(state));
+    if (!this.lesson.needsTest && state && this.round.when(state)) this.settle(this.read(state), state);
   }
 
   // Every change on the lab comes here.
   see(state) {
-    if (this.phase === 'test' && this.round.when(state)) this.settle(this.lesson.answer(state));
+    if (this.phase === 'test' && this.round.when(state)) this.settle(this.read(state), state);
   }
 
-  settle(actual) {
+  settle(actual, state = null) {
     const match = actual === this.guess;
     const again = !match && !this.returned.has(this.index);
     if (again) {
@@ -46,6 +49,7 @@ export class Scene {
       this.queue.push(this.index);
     }
     this.result = { actual, match, again };
+    this.seen = state;
     this.phase = 'seen';
   }
 
@@ -60,9 +64,10 @@ export class Scene {
 
 // The lesson's “Try this”: the lab reaches the asked state, then (sometimes) one question.
 export class Challenge {
-  constructor(spec, done = false) {
+  constructor(spec, done = false, random = Math.random) {
     this.spec = spec;
     this.memory = {};
+    spec.setup?.(this.memory, random);
     this.reached = done;
     this.done = done;
     this.missed = false;
@@ -75,6 +80,10 @@ export class Challenge {
     return this.done;
   }
 
+  // What the challenge asks right now, when it changes as the child goes (chapter 2's numbers).
+  get prompt() { return this.spec.prompt?.(this.memory) ?? null; }
+  get target() { return this.spec.target?.(this.memory) ?? null; }
+
   answer(id) {
     if (this.done || !this.reached || !this.spec.ask) return false;
     this.missed = id !== this.spec.answer;
@@ -84,9 +93,11 @@ export class Challenge {
 }
 
 // The Glowbox as a mission reads it, from Akita's Board model.
+// The three switches make Akita's three-bit signal: A is worth 4, B 2, C 1.
 export const boardView = board => ({
   power: board.state.power, rule: board.state.rule,
-  a: Boolean(board.state.switches[0]), b: Boolean(board.state.switches[1]), lamp: board.lamp
+  a: Boolean(board.state.switches[0]), b: Boolean(board.state.switches[1]), c: Boolean(board.state.switches[2]),
+  signal: board.signal, lamp: board.lamp
 });
 
 // The chapter's workbench mission: one step at a time, shown to the visitor when ready.
