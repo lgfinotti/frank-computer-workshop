@@ -11,7 +11,7 @@ const episodes = {
   5: ['I’ll lay stars where you tell me to go. Let’s send my first command and see where the trail leads.', 'Look! The ferry can see our stars. What if you send me a different number?']
 };
 
-export function adventureScene(board, { selected, tested, fitted, part, partArt, buttons, placeable, notice, cue }) {
+export function adventureScene(board, { selected, tested, fitted, part, partArt, buttons, placeable, notice, cue, story = '', waiting = false }) {
   const state = board.state;
   const active = board.connected;
   const marked = board.drawing?.pixels.reduce((count, bit) => count + bit, 0) ?? 0;
@@ -69,7 +69,8 @@ export function adventureScene(board, { selected, tested, fitted, part, partArt,
         </div>
         <div class="dialogue-controls">
           ${board.unplugged ? buttons('compare', 'Reconnect part', '↻') : ''}
-          ${tested && selected < 5 && !board.unplugged ? buttons('next', 'Next chapter', '→') : ''}
+          ${tested && selected < 5 && !board.unplugged && !waiting ? buttons('next', 'Next chapter', '→') : ''}
+          ${tested && !board.unplugged ? story : ''}
           ${arrived ? `<span class="ferry-home">${t('The ferry is home!')}</span>` : ''}
         </div>
       </div>

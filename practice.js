@@ -4,6 +4,7 @@
 import { lessons } from './lessons.js';
 import { t } from './i18n.js';
 import { Challenge, Scene } from './rounds.js';
+import { chapters } from './moments.js';
 import { mountExtra, mountWorkbench } from './practice-boards.js';
 import { bring, challengeHTML, challenges, chapterOf, nameOf, nextLink, pick, redoButton, remember, say, scenes, showMoment, store, story, tell } from './practice-ui.js';
 
@@ -247,3 +248,21 @@ export function extendGuide(content, id) {
 
 const releaseHTML = free => store.isDone(free.name) ? `✓ ${say(free.confirmed)}`
   : `<button type="button" class="button" data-practice-release>${say(free.release)}</button>`;
+
+// Akita's lighthouse adventure (workbench.js): part n of the adventure is chapter n of the
+// lessons. Once a part is working, the scene offers its chapter; with the lock on, the next
+// part waits until every challenge of that chapter is complete (Leandro, 13/12/2026).
+export function adventureWaits(part) {
+  const chapter = chapters[part - 1];
+  return Boolean(store.locked && chapter && Object.keys(chapter.lessons).some(id => !store.isDone(id)));
+}
+
+export function adventureLink(part) {
+  const chapter = chapters[part - 1];
+  if (!chapter) return '';
+  const waiting = part < chapters.length && adventureWaits(part);
+  return `<span class="practice-adventure" data-practice>
+    <a class="scene-button scene-lessons" href="#${chapter.first}"><span class="scene-icon" aria-hidden="true">📖</span>
+      <span>${tell('Practice chapter {number} in the lessons', { number: part })}</span></a>
+    ${waiting ? `<span class="practice-adventure-wait">${tell('The next part opens when the challenges of chapter {number} are complete.', { number: part })}</span>` : ''}</span>`;
+}

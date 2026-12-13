@@ -86,6 +86,11 @@ Da pasta `tests/`:
   «Marcar como concluída» espera o desafio. No tablet, nas duas línguas, nada passa da
   largura da tela. Sem erro no console. Depois de «Continuar», o foco do teclado vai para um
   palpite, não para «Recomeçar os momentos» (achado 13).
+- `browser/adventure.test.mjs`: a aventura do farol leva às lições. Com a trava ligada, depois
+  de acender o farol (parte 1) aparece «Treine o capítulo 1 nas lições», que abre a lição
+  «power», e o «Próximo capítulo» espera os desafios do capítulo 1; com eles cumpridos, a
+  aventura segue para a parte 2. Com a trava desligada, o convite aparece e a parte 2 abre na
+  hora, como no original.
 - `browser/lock.test.mjs`: a trava começa ligada na primeira visita (a lição seguinte fica
   fechada) e, desligada no Guia, continua desligada depois de recarregar. Os outros testes de
   navegador começam com a trava desligada (`freshPage`), a não ser que peçam `lock: 'on'`.

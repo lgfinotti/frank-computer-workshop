@@ -15,6 +15,12 @@ Fonte: os 21 textos de `lessons.js`, as falas de `dialogue` no mesmo arquivo, o 
 - Uma estação de sinais apagada, perto do cais. Tem um portão no cais, botões dos dois lados,
   uma campainha, uma bancada e a Caixa-Luz (a máquina montada peça por peça).
 
+## A aventura do farol (do Akita, 13/12)
+- Na abertura do site, o Akita conta a noite em que o farol apagou: a criança monta a
+  Caixa-Luz em 5 partes para a última balsa voltar. Cada parte é um capítulo das lições
+  (1 luzes, 2 sinais, 3 memória, 4 máquina, 5 trilha). Quando a parte funciona, a cena convida
+  a treinar o capítulo nas lições; com a trava ligada, a parte seguinte espera os desafios.
+
 ## Tom
 - Frases curtas, perguntas, humor leve. Cada fala com até umas 20 palavras.
 - A situação vem primeiro; o nome técnico vem depois.

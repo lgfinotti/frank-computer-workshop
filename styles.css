@@ -385,6 +385,9 @@ textarea[aria-invalid="true"] { border-color: #ad443c; }
 .practice-step .practice-board > .practice-choices + .practice-signal { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .practice-wait { flex-basis: 100%; color: #734b20; font-size: 13px; font-weight: 650; }
 .practice-wait:empty { display: none; }
+.practice-adventure { display: contents; }
+.dialogue-controls .scene-lessons { text-decoration: none; }
+.practice-adventure-wait { flex-basis: 100%; padding: 6px 10px; border-radius: 10px; background: rgba(40, 28, 66, .88); color: #fff2a5; font-size: 14px; font-weight: 650; }
 .practice-guide h4 { margin-top: 14px; font-family: var(--display); }
 .practice-lock { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-weight: 650; }
 .practice-planks { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none; }

@@ -68,7 +68,7 @@ function partArt(index) {
   return `<svg viewBox="0 0 96 76" aria-hidden="true" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${art[index]}</svg>`;
 }
 
-export function mountWorkbench(root, board, lessonLinks) {
+export function mountWorkbench(root, board, lessonLinks, story = { link: () => '', waits: () => false }) {
   let selected = board.viewStage;
   let notice = '';
   let error = '';
@@ -123,7 +123,8 @@ export function mountWorkbench(root, board, lessonLinks) {
         </details>
       </div>
       <div class="adventure-layout" data-tools="${toolbox}">
-        ${adventureScene(board, { selected, tested, fitted, part, partArt, buttons: sceneButton, placeable, notice, cue: focusAction || '' })}
+        ${adventureScene(board, { selected, tested, fitted, part, partArt, buttons: sceneButton, placeable, notice, cue: focusAction || '',
+          story: story.link(selected), waiting: selected < stageCount && story.waits(selected) })}
         <aside id="glowbox-tools" class="toolbox" aria-labelledby="toolbox-title" ${toolbox ? '' : 'hidden'}>
           <div class="toolbox-heading">
             <h2 id="toolbox-title">${t('Inside the Glowbox')}</h2>
@@ -189,7 +190,7 @@ export function mountWorkbench(root, board, lessonLinks) {
         if (!board.unplugged && board.attach()) notice = 'Part fitted';
         break;
       case 'next':
-        if (selected <= board.state.tested) board.viewStage = selected = Math.min(selected + 1, stageCount);
+        if (selected <= board.state.tested && !story.waits(selected)) board.viewStage = selected = Math.min(selected + 1, stageCount);
         break;
       case 'compare': board.compare(); break;
       case 'power': board.flipPower(); break;

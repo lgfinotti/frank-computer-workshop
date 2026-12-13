@@ -4,9 +4,9 @@ Cada ponto em que um arquivo do original (commit `d4f6671`) foi tocado, com o mo
 O portão (`tests/unit/docs.test.mjs`) falha se um arquivo do original mudar sem aparecer aqui
 entre crases. O texto do `README.md` do Akita não muda: só tem uma nota no topo sobre a cópia e os links trocados para esta cópia (o teste confere).
 
-Para ver tudo o que mudou: `git diff d4f6671 -- app.js board.js i18n.js index.html lab-ui.js labs.js story-labs.js styles.css workbench.js`.
+Para ver tudo o que mudou: `git diff d4f6671 -- adventure.js app.js board.js i18n.js index.html lab-ui.js labs.js story-labs.js styles.css workbench.js`.
 
-Somando tudo: 9 arquivos. Nos de código, 51 linhas acrescentadas e 5 trocadas (três `import`, a
+Somando tudo: 10 arquivos (o `adventure.js` entrou em 13/12, com a ligação do farol às lições; os números abaixo são de antes dela). Nos de código, 51 linhas acrescentadas e 5 trocadas (três `import`, a
 linha que monta o laboratório em `app.js` e a do relógio em `workbench.js`). Na tabela de
 traduções (`i18n.js`), 52 linhas novas no fim. Na folha de estilo (`styles.css`), 60 linhas novas
 no fim. No `index.html`, só o botão de som (3 linhas).
@@ -96,6 +96,22 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
 - Um `import { play } from './sound.js'`, e a linha do relógio da bancada passou a ser
   `case 'clock': board.stepCPU(); play('tick'); break;`.
 - Por quê: o toque no relógio da Caixa-Luz faz o mesmo tique do laboratório.
+- Farol ligado às lições (13/12, Leandro: "Pode ligar"): `mountWorkbench` ganhou um quarto
+  parâmetro, `story = { link: () => '', waits: () => false }` (sem ele, tudo fica como o
+  Akita fez). A chamada de `adventureScene` passa `story: story.link(selected)` e
+  `waiting: selected < stageCount && story.waits(selected)`. No `case 'next'`, a condição
+  ganhou `&& !story.waits(selected)`.
+- Por quê: a parte n da aventura do farol é o capítulo n das lições. Depois que a parte
+  funciona, a cena oferece o capítulo; com a trava ligada, a parte seguinte espera os desafios
+  daquele capítulo.
+
+## `adventure.js` (2026-12-13)
+- `adventureScene` ganhou duas opções com valor padrão, `story = ''` e `waiting = false`. Nos
+  botões da conversa, «Próximo capítulo» só aparece se `!waiting`, e uma linha nova mostra
+  `story` quando a parte já funciona.
+- Por quê: é o lugar em que a Lumi, o Tico e a Nori falam com a criança; o convite para o
+  capítulo das lições aparece ali, logo depois da fala que fecha a parte. A aventura, as falas
+  e a ordem das partes ficam como o Akita fez.
 
 ## `index.html` (2026-12-13)
 - Um botão `#sound` (`role="switch"`, nome «Sons da oficina») com um alto-falante, entre EN/PT-BR
@@ -103,7 +119,7 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
 - Por quê: quem precisa de silêncio desliga em um toque, e a escolha fica guardada.
 
 ## `app.js` (2026-12-13)
-- Um `import` de `practice.js` (`extendGuide`, `mountPractice`, `practiceWaits`); até 13/12 o
+- Um `import` de `practice.js` (`adventureLink`, `adventureWaits`, `extendGuide`, `mountPractice`, `practiceWaits`); até 13/12 o
   caminho era `expansion/practice.js`.
 - Em `renderLesson`, a linha que monta o laboratório passou a ser
   `cleanup = mountPractice(lesson, challenge, entry) ? null : lab.mount(...)`.
@@ -121,6 +137,8 @@ cores e formas estão no fim do `styles.css`, com classes `practice-*`, no padr�
   sendo só à mão.
 - Som (13/12): um `import` de `sound.js` (`setSound`, `soundOn`) e 7 linhas antes da escuta de
   cliques da página: o botão de som troca `aria-checked` e guarda a escolha.
+- Em `renderBuild`, a chamada de `mountWorkbench` passa um quarto argumento,
+  `{ link: adventureLink, waits: adventureWaits }` (farol ligado às lições, 13/12).
 - No fim das duas saídas de `renderGuide`: `extendGuide(guideContent, active?.id);`. A chave
   da trava e as notas das rodadas entram no Guia.
 - Por quê (revisão de código de 13/12, `docs/ACHADOS.md` 14): antes, a prática vigiava a página

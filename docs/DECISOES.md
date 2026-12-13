@@ -3,6 +3,13 @@
 Cada decisão com a data e as palavras dele. A mais nova fica em cima.
 
 
+## 2026-12-13: o farol do Akita leva às lições
+- Depois do fork, o Akita pôs a aventura do farol como abertura do site; ela não mostrava a
+  nossa história. Proposta: a parte n da aventura leva ao capítulo n das lições e, com a trava
+  ligada, a parte seguinte espera os desafios do capítulo. Leandro: "Pode ligar".
+- A aventura, as falas e a ordem das partes ficam como o Akita fez; só entra o convite para o
+  capítulo, depois da fala que fecha cada parte.
+
 ## 2026-12-13: a trava começa ligada
 - "Acho que deve ligar desde o começo." A trava das lições agora começa ligada; o adulto
   desliga no Guia para adultos. Antes o plano dizia "Desligada, que é o padrão".
