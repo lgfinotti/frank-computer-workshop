@@ -28,7 +28,8 @@ Cada decisão com a data e as palavras dele. A mais nova fica em cima.
   a contagem recebe as tábuas como ajuda antes de o momento voltar. A fala do momento não diz
   mais o que o SOMAR −1 faz antes de a criança ver. As tábuas ficaram sem desafio próprio (só
   os 5 momentos), para a volta à contagem ser curta.
-- Em aberto: treinar qualquer etapa passada a qualquer hora (proposta em `ESTADO.md`).
+- Treinar de novo: entre botões em cada lição e uma página de treino, o Leandro escolheu
+  "Botões em cada lição". Feito na branch `claude/oficina-treino` (ver `ESTADO.md`).
 
 ## 2026-12-13: capítulo 4 sem mexer no original, com uma etapa de números negativos
 - "Prefiro a opção 1, mas acho que cabe uma etapa que trabalhe o conceito de números

@@ -14,6 +14,10 @@ export const ui = {
   roundOf: ['Moment {now} of {total}', 'Momento {now} de {total}'],
   allDone: ['That was every moment of this scene. The challenge is waiting.', 'Esses foram todos os momentos da cena. O desafio está esperando.'],
   restart: ['Play the moments again', 'Repetir os momentos'],
+  // Training again (Leandro, 13/12/2026): nothing done is taken back.
+  restartNow: ['Start the moments over', 'Recomeçar os momentos'],
+  redo: ['Do it again', 'Fazer de novo'],
+  openPart: ['Open “{name}”', 'Abrir «{name}»'],
   challenge: ['Challenge', 'Desafio'],
   challengeAsk: ['You did it in the lab. One last question:', 'Você fez no laboratório. Só mais uma pergunta:'],
   done: ['Challenge complete', 'Desafio cumprido'],

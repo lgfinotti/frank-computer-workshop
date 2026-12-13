@@ -83,6 +83,11 @@ Da pasta `tests/`:
   laboratórios: revisão, momentos, desafios, pontes, a missão (a RAM mostra 5) e o fecho, e o
   que fica guardado depois de recarregar. O momento da bandeira espera soltar o botão, e um
   palpite diferente volta no fim. No tablet, nas duas línguas, nada passa da largura da tela.
+- `browser/train-again.test.mjs`: treinar de novo. «Recomeçar os momentos» só depois do
+  primeiro momento e volta ao momento 1; o desafio cumprido feito de novo, com o sinal no
+  quadro do desafio à vista o tempo todo; as tábuas do Tico abertas de novo; o desafio de
+  «Ordens em palavras» de novo, direto no palpite; a Missão de bancada 4 desde o primeiro
+  passo. Em todos, a lista do que foi cumprido continua igual.
 - `browser/chapter4.test.mjs`: o capítulo 4 jogado em português: revisão nas quatro luzes,
   momentos com os botões dos laboratórios do Akita, «Ordens em palavras» depois do desafio da
   rota (o botão de rodar espera o palpite), «Atrás do zero» no SOMAR −1 de «Pule ou volte»

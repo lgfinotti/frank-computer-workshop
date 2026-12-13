@@ -48,6 +48,10 @@ curta dentro da história para uma criança de 9 anos, sem mudar o jeito da Ofic
   zero», que é um desvio (`detour` da lição, com `back` como fala de volta): um momento com
   `fork` primeiro pergunta o caminho (`Scene.take`; um `invite` faz uma segunda pergunta
   depois de uma das respostas), e os caminhos de `opens` abrem o desvio.
+- Treinar de novo (`practice.js`): «Recomeçar os momentos» (`data-x-restart`) depois do
+  primeiro momento; «Fazer de novo» (`data-x-redo` no desafio e nas partes, `data-x-board="redo"`
+  na missão e na revisão da Caixa-Luz) cria um desafio ou missão novos sem tirar nada do que
+  ficou guardado; «Abrir» o desvio (`data-x-open-detour`). O que foi cumprido nunca é desmarcado.
 
 ## Testes e portão
 - O portão é `cd tests && npm run gate` (no GitHub roda a cada envio, ver `.github/workflows/portao.yml`).

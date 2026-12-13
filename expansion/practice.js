@@ -73,7 +73,9 @@ function showMoment(moment, scene, data, wait = null) {
     return;
   }
   const { round } = scene;
-  const count = `<p class="x-count">${say(ui.roundOf, { now: Math.min(scene.position + 1, scene.queue.length), total: scene.queue.length })}</p>`;
+  // Once a moment is behind, the child can start the scene over at any time.
+  const over = scene.position > 0 ? ` <button type="button" class="text-button" data-x-restart>${say(ui.restartNow)}</button>` : '';
+  const count = `<p class="x-count">${say(ui.roundOf, { now: Math.min(scene.position + 1, scene.queue.length), total: scene.queue.length })}${over}</p>`;
   const guessed = scene.guess && say(ui.guessed, { choice: pick(scene.choices.find(option => option.id === scene.guess).text) });
   if (scene.forking) {
     const { fork } = round;
@@ -123,8 +125,8 @@ export function mountPractice(lesson, challengeAside, entry) {
   }
 
   const scene = remember(scenes, entry.id, () => new Scene(data));
-  const challenge = remember(challenges, entry.id, () => new Challenge(data.challenge, store.isDone(entry.id)));
-  if (store.isDone(entry.id) && !challenge.done) challenge.done = challenge.reached = true;
+  let challenge = remember(challenges, entry.id, () => new Challenge(data.challenge, store.isDone(entry.id)));
+  if (store.isDone(entry.id) && !challenge.done && !challenge.retry) challenge.done = challenge.reached = true;
   let state = null;
 
   lab.insertAdjacentHTML('beforebegin', `<section class="x-panel x-practice" data-expansion aria-label="${say(ui.rounds)}">
@@ -155,11 +157,14 @@ export function mountPractice(lesson, challengeAside, entry) {
   const drawMoment = () => showMoment(moment, scene, data, detourWait());
 
   function drawChallenge() {
-    asideDone.hidden = !challenge.done;
+    // The sign stays once the challenge was complete, also while the child does it again.
+    asideDone.hidden = !store.isDone(entry.id);
     if (challenge.done) {
       // With a part after the lesson (chapter 2's fourth light), the way on is at its end.
+      // A detour (chapter 4's planks) can be opened again from here.
       challengeBox.innerHTML = `<p class="x-done">✓ ${say(ui.done)}</p>
-        <p class="eyebrow">${say(ui.bridge)}</p>${story(data.bridge)}` + (data.extra ? '' : nextLink(entry, chapter));
+        <p class="eyebrow">${say(ui.bridge)}</p>${story(data.bridge)}` + (data.extra ? '' : nextLink(entry, chapter)) +
+        `<div class="x-choices">${redoButton()}${data.detour ? `<button type="button" class="button" data-x-open-detour>${say(ui.openPart, { name: pick(data.detour.title) })}</button>` : ''}</div>`;
       extraPart?.show();
       return;
     }
@@ -203,6 +208,19 @@ export function mountPractice(lesson, challengeAside, entry) {
       challengeBox.querySelector('.x-done, button')?.focus?.();
       return;
     }
+    else if ('xRedo' in button.dataset) {
+      // A new try at the challenge (a new case where it has one); what is complete stays complete.
+      challenge = new Challenge(data.challenge);
+      challenge.retry = true;
+      challenges.set(entry.id, challenge);
+      drawChallenge();
+      challengeBox.focus?.();
+      return;
+    }
+    else if ('xOpenDetour' in button.dataset) {
+      detour.open();
+      return;
+    }
     else return;
     drawMoment();
     (moment.querySelector('button') ?? moment).focus({ preventScroll: true });
@@ -222,6 +240,8 @@ export function mountPractice(lesson, challengeAside, entry) {
   drawMoment();
   drawChallenge();
 }
+
+const redoButton = () => `<button type="button" class="button" data-x-redo>${say(ui.redo)}</button>`;
 
 function nextLink(entry, chapter) {
   const next = lessons[lessons.indexOf(entry) + 1];
@@ -257,7 +277,8 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     bits: (spec.lights ?? []).map(() => 0), machine: null, lines: null, key: null,
     start: null, position: null, back: 0, forward: 0
   }));
-  const { scene, challenge, bits } = part;
+  const { scene, bits } = part;
+  let { challenge } = part;
   // A review has no challenge: once played it stays done, like the mission.
   if (!challenge && store.isDone(id) && !scene.position) scene.position = scene.queue.length;
   const orders = spec.board === 'orders';
@@ -361,7 +382,8 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
       challengeBox.innerHTML = !scene.finished ? '' : spec.back ? story(spec.back) : `<p class="x-done">✓ ${say(ui.reviewDone)}</p>`;
     } else if (challenge.done) {
       challengeBox.innerHTML = `<p class="x-done">✓ ${say(ui.done)}</p>
-        <p class="eyebrow">${say(ui.bridge)}</p>${story(spec.bridge)}${entry ? nextLink(entry, chapter) : ''}`;
+        <p class="eyebrow">${say(ui.bridge)}</p>${story(spec.bridge)}${entry ? nextLink(entry, chapter) : ''}
+        <div class="x-choices">${redoButton()}</div>`;
     } else challengeBox.innerHTML = challengeHTML(challenge, spec);
   }
 
@@ -383,6 +405,11 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
     else if (xChallenge) {
       challenge.answer(xChallenge);
       if (challenge.done && !store.isDone(id)) store.complete(id);
+    } else if ('xRedo' in button.dataset) {
+      // Straight to the challenge again; the moments can still be started over.
+      challenge = part.challenge = new Challenge(spec.challenge);
+      if (!scene.finished) scene.position = scene.queue.length;
+      part.key = null;
     } else return;
     load();
     if (changes) {
@@ -401,6 +428,14 @@ function mountExtra(anchor, spec, { entry = null, chapter = null, where = 'after
   draw();
   return {
     show() { section.hidden = false; },
+    // Opened again after the lesson: from the first moment if it was played to the end.
+    open() {
+      section.hidden = false;
+      if (scene.finished) scene.restart();
+      part.key = null;
+      draw();
+      (moment.querySelector('button') ?? moment).focus({ preventScroll: true });
+    },
     finished: () => scene.finished,
     focus() { (section.querySelector('button:not([disabled])') ?? moment).focus({ preventScroll: true }); }
   };
@@ -427,7 +462,8 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
   const controls = spec.controls ?? ['lamp', 'power', 'a', 'b', 'rules'];
   const review = !spec.number;
   const title = review ? say(ui.review) : say(ui.mission, { number: spec.number });
-  const { board, mission } = remember(missions, id, () => ({ board: missionBoard(spec.start), mission: new Mission(spec, store.isDone(id)) }));
+  const kept = remember(missions, id, () => ({ board: missionBoard(spec.start), mission: new Mission(spec, store.isDone(id)) }));
+  let { board, mission } = kept;
   const html = `<section class="x-panel x-mission${review ? ' x-review' : ''}" data-expansion aria-label="${title}">
       <p class="eyebrow">${title}</p>
       ${story(spec.intro)}
@@ -440,8 +476,9 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
 
   function draw() {
     if (mission.finished) {
-      box.innerHTML = review ? `<p class="x-done">✓ ${say(ui.reviewDone)}</p>`
-        : `<p class="x-done">✓ ${say(ui.missionDone)}</p><p class="eyebrow">${say(ui.closing)}</p>${story(closing)}`;
+      box.innerHTML = (review ? `<p class="x-done">✓ ${say(ui.reviewDone)}</p>`
+        : `<p class="x-done">✓ ${say(ui.missionDone)}</p><p class="eyebrow">${say(ui.closing)}</p>${story(closing)}`) +
+        `<div class="x-choices"><button type="button" class="button" data-x-board="redo">${say(ui.redo)}</button></div>`;
       return;
     }
     const { step } = mission;
@@ -499,6 +536,11 @@ function mountWorkbench(anchor, spec, id, where, closing = null) {
     }
     const action = event.target.closest('button[data-x-board]')?.dataset.xBoard;
     if (!action) return;
+    if (action === 'redo') {
+      // A new Glowbox and the first step again; the mission stays complete.
+      board = kept.board = missionBoard(spec.start);
+      mission = kept.mission = new Mission(spec);
+    }
     if (action === 'power') board.flipPower();
     const bit = ['a', 'b', 'c'].indexOf(action);
     if (bit >= 0) board.flipBit(bit);
