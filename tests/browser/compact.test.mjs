@@ -76,16 +76,21 @@ test('the glow moves to the lab while it is the lab’s turn, then to “Next”
   await readOpening(page);
   const lesson = chapter1.lessons.power;
   const [round] = lesson.rounds;
-  const target = [false, true].flatMap(closed => [false, true].map(connected => ({ closed, connected, lit: closed && connected })))
-    .find(state => round.when(state));
+  const states = [false, true].flatMap(closed => [false, true].map(connected => ({ closed, connected, lit: closed && connected })));
+  const target = states.find(state => round.when(state));
+  const now = { closed: false, connected: true };
+  const setLab = async state => {
+    for (const [key, action] of [['closed', 'switch'], ['connected', 'battery']]) {
+      if (now[key] !== state[key]) { await page.click(`section.lab [data-action="${action}"]`); now[key] = state[key]; }
+    }
+  };
+  // The lab starts away from the moment's case, so the guess leaves the lab its turn.
+  await setLab(states.find(state => !round.when(state)));
   await page.click(`.practice-moments [data-practice-choice="${lesson.answer(target)}"]`);
   assert.deepEqual(await glowing(page), ['lab'], 'the lab glows while the child tests');
   await page.waitForTimeout(800);
   assert.ok(await sameScreen(page), 'the task and the lab fit on one laptop screen');
-  const now = { closed: false, connected: true };
-  for (const [key, action] of [['closed', 'switch'], ['connected', 'battery']]) {
-    if (now[key] !== target[key]) await page.click(`section.lab [data-action="${action}"]`);
-  }
+  await setLab(target);
   await page.waitForSelector('.practice-moments [data-practice-next]');
   assert.deepEqual(await glowing(page), ['practiceNext']);
   await page.screenshot({ path: join(shots, 'compact-next-pt-BR.png') });
